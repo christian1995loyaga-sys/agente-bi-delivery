@@ -38,11 +38,26 @@ def _desde_github(cfg: Config) -> tuple[pd.DataFrame, pd.DataFrame]:
     return restaurantes, menus
 
 
+def _buscar(raiz: Path, subcarpeta: str, prefijos: tuple[str, ...]) -> list[Path]:
+    """Acepta la estructura original (subcarpeta con CSV) o archivos sueltos por prefijo."""
+    if (raiz / subcarpeta).is_dir():
+        return sorted((raiz / subcarpeta).glob("*.csv"))
+    return sorted(f for f in raiz.glob("*.csv") if f.name.lower().startswith(prefijos))
+
+
 def _desde_local(cfg: Config) -> tuple[pd.DataFrame, pd.DataFrame]:
     raiz = cfg.carpeta_local
-    restaurantes = _consolidar(sorted((raiz / "restaurants.csv").glob("*.csv")))
-    menus = _consolidar(sorted((raiz / "restaurant-menus.csv").glob("*.csv")))
-    return restaurantes, menus
+    if not raiz.is_dir():
+        raise FileNotFoundError(f"No existe la carpeta '{raiz}'.")
+    arch_rest = _buscar(raiz, "restaurants.csv", ("restaurants", "restaurantes"))
+    arch_menus = _buscar(raiz, "restaurant-menus.csv", ("restaurant_menus", "restaurant-menus", "menus"))
+    if not arch_rest or not arch_menus:
+        raise FileNotFoundError(
+            f"En '{raiz}' falta "
+            + " y ".join(n for n, a in [("restaurants.csv", arch_rest), ("menus*.csv", arch_menus)] if not a)
+            + ". Revisa la sección 'Cómo ingresar tus propios datos' del README."
+        )
+    return _consolidar(arch_rest), _consolidar(arch_menus)
 
 
 def _desde_db(cfg: Config) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -58,6 +73,25 @@ def _desde_db(cfg: Config) -> tuple[pd.DataFrame, pd.DataFrame]:
     return restaurantes, menus
 
 
+# Columnas que la limpieza necesita (el orden no importa, los nombres sí)
+COLUMNAS_RESTAURANTES = ["id", "name", "score", "ratings", "category", "price_range", "full_address", "lat", "lng"]
+COLUMNAS_MENUS = ["restaurant_id", "category", "name", "price"]
+
+
+def validar_columnas(df: pd.DataFrame, requeridas: list[str], archivo: str) -> None:
+    """Falla con un mensaje claro si faltan columnas obligatorias."""
+    df.columns = [str(c).strip() for c in df.columns]
+    faltan = [c for c in requeridas if c not in df.columns]
+    if faltan:
+        raise ValueError(
+            f"Al archivo de {archivo} le faltan columnas: {', '.join(faltan)}.\n"
+            f"  Columnas encontradas: {', '.join(map(str, df.columns))}\n"
+            f"  Columnas obligatorias: {', '.join(requeridas)}\n"
+            "  Revisa que la primera fila tenga los encabezados con esos nombres exactos "
+            "(en minúsculas, en inglés) y que el separador sea coma."
+        )
+
+
 FUENTES = {"github": _desde_github, "local": _desde_local, "db": _desde_db}
 
 
@@ -66,6 +100,8 @@ def extraer(cfg: Config) -> tuple[pd.DataFrame, pd.DataFrame]:
         raise ValueError(f"Fuente desconocida '{cfg.fuente}'. Opciones: {', '.join(FUENTES)}")
     log.info("EXTRACT desde fuente '%s'", cfg.fuente)
     restaurantes, menus = FUENTES[cfg.fuente](cfg)
+    validar_columnas(restaurantes, COLUMNAS_RESTAURANTES, "restaurantes")
+    validar_columnas(menus, COLUMNAS_MENUS, "menús")
     log.info("restaurantes: %s filas | menús: %s filas", f"{len(restaurantes):,}", f"{len(menus):,}")
     return restaurantes, menus
 

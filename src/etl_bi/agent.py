@@ -179,37 +179,52 @@ def resumen_automatico(resultados: dict[str, pd.DataFrame], kpis: pd.DataFrame) 
     """Resumen determinista (sin IA) a partir de los mismos resultados."""
     p1, p2, p3, p4 = (resultados[k] for k in ("p1", "p2", "p3", "p4"))
     k = kpis.iloc[0]
-    top, seg = p1.iloc[0], p1.iloc[1]
     pct = p2.set_index("rango_de_precios")["porcentaje"]
-    caro, barato = p3.iloc[0], p3.iloc[-1]
-    dif = (caro["precio_promedio_plato"] / barato["precio_promedio_plato"] - 1) * 100
     p4i = p4.set_index("rango_de_precios")
     chicos = p4[p4["cantidad_restaurantes"] < 30]["rango_de_precios"].tolist()
+    lideres = p1["ciudad"].head(2).tolist()
+    lideres_txt = " y ".join(lideres) if lideres else "Ninguna ciudad"
+
+    if len(p1) >= 2:
+        c1 = (f"{p1.iloc[0]['ciudad']} ({p1.iloc[0]['cantidad_restaurantes']}) y {p1.iloc[1]['ciudad']} "
+              f"({p1.iloc[1]['cantidad_restaurantes']}) concentran la mayor cantidad de restaurantes "
+              f"consolidados de {int(k['ciudades'])} ciudades analizadas.")
+    elif len(p1) == 1:
+        c1 = f"Solo hay una ciudad con restaurantes consolidados: {p1.iloc[0]['ciudad']} ({p1.iloc[0]['cantidad_restaurantes']})."
+    else:
+        c1 = "No hay restaurantes consolidados para comparar ciudades."
+
+    if len(p3) >= 2:
+        caro, barato = p3.iloc[0], p3.iloc[-1]
+        dif = (caro["precio_promedio_plato"] / barato["precio_promedio_plato"] - 1) * 100
+        c3 = (f"{caro['ciudad']} es la ciudad más cara (${caro['precio_promedio_plato']:.2f} por plato), "
+              f"{dif:.0f}% más que {barato['ciudad']} (${barato['precio_promedio_plato']:.2f}).")
+        rec3 = f"Usar {caro['ciudad']} para pedidos de mayor ticket y {barato['ciudad']} para volumen."
+    else:
+        c3 = ("Se necesita más de una ciudad para comparar precios"
+              + (f"; en {p3.iloc[0]['ciudad']} el plato promedio cuesta ${p3.iloc[0]['precio_promedio_plato']:.2f}."
+                 if len(p3) else "."))
+        rec3 = "Agregar datos de más ciudades para comparar precios entre mercados."
 
     return {
-        "titular": f"{top['ciudad']} y {seg['ciudad']} lideran la oferta consolidada y el mercado es "
-                   f"mayoritariamente económico ({pct.get('Económico', 0):.0f}% de los restaurantes).",
+        "titular": f"{lideres_txt} lidera{'n' if len(lideres) > 1 else ''} la oferta consolidada y el "
+                   f"{pct.get('Económico', 0):.0f}% de los restaurantes es económico.",
         "hallazgos": [
-            {"pregunta": "p1", "titulo": "Penetración geográfica",
-             "conclusion": f"{top['ciudad']} ({top['cantidad_restaurantes']}) y {seg['ciudad']} "
-                           f"({seg['cantidad_restaurantes']}) concentran la mayor cantidad de restaurantes "
-                           f"consolidados de {int(k['ciudades'])} ciudades analizadas."},
+            {"pregunta": "p1", "titulo": "Penetración geográfica", "conclusion": c1},
             {"pregunta": "p2", "titulo": "Oportunidad de precio",
              "conclusion": f"El {pct.get('Económico', 0):.1f}% de los restaurantes es Económico y el "
                            f"{pct.get('Moderadamente caro', 0):.1f}% Moderadamente caro; el segmento Caro "
                            f"representa {pct.get('Caro', 0):.1f}%."},
-            {"pregunta": "p3", "titulo": "Precio por ciudad",
-             "conclusion": f"{caro['ciudad']} es la ciudad más cara (${caro['precio_promedio_plato']:.2f} por plato), "
-                           f"{dif:.0f}% más que {barato['ciudad']} (${barato['precio_promedio_plato']:.2f})."},
+            {"pregunta": "p3", "titulo": "Precio por ciudad", "conclusion": c3},
             {"pregunta": "p4", "titulo": "Precio vs. calidad",
-             "conclusion": "La calificación promedio es similar entre rangos: "
+             "conclusion": "Calificación promedio por rango de precios: "
                            + ", ".join(f"{r} {v:.2f}" for r, v in p4i["score_promedio"].items())
                            + ". Pagar más no garantiza mejor experiencia."},
         ],
         "recomendaciones": [
-            f"Priorizar el lanzamiento en {top['ciudad']} y {seg['ciudad']}.",
+            f"Priorizar el lanzamiento en {lideres_txt}." if lideres else "Revisar los datos de entrada.",
             "Enfocar la propuesta de valor en el segmento económico y moderado.",
-            f"Usar {caro['ciudad']} para pedidos de mayor ticket y {barato['ciudad']} para volumen.",
+            rec3,
         ],
         "limitaciones": [
             f"Grupos con muestra pequeña: {', '.join(chicos)}." if chicos else "Sin grupos con muestra pequeña.",

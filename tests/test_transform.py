@@ -82,3 +82,29 @@ def test_resumen_automatico_tiene_las_4_preguntas():
     r = resumen_automatico(res, kpis)
     assert [h["pregunta"] for h in r["hallazgos"]] == ["p1", "p2", "p3", "p4"]
     assert "Milwaukee" in r["titular"]
+
+
+def test_validar_columnas_mensaje_claro():
+    import pytest
+    from etl_bi.extract import COLUMNAS_MENUS, validar_columnas
+
+    df = pd.DataFrame({"restaurant_id": [1], "name": ["x"]})
+    with pytest.raises(ValueError, match="le faltan columnas: category, price"):
+        validar_columnas(df, COLUMNAS_MENUS, "menús")
+
+
+def test_carpeta_propia_con_archivos_sueltos(tmp_path):
+    import shutil
+    from pathlib import Path
+
+    from etl_bi.extract import extraer
+
+    plantillas = Path(__file__).resolve().parents[1] / "plantillas"
+    shutil.copy(plantillas / "restaurants.csv", tmp_path / "restaurants.csv")
+    shutil.copy(plantillas / "menus.csv", tmp_path / "menus_1.csv")
+    cfg = Config()
+    cfg.fuente, cfg.carpeta_local = "local", tmp_path
+    restaurantes, menus = extraer(cfg)
+    assert len(restaurantes) == 2 and len(menus) == 3
+    master = construir_master(restaurantes, menus, MAPA, min_ratings=100)
+    assert set(master["ciudad"]) == {"Milwaukee"}

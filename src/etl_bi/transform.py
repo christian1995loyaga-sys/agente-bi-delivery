@@ -45,6 +45,10 @@ def separar_direccion(restaurantes: pd.DataFrame) -> pd.DataFrame:
     df["calle"] = lista.str[:-3].str.join(",").str.strip()
     df["ciudad"] = lista.str[-3].str.strip()
     df["estado_zip"] = lista.str[-2:].str.join(",").str.strip()
+    incompletas = (lista.str.len() < 4).sum()
+    if incompletas:
+        log.warning("%s direcciones no tienen el formato 'calle, ciudad, estado, zip': "
+                    "su ciudad puede quedar vacía o mal leída", f"{incompletas:,}")
     return df
 
 
@@ -82,6 +86,12 @@ def construir_master(restaurantes: pd.DataFrame, menus: pd.DataFrame,
     log.info("Restaurantes consolidados (ratings > %d): %s", min_ratings, f"{len(consolidados):,}")
 
     master = consolidados.merge(menus, on="restaurante_id", how="inner")
+    if master.empty:
+        raise ValueError(
+            f"Después de la limpieza no quedó ningún dato. Se necesitan restaurantes con score, con más de "
+            f"{min_ratings} calificaciones (ratings) y con platos de precio válido cuyo restaurant_id "
+            "coincida con el id del restaurante."
+        )
     log.info("Tabla maestra: %s filas, %s restaurantes con menú",
              f"{len(master):,}", f"{master['restaurante_id'].nunique():,}")
     return master
