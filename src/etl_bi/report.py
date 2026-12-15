@@ -39,7 +39,7 @@ def _texto_datos(ej: dict) -> str:
 
 
 def _banner_datos(ej: dict) -> str:
-    clase = "prueba" if ej["datos"] == "PRUEBA" else "completos"
+    clase = "prueba" if ej["datos"] == "PRUEBA" else "completos"  # propios usa el estilo azul
     aviso = (" <b>Son datos de prueba: las cifras no representan el mercado real.</b>"
              if clase == "prueba" else "")
     return f'<div class="datos {clase}">{html.escape(_texto_datos(ej))}.{aviso}</div>'

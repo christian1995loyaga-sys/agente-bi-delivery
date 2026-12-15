@@ -79,6 +79,8 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--db-url", help="Cadena de conexión SQLAlchemy (fuente db)")
     p.add_argument("--prueba", action="store_true",
                    help="Usa los datos de prueba incluidos en sample_data/ (no necesita internet)")
+    p.add_argument("--propios", action="store_true",
+                   help="Usa tus propios CSV de la carpeta mis_datos/ (ver README)")
     p.add_argument("--solo-reporte", action="store_true", help="No re-ejecuta el ETL")
     p.add_argument("--sin-agente", action="store_true", help="No usa Claude; resumen automático")
     p.add_argument("-v", "--verbose", action="store_true")
@@ -91,6 +93,8 @@ def main(argv: list[str] | None = None) -> None:
     cfg = Config()
     if a.prueba:
         cfg.fuente, cfg.carpeta_local = "local", Path("sample_data")
+    if a.propios:
+        cfg.fuente, cfg.carpeta_local = "local", Path("mis_datos")
     if a.fuente:
         cfg.fuente = a.fuente
     if a.carpeta:
@@ -100,9 +104,13 @@ def main(argv: list[str] | None = None) -> None:
     if a.sin_agente:
         cfg.usar_agente = False
 
-    if not a.solo_reporte:
-        ejecutar_etl(cfg)
-    ejecutar_bi(cfg)
+    try:
+        if not a.solo_reporte:
+            ejecutar_etl(cfg)
+        ejecutar_bi(cfg)
+    except (FileNotFoundError, ValueError) as exc:
+        log.error("No se pudo completar el pipeline:\n%s", exc)
+        raise SystemExit(1) from None
 
 
 if __name__ == "__main__":

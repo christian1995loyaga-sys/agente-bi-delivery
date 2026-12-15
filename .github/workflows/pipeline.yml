@@ -2,7 +2,8 @@ name: Pipeline ETL + Reporte BI
 run-name: >-
   ${{ github.event_name == 'pull_request' && format('PR: {0}', github.event.pull_request.title)
   || format('Reporte BI · datos {0}',
-     (github.event_name == 'schedule' || inputs.datos == 'completos') && 'COMPLETOS' || 'PRUEBA') }}
+     github.event_name == 'schedule' && 'COMPLETOS' || inputs.datos == 'completos' && 'COMPLETOS'
+     || inputs.datos == 'propios' && 'PROPIOS' || 'PRUEBA') }}
 
 on:
   workflow_dispatch:          # botón "Run workflow" en la pestaña Actions
@@ -13,6 +14,7 @@ on:
         options:
           - prueba
           - completos
+          - propios
         default: prueba
       sin_agente:
         description: "Usar resumen automático (sin Claude)"
@@ -44,7 +46,7 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # opcional: sin él se usa el resumen automático
       PYTHONPATH: src
       ETL_CARPETA_REPORTES: salida
-      DATOS: ${{ (github.event_name == 'schedule' || inputs.datos == 'completos') && 'completos' || 'prueba' }}
+      DATOS: ${{ github.event_name == 'schedule' && 'completos' || inputs.datos || 'prueba' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -53,10 +55,10 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Ejecutar pipeline
-        # prueba = sample_data/ del repo; completos = CSV reales leídos desde GitHub
+        # prueba = sample_data/ · completos = CSV reales leídos desde GitHub · propios = mis_datos/
         run: >-
           python -m etl_bi.pipeline
-          ${{ env.DATOS == 'prueba' && '--prueba' || '--fuente github' }}
+          ${{ env.DATOS == 'completos' && '--fuente github' || env.DATOS == 'propios' && '--propios' || '--prueba' }}
           ${{ inputs.sin_agente && '--sin-agente' || '' }}
       - name: Publicar reporte (descarga el zip y abre reporte.html)
         uses: actions/upload-artifact@v4
