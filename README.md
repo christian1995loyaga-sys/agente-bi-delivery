@@ -34,6 +34,27 @@ Es la versión automatizada de mi trabajo manual en notebooks de Databricks ([lo
 
 Mira el reporte completo en [`reportes/ejemplo/`](reportes/ejemplo/) (descarga `reporte.html` y ábrelo en el navegador).
 
+## Pruébalo sin instalar nada (desde GitHub)
+
+No necesitas instalar Python ni tener una API key. GitHub ejecuta todo en sus servidores, gratis para repos públicos.
+
+1. Haz **fork** del repo (botón *Fork* arriba a la derecha) para tener tu propia copia. Si eres el dueño, sáltate este paso.
+2. Entra a la pestaña **Actions**. En un fork, la primera vez presiona *I understand my workflows, go ahead and enable them*.
+3. En la lista de la izquierda elige **Pipeline ETL + Reporte BI**.
+4. Presiona **Run workflow**, deja **datos = prueba** y vuelve a presionar **Run workflow** (el botón verde).
+5. Espera 1 o 2 minutos hasta que aparezca el check verde ✅ y entra a la ejecución.
+6. Verás el resumen ejecutivo en la misma página. Abajo, en **Artifacts**, descarga `reporte-bi-…`, descomprime el zip y abre `reporte.html` con tu navegador.
+
+Para correrlo con los datos completos (63 mil restaurantes), elige **datos = completos** en el paso 4.
+
+### ¿Y la API key de Claude?
+
+Es opcional. Sin ella, el pipeline hace todo igual (ETL, gráficos y reporte), y el resumen ejecutivo lo arma el código con reglas fijas a partir de las cifras. Con la clave, el resumen lo redacta Claude, que además puede hacer sus propias consultas a los datos. El uso de la API tiene costo. Para activarlo, agrega el secreto `ANTHROPIC_API_KEY` en **Settings → Secrets and variables → Actions**.
+
+### Datos de prueba
+
+[`sample_data/`](sample_data/) tiene una muestra pequeña con el mismo formato que los datos reales, con casos "sucios" incluidos para ver la limpieza en acción. Puedes reemplazarla por tus propios CSV con las mismas columnas.
+
 ## Uso rápido (local)
 
 ```bash
@@ -45,7 +66,8 @@ pip install -r requirements.txt
 # Opcional: activa el agente con Claude (sin clave se genera un resumen automático)
 export ANTHROPIC_API_KEY=tu_clave                    # Windows: set ANTHROPIC_API_KEY=tu_clave
 
-PYTHONPATH=src python -m etl_bi.pipeline
+PYTHONPATH=src python -m etl_bi.pipeline --prueba   # datos de prueba, en segundos
+PYTHONPATH=src python -m etl_bi.pipeline            # datos completos desde GitHub
 ```
 
 El reporte queda en `reportes/AAAA-MM-DD/reporte.html`.
@@ -54,6 +76,7 @@ Opciones útiles:
 
 | Comando | Para qué |
 |:--|:--|
+| `--prueba` | Usar los datos de prueba de `sample_data/` |
 | `--fuente local --carpeta data/raw` | Leer CSV desde una carpeta (`restaurants.csv/` y `restaurant-menus.csv/`) |
 | `--fuente db --db-url postgresql+psycopg://...` | Leer las tablas `restaurants` y `restaurant_menus` desde una base SQL (instala `sqlalchemy` y el driver) |
 | `--solo-reporte` | Regenerar el reporte sin volver a correr el ETL |
@@ -93,7 +116,8 @@ src/etl_bi/
 ├── agent.py      # agente analista con Claude
 ├── report.py     # reporte HTML / Markdown
 └── pipeline.py   # orquestador y CLI
-tests/            # pytest: transformaciones, seguridad del SQL y bucle del agente
+sample_data/      # datos de prueba pequeños con el mismo formato
+tests/            # pytest: transformaciones, seguridad del SQL, bucle del agente y prueba de punta a punta
 ```
 
 ## Tests

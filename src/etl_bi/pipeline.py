@@ -5,6 +5,7 @@ Uso:
     python -m etl_bi.pipeline --fuente local --carpeta data/raw
     python -m etl_bi.pipeline --solo-reporte        # reusa el warehouse ya cargado
     python -m etl_bi.pipeline --sin-agente          # resumen automático, sin Claude
+    python -m etl_bi.pipeline --prueba              # datos de prueba pequeños (sample_data/)
 """
 from __future__ import annotations
 
@@ -61,7 +62,8 @@ def ejecutar_bi(cfg: Config) -> Path:
 
     with paso("REPORTE"):
         ruta = salida / "reporte.html"
-        ruta.write_text(report.construir_html(resumen, kpis, resultados, graficos, fecha), encoding="utf-8")
+        origen = f"{cfg.fuente}: {cfg.carpeta_local}" if cfg.fuente == "local" else cfg.fuente
+        ruta.write_text(report.construir_html(resumen, kpis, resultados, graficos, fecha, origen), encoding="utf-8")
     log.info("Reporte listo: %s", ruta)
     return ruta
 
@@ -71,6 +73,8 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--fuente", choices=["github", "local", "db"])
     p.add_argument("--carpeta", help="Carpeta con restaurants.csv/ y restaurant-menus.csv/ (fuente local)")
     p.add_argument("--db-url", help="Cadena de conexión SQLAlchemy (fuente db)")
+    p.add_argument("--prueba", action="store_true",
+                   help="Usa los datos de prueba incluidos en sample_data/ (no necesita internet)")
     p.add_argument("--solo-reporte", action="store_true", help="No re-ejecuta el ETL")
     p.add_argument("--sin-agente", action="store_true", help="No usa Claude; resumen automático")
     p.add_argument("-v", "--verbose", action="store_true")
@@ -81,6 +85,8 @@ def main(argv: list[str] | None = None) -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
     cfg = Config()
+    if a.prueba:
+        cfg.fuente, cfg.carpeta_local = "local", Path("sample_data")
     if a.fuente:
         cfg.fuente = a.fuente
     if a.carpeta:

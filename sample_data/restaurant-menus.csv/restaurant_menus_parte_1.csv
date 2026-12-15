@@ -1,0 +1,378 @@
+restaurant_id,category,name,description,price
+708,Picked for you,Gyro,"Lettuce, Tomato, Onion &amp; Tzatziki Sauce",12.95 USD
+708,Picked for you,Baklava,contains nuts,5.65 USD
+708,Picked for you,Signature Gyro,Double Protein loaded with fries&amp; tzatziki sauce,13.95 USD
+708,Picked for you,Pita Family Meal,"Comes with 2 proteins, 3 sides, tzatziki sauce and Pita Bread",45.75 USD
+708,Picked for you,Gyro Platter,"Lettuce, Tomato &amp; Tzatziki Sauce",16.45 USD
+708,Street Pitas,Signature Gyro,Double Protein loaded with fries&amp; tzatziki sauce,13.95 USD
+708,Street Pitas,Gyro,"Lettuce, Tomato, Onion &amp; Tzatziki Sauce",12.95 USD
+708,Street Pitas,Shawarma,"Garlic, Lettuce, Tomato, Onion, Pickle &amp; Tahini",13.95 USD
+708,Street Pitas,Falafel,"Chickpeas, Lettuce, Tomato, Pickles, Turnip &amp; Tahini",12.95 USD
+708,Street Pitas,Grilled Chicken,"Lettuce, Tomato, Onion, Pickle &amp; Garlic",13.95 USD
+708,Street Pitas,Seafood,"Lettuce, Tomato, Onion, Garlic &amp; Tahini",14.45 USD
+708,Street Pitas,Big Greek Gyro,"Double Gyro, Lettuce, Tomato, Onion, Tzatziki sauce",13.95 USD
+708,Pita Platters,Gyro Platter,"Lettuce, Tomato &amp; Tzatziki Sauce",16.45 USD
+708,Pita Platters,Shawarma Platter,"Lettuce, Tomato &amp; Tahini",17.1 USD
+708,Pita Platters,Grilled Chicken Platter,Lettuce &amp; Tomato,16.45 USD
+742,Picked for you,Wings,Wings are smoked and fried to order.,5.12 USD
+742,Picked for you,Loaded Potatoes,"Loaded potatoes are loaded with meat, butter, cheese, sour cream, bacon bits, and chives.",5.12 USD
+742,Picked for you,Rib Plate,,11.83 USD
+742,Picked for you,Peach Cobbler (Bowl)	,,3.18 USD
+742,Picked for you,Loaded Nachos,"Chips loaded with nacho cheese, sour cream, chives, protein and your favorite sauce.",2.75 USD
+742,Popular,Leg Quarter Plate,,6.88 USD
+742,Popular,Pulled Chicken Plate,,9.23 USD
+742,Popular,Wings,Wings are smoked and fried to order.,5.12 USD
+742,Popular,Catfish Plate ,"2 fillets, 2 sides, sauce, and bread.",14.25 USD
+742,Popular,Smoked Sausage,1 Smoked Sausage served on bun with your favorite toppings.,3.47 USD
+742,Popular,Pork Sandwich,Pulled Pork served on bun with your favorite toppings.,4.94 USD
+742,Chicken,Leg Quarter Plate,,6.88 USD
+742,Chicken,Pulled Chicken Plate,,9.23 USD
+742,Chicken,Wings,Wings are smoked and fried to order.,5.12 USD
+742,Chicken,1/2 Chicken Plate,,9.23 USD
+1397,Soups and Salads,Avocado and Chicken Salad,"Grilled chicken over romaine lettuce, spinach, avocado, cucumber, tomato, and croutons.",12.5 USD
+1397,Soups and Salads,Guacamole Salad,,5.25 USD
+1397,Soups and Salads,Taco Salad,"Lettuce, tomato, cheese, guacamole, and sour cream.",10.25 USD
+1397,Soups and Salads,Strawberry Salad,"Grilled chicken, spinach, tomatoes, red onions, walnuts, strawberries, and feta cheese.",11.75 USD
+1397,Soups and Salads,Santa Fe Salad,"Grilled chicken served over baby mix lettuce, tomatoes, corn, black beans, onions, cilantro, avocado, and tortilla strips with a side of jalapeño dressing.",12.75 USD
+1397,Soups and Salads,Charro Bean Soup,,5.25 USD
+1397,Main Entrees,Enchiladas Supreme,"Combination of 1 chicken, 1 beef, 1 cheese, and 1 bean enchilada. Topped with cheese, lettuce, tomatoes, and sour cream.",14.0 USD
+1397,Main Entrees,Burrito Supreme,"Flour tortilla rolled around beef, beans, and cheese. Topped with lettuce, tomatoes, and guacamole. Served with sour cream and rice.",14.0 USD
+1397,Main Entrees,Flautas Mexicanas (No Shredded Beed),"4 shredded beef or chicken flautas with lettuce, tomatoes, sour cream, guacamole, and a side of refried beans.",14.0 USD
+1397,Main Entrees,Steak Tapatio,"Grilled rib-eye steak with scallions on top. 2 enchiladas, 1 with salsa verde, and 1 with Salsa Roja.  Accompanied by Mexican spiced marble potatoes.",20.5 USD
+1397,Main Entrees,Steak Jalisco,"Skirt steak served with a poblano pepper stuffed with shrimp, pepper, mushrooms, and onions. Topped with habanero pesto creamy sauce. Served with rice.",21.0 USD
+1397,Main Entrees,Plato Jalisco,"1 chile relleno, 1 beef tostada, 1 beef enchilada, 1 beef taco, 1 burrito, and 1 chicken flauta.",16.0 USD
+1397,Main Entrees,Molcajete,"A hot lava rock heaped with sizzling steak strips, chicken, chorizo, pork, and shrimp. Topped with cheese, grilled cactus, peppers, and onions. Served with rice, beans, lettuce, guacamole, pico de gallo, sour cream, and 3 flour tortillas.",21.0 USD
+1397,Main Entrees,Bistec a La Mexicana,"Chopped steak sauteed with onions, tomatoes, and spices. Served with rice, refried beans, guacamole salad, and flour tortillas.",17.0 USD
+1397,Main Entrees,Beef Tacos,"3 beef tacos topped with lettuce, tomatoes, and cheese. (hard or soft shell).",10.5 USD
+1793,Picked for you,BBQ Ribs-Large Rack,"House Recipe... Sweet Smokey BBQ Sauce
+
+Homemade Cole Slaw (Soup or Salad instead of Cole Slaw 4.50)
+
+House French Fries - Grated Parmesan Romano/ Cheese
+
+Baked Potato … +1.00
+
+Grilled Parmesan Vienna Bread
+
+Add House Recipe Brussels Sprouts 5.95
+Caramelized Brussel Sprouts with Carrots, Bacon and Red Onion! A House Favorite!",34.6 USD
+1793,Picked for you,Pesto Crusted Salmon,"Served with Parmesan grilled Vienna bread, fresh vegetable, and soup or salad
+
+Substitute Fresh Vegetable for House Recipe Brussels Sprouts 4.50
+Caramelized Brussel Sprouts with Carrots, Bacon and Red Onion! A House Favorite!",25.15 USD
+1793,Picked for you,Wings,"12 Wings Sauces: Sriracha Bourbon, Roasted Garlic Parmesan, Buffalo, House Rub",14.7 USD
+1793,Picked for you,Flourless Chocolate Cake,,8.95 USD
+1793,Picked for you,BBQ Ribs-Small Rack,"House Recipe... Sweet Smokey BBQ Sauce
+
+Homemade Cole Slaw (Soup or Salad instead of Cole Slaw 4.50)
+
+House French Fries - Grated Parmesan Romano/ Cheese
+
+Baked Potato … +1.00
+
+Grilled Parmesan Vienna Bread
+
+Add House Recipe Brussels Sprouts 5.95
+Caramelized Brussel Sprouts with Carrots, Bacon and Red Onion! A House Favorite!",26.2 USD
+1793,Appetizers,Park Sampler,"6 Wings/2 Mozz Rolls/6 BBQ Ribs   Sauces: Sriracha Bourbon, Roasted Garlic Parmesan, Buffalo, House Rub",18.85 USD
+1793,Appetizers,Rib Appetizer,,14.18 USD
+1793,Appetizers,Handwrapped Mozzarella Rolls,4 Hand Wrapped Mozzarella Sticks served with Marinara,10.45 USD
+1793,Appetizers,Spinach Dip,Served with house made tortilla chips!,12.55 USD
+1793,Appetizers,Shrimp Cocktail,,13.6 USD
+1793,Appetizers,Wings,"12 Wings Sauces: Sriracha Bourbon, Roasted Garlic Parmesan, Buffalo, House Rub",14.7 USD
+1793,Appetizers,Haystack Onions,Chipotle Ranch Sauce,8.93 USD
+1793,Appetizers,Crispy Coconut Shrimp,,14.18 USD
+1793,Appetizers,Crispy Goat Cheese,Crispy Goat Cheese.  Served with Orange Brandy Marmalade or Marinara.,11.5 USD
+1793,Appetizers,4 Bacon Wrapped Scallops,,37.75 USD
+1961,Picked for you,Crab Rangoon(6 Pieces),,7.99 USD
+1961,Picked for you,Teriyaki Chicken Rice Bowl,Battered dark meat chicken with homemade teriyaki sauce served over steamed rice. Topped with scallion and sesame seed.,16.59 USD
+1961,Picked for you,Wings,,10.99 USD
+1961,Picked for you,Beef (Gyudon) Rice Bowl,"Savory and juicy sliced beef with onion, beansprout, and shredded carrot served over steamed rice. Garnished with red ginger and a side of soft boiled egg. Topped with scallion and sesame seed.",17.59 USD
+1961,Picked for you,Build Your Own Bowl,,13.99 USD
+1961,Fusion Signature Poke Bowls,Classic Fusion Poke,"Ahi tuna, cucumber, pineapple, pickled ginger, avocado, masago, seaweed salad, crunchy onion, and house fusion sauce",13.99 USD
+1961,Fusion Signature Poke Bowls,Sake Poke,"Salmon, cucumber, pineapple, shredded carrot, kanikama, masago, seaweed salad, crunchy tempura, and spicy mayo",13.99 USD
+1961,Fusion Signature Poke Bowls,Tako Poke,"Octopus, edamame, cucumber, pickled ginger, pickled daikon, avocado, masago, seaweed salad, furikake, crunchy tempura, and yuzu sauce",13.99 USD
+1961,Fusion Signature Poke Bowls,Volcano Poke,"Shrimp, edamame, shredded carrot, red cabbage, pineapple, avocado, kanikama, masago, seaweed salad, crunchy onion, and flame sauce",13.99 USD
+1961,Fusion Signature Poke Bowls,Sumo Poke,"Ahi tuna, cucumber, edamame, pineapple, shredded carrot, red cabbage, pineapple, kanikama, tamago, inari, masago, seaweed salad, crunchy onion, furikake, and creamy wasabi. Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs, may increase your risk of food borne illness.",13.99 USD
+1961,Fusion Signature Poke Bowls,Tofu Poke,"Tofu, cucumber, edamame, pickled daikon, pineapple, avocado, pickled ginger, inari, seaweed salad, crunchy tempura, and house fusion sauce.",13.99 USD
+1961,Build Your Own Poke Bowl,Build Your Own Bowl,,13.99 USD
+1961,Sushi Rolls,Cucumber Roll,,6.5 USD
+1961,Sushi Rolls,Tuna Roll,,7.5 USD
+1961,Sushi Rolls,Spicy Tuna,"Spicy tuna, scallion, masago, and scallion",8.5 USD
+2001,Picked for you,Orange Chicken Dinner,Served with onion fried rice and a side.,11.2 USD
+2001,Picked for you,Dumplings (8 pcs),,8.45 USD
+2001,Picked for you,Beef Lo Mein,Soft noodles.,8.0 USD
+2001,Picked for you,Sesame Chicken Dinner Combo,Served with onion fried rice and a side.,11.2 USD
+2001,Picked for you,Sweet &amp; Sour Chicken Dinner Combo,Served with onion fried rice and a side.,11.2 USD
+2001,Appetizers,Egg Roll (2 pcs),,2.95 USD
+2001,Appetizers,Shrimp Egg Roll (2 pcs),,4.0 USD
+2001,Appetizers,Spring Roll (2 pcs),,3.0 USD
+2001,Appetizers,Crab Rangoon (4 pcs),,4.75 USD
+2001,Appetizers,Boneless Spare Ribs (5 pcs),,7.45 USD
+2001,Appetizers,Pu Pu Platter,"Two egg rolls, two fried wontons, boneless spareribs, two chicken wings, two fried shrimp, two teriyaki beef sticks, and two crab rangoon.",13.45 USD
+2001,Appetizers,Dumplings (8 pcs),,8.45 USD
+2001,Appetizers,Teriyaki Beef Stick (4 sticks),,7.45 USD
+2001,Appetizers,Fried Sugar Donut (10 pcs),,5.45 USD
+2001,Appetizers,Fried Jumbo Shrimp (6 pcs),,7.0 USD
+2218,Picked for you,Broccoli Cheddar Soup,"Bowl (360 Cal.), Cup (230 Cal.), Bread Bowl (900 Cal.), Group (800 Cal.) Chopped broccoli, shredded carrots and select seasonings simmered in a velvety smooth cheese sauce. Allergens: Contains Wheat, Milk",6.39 USD
+2218,Picked for you,Mac &amp; Cheese,"Large (920 Cal.), Small (460 Cal.), Bread Bowl (1130 Cal.), Group (1840 Cal.) Tender shell pasta in a blend of rich cheeses including our tangy aged white cheddar cheese sauce. Allergens: Contains Wheat, Milk, Egg",6.79 USD
+2218,Picked for you,Strawberry Banana Smoothie,"250 Cal. A mix of fruit purees and juice concentrates, blended with a banana and plain Greek yogurt and ice. Allergens: Contains Milk",6.29 USD
+2218,Picked for you,Chipotle Chicken Avocado Melt,"Whole (940 Cal.), Half (470 Cal.) Smoked, pulled chicken raised without antibiotics, smoked Gouda, fresh avocado and cilantro, zesty sweet Peppadew™ peppers and chipotle sauce on Black Pepper Focaccia. Allergens: Contains Wheat, Milk, Egg",8.49 USD
+2218,Picked for you,Cream of Chicken &amp; Wild Rice Soup,"Bowl (260 Cal.), Cup (180 Cal.), Bread Bowl (840 Cal.), Group (620 Cal.) Diced chicken, long grain and wild rice, celery, onion and carrots simmered in chicken stock with cream and select herbs. Allergens: Contains Wheat, Milk",6.39 USD
+2218,Sandwiches,NEW The Signature Take Chicken Sandwich,"560 Cal. Seasoned and seared chicken breast, parmesan crisps, emerald greens and garlic aioli on a brioche roll. Allergens: Contains Wheat, Milk, Egg. May contain Soy",12.79 USD
+2218,Sandwiches,NEW The Spicy Take Chicken Sandwich,"570 Cal. Seasoned and seared chicken breast, spicy Buffalo sauce, crispy pickle chips, and garlic aioli on a brioche roll. Allergens: Contains Wheat, Milk, Egg. May contain Soy",12.79 USD
+2218,Sandwiches,Toasted Frontega Chicken,"Whole (830 Cal.), Half (420 Cal.) Smoked, pulled chicken raised without antibiotics, fresh mozzarella, salt and pepper, vine-ripened tomatoes, red onions, fresh basil and chipotle sauce on Black Pepper Focaccia. Allergens: Contains Wheat, Milk, Egg",8.49 USD
+2218,Sandwiches,Chipotle Chicken Avocado Melt,"Whole (940 Cal.), Half (470 Cal.) Smoked, pulled chicken raised without antibiotics, smoked Gouda, fresh avocado and cilantro, zesty sweet Peppadew™ peppers and chipotle sauce on Black Pepper Focaccia. Allergens: Contains Wheat, Milk, Egg",8.49 USD
+2218,Sandwiches,Roasted Turkey &amp; Avocado BLT,"Whole (940 Cal.), Half (470 Cal.) Roasted turkey raised without antibiotics, Applewood-smoked bacon, emerald green, vine-ripened tomatoes, fresh avocado, mayo, salt, and pepper on Country Rustic Sourdough. Allergens: Contains Wheat, Egg",9.29 USD
+2218,Sandwiches,Toasted Steak &amp; White Cheddar,"Whole (940 Cal.), Half (470 Cal.) Grass fed beef, aged white cheddar, pickled red onions and horseradish sauce on Artisan Ciabatta. Allergens: Contains Wheat, Milk, Egg",9.29 USD
+2218,Sandwiches,Bacon Turkey Bravo Sandwich,"Whole (1010 Cal.), Half (500 Cal.) Oven-roasted turkey breast raised without antibiotics, Applewood-smoked bacon, smoked Gouda, emerald greens, vine-ripened tomatoes, signature sauce , salt and pepper on Tomato Basil Bread. Allergens: Contains Wheat, Milk, Egg",8.49 USD
+2218,Sandwiches,Classic Grilled Cheese Sandwich,"Whole (870 Cal.), Half (440 Cal.) Sliced American cheese grilled on thick-sliced Classic White Miche. Allergens: Contains Wheat, Milk",6.19 USD
+2218,Sandwiches,Smokehouse BBQ Chicken Sandwich,"Whole (760 Cal.), Half (380 Cal.) Smoked, pulled chicken raised without antibiotics, BBQ sauce, red onions, aged white cheddar, and frizzled onions on Classic White Miche. Allergens: Contains Wheat, Milk",6.99 USD
+2218,Sandwiches,Grilled Mac &amp; Cheese Sandwich,"Whole (850 Cal.), Half (430 Cal.) Creamy Mac &amp; Cheese with our fontina and mozzarella cheese blend and parmesan crisps on toasted thick-sliced Classic White Miche. Allergens: Contains Wheat, Milk, Egg",8.49 USD
+2221,Picked for you,Chicken Tenders Dinner Platter,"Lightly breaded all-white meat chicken tenders. Includes fries, coleslaw, and honey mustard dipping sauce.",9.5 USD
+2221,Picked for you,Big Webb Breakfast,"Two eggs, hash browns, wheat cakes, and your choice of bacon, ham, or sausage links.",11.25 USD
+2221,Picked for you,Meat Lover's Skillet,"Scrambled eggs loaded with ham, bacon, sausage, green peppers, onions, over hash browns, and topped with melted American cheese. Served with hash browns, and white, whole wheat, or rye toast.",11.75 USD
+2221,Picked for you,"Steak, Eggs, &amp; Hash Browns",Our savory seasoning brings out the best in this strip loin steak.,12.95 USD
+2221,Picked for you,Bacon Double Cheeseburger Combo,"A double topped with crisp bacon, lettuce, and melted American cheese. Served with your choice of side.",8.75 USD
+2221,Utensils,Add Utensils,Would you like utensils with your order.,0.0 USD
+2221,Farm Fresh Eggs,"Steak, Eggs, &amp; Hash Browns",Our savory seasoning brings out the best in this strip loin steak.,12.95 USD
+2221,Farm Fresh Eggs,Country-Style Breakfast,"Two eggs, hash browns, bacon, ham, and sausage links for a hearty appetite.",12.25 USD
+2221,Farm Fresh Eggs,All-American Breakfast,"Two eggs, golden hash browns, and your choice of bacon, ham, or sausage, patties, or links.",10.4 USD
+2221,Farm Fresh Eggs,Classic Breakfast,Two eggs and freshly grilled hash browns.,7.95 USD
+2221,Farm Fresh Eggs,Two Your Way Breakfast,Two eggs any style.,6.5 USD
+2221,Farm Fresh Eggs,Eye-Opener Breakfast,"Two eggs and your choice of bacon, ham, or sausage, patties, or links.",8.95 USD
+2221,Farm Fresh Eggs,Eggs &amp; Corned Beef Hash Breakfast,Two eggs and corned beef hash.,8.95 USD
+2221,Farm Fresh Eggs,Early Riser Sandwich,"An egg, sausage patty or bacon, and melted American cheese on an English muffin.",5.95 USD
+2221,Farm Fresh Eggs,Webb's Benedict,"Two eggs any style with a choice of ham, bacon, or sausage patties on an English muffin, and topped with creamy cheese sauce. Served with golden hash browns.",11.95 USD
+2233,Picked for you,4 Tenders,"4 Hand-Breaded Tenders with your Favorite Flavor! (Similar to DC-3) 1,243-1,873 cal.",9.99 USD
+2233,Picked for you,12 Wings,"12 Crispy Jumbo Wings with up to 2 of your Favorite Flavors! 2,400-3,030 cal.",19.99 USD
+2233,Picked for you,12 Wing Meal,"12 Crispy Jumbo Wings, Regular Waffle Fries, and a Drink! 2,680-3,747cal.",23.99 USD
+2233,Picked for you,25 Wings,"25 Crispy Jumbo Wings with up to 3 of your Favorite Flavors! 5,000-6,283 cal.",37.99 USD
+2233,Picked for you,8 Tender Meal,"8 Hand-Breaded Tenders, Regular Waffle Fries, and a Drink! (Similar to Hangar 1) 3,077-4,423 cal.",21.99 USD
+2233,Hand Breaded Tenders,2 Tender Meal,"2 Hand-Breaded Tenders, Regular Waffle Fries, and a Drink! 901-1,828 cal.",9.99 USD
+2233,Hand Breaded Tenders,4 Tender Meal,"4 Hand-Breaded Tenders, Regular Waffle Fries, and a Drink! (Similar to Hang Glider) 1,523-2,590 cal.",13.99 USD
+2233,Hand Breaded Tenders,6 Tender Meal,"6 Hand-Breaded Tenders, Regular Waffle Fries, and a Drink! 2,144-3,351 cal.",17.99 USD
+2233,Hand Breaded Tenders,8 Tender Meal,"8 Hand-Breaded Tenders, Regular Waffle Fries, and a Drink! (Similar to Hangar 1) 3,077-4,423 cal.",21.99 USD
+2233,Hand Breaded Tenders,16 Tender Meal,"16 Hand-Breaded Tenders, Large Waffle Fries, and 2 Drinks! (Similar to Hangar 2) 5,873-8,130 cal.",40.99 USD
+2233,Hand Breaded Tenders,2 Tenders &amp; 6 Wings Meal,"Wings &amp; Tenders! 2 Hand-Breaded Tenders, 6 Crispy Jumbo Wings, Regular Waffle Fries, and a Drink! 2,101-3,518 cal.",19.99 USD
+2233,Hand Breaded Tenders,2 Tenders,"2 Hand-Breaded Tenders with your Favorite Flavor! 621-1,111 cal.",5.99 USD
+2233,Hand Breaded Tenders,4 Tenders,"4 Hand-Breaded Tenders with your Favorite Flavor! (Similar to DC-3) 1,243-1,873 cal.",9.99 USD
+2233,Hand Breaded Tenders,6 Tenders,"6 Hand-Breaded Tenders with up to 2 of Your Favorite Flavors! 1,864-2,634 cal.",13.99 USD
+2233,Hand Breaded Tenders,8 Tenders,"8 Hand-Breaded Tenders with up to 2 of Your Favorite Flavors! (Similar to DC-10) 2,797-3,707 cal.",17.99 USD
+2276,Picked for you,Combo C,1/2 LB snow crab leg+lobster tail (6 oz) +1/2 LB shrimp head off with 2 corns+2 potatoes+2 eggs,43.5 USD
+2276,Picked for you,Combo B (1/2 LB),1/2LB snow crab leg+1/2LB shrimp head off+1/2LB crawfish with 2 corns+2 potatoes+2 eggs,34.5 USD
+2276,Picked for you,Combo D,1/2 LB king crab leg +1/2 LB sausage +1/2 LB shrimp head off with 2 corns+2 potatoes+2 eggs,46.0 USD
+2276,Picked for you,Combo B (1 lb),1LB snow crab leg+1LB shrimp head off+1LB crawfish with 2 corns+2 potatoes+2 eggs,60.95 USD
+2276,Picked for you,Family Platter,"Comes with 1 lb snow crab legs, 1 lb lobster tails, 1 lb crawfish, 1 lb shrimp (no head), 1 lb black mussels, 4 corns, 4 potatoes, and 4 eggs.",109.0 USD
+2276,Appetizers,Spring Roll,,3.99 USD
+2276,Appetizers,Edamame,,5.99 USD
+2276,Appetizers,Onion Ring,,5.99 USD
+2276,Appetizers,Sweet Potato Fries,,4.99 USD
+2276,Appetizers,Fried Cheese Stick,,4.99 USD
+2276,Appetizers,Chicken Wings,,10.35 USD
+2276,Soup and Salad,Seafood Gumbo with Rice,,9.15 USD
+2276,Sandwiches,Fried Catfish,Served with fries and coleslaw.,13.8 USD
+2276,Sandwiches,Fried Shrimp,Served with fries and coleslaw.,14.95 USD
+2276,Fried Basket,Chicken Tender (4 pcs),Comes with fries.,13.8 USD
+2277,Picked for you,Chips and Salsa,,8.95 USD
+2277,Picked for you,One Big Chimichanga,"Served with guacamole, sour cream, rice, beans.",12.95 USD
+2277,Picked for you,Super Burrito,"Made with beans, cheese, lettuce, tomato, and meat or vegetarian inside. Served with rice, beans, sour cream, and guacamole on the side.",11.95 USD
+2277,Picked for you,Mexican Tacos,"Three tortillas filled with skirt steak, cilantro, onions, and avocado. Served with rice, beans.",15.95 USD
+2277,Picked for you,Mexican Sweet Corn,"Sweet corn with butter, mayonnaise, and grated cheese, topped with chili powder.",6.95 USD
+2277,Appetizers,Guacamole,Comes with chips.,11.95 USD
+2277,Appetizers,Botanas Plate,"Cheese quesadilla, chicken flauta, pork tamal, four nacho chips, two fire crackers, guacamole, and sour cream.",14.95 USD
+2277,Appetizers,Choriqueso,Mexican sausage with melted white cheese.,10.95 USD
+2277,Appetizers,Black Bean Soup,,3.75 USD
+2277,Appetizers,Chef's Spicy Chicken Wings,,11.95 USD
+2277,Appetizers,Enchilada Soup,,4.0 USD
+2277,Appetizers,Firecrackers,Six roasted jalapenos stuffed with Chihuahua cheese.,12.95 USD
+2277,Appetizers,Nachos Gringos,"Tortilla chips, beans, cheese, sour cream, guacamole, jalapenos, and black olives.",12.95 USD
+2277,Appetizers,Quesadilla,12 inch flour tortilla with melted cheese. Served with sour cream and guacamole.,12.95 USD
+2277,Appetizers,Shrimp Ceviche,"Shrimp marinated in lime juice with cilantro, onions, tomatoes, and a garnish with avocado and special sauce. Comes with chips.",13.95 USD
+2279,Picked for you,Chicken Tikka Masala,,14.95 USD
+2279,Picked for you,Butter Chicken,"Boneless tandoori chicken cooked with butter, ginger, garlic, and tomato.",14.95 USD
+2279,Picked for you,Basmati Rice,,5.0 USD
+2279,Picked for you,Chicken Biryani,"Basmati rice cooked with chicken chunks, nuts, and spices.",14.95 USD
+2279,Picked for you,Saag Paneer,"Cubes of homemade cheese cooked with fresh spinach and spices, garnished with fresh coriander.",12.95 USD
+2279,Family Bundles,Stay at Home Family Bundle ,Feeds (2-3) ,0.0 USD
+2279,Appetizers,Chicken Chili,"White chicken pieces with onion, green pepper, chili, and curry leaves.",9.95 USD
+2279,Appetizers,Samosa,Two pieces. Spicy turnovers stuffed with potatoes and green peas.,3.95 USD
+2279,Appetizers,Gobhi Manchurian,Cauliflower stir fry with Indo-Chinese spices and green chili.,9.95 USD
+2279,Appetizers,Vegetable Pakora,Six pieces. Vegetable fritters.,4.95 USD
+2279,Appetizers,Meat Platter,"Combination of chicken pakora, fish pakora, seekh kabob, and a slice of papadum.",9.95 USD
+2279,Appetizers,Mixed Vegetable Platter,"Three vegetable pakoras, cheese pakora, samosa, aloo tikki, and slices of papadum.",8.95 USD
+2279,Appetizers,Chili Paneer,"Homemade cottage cheese sauteed with onions, green peppers, and chili curry leaves.",9.95 USD
+2279,Appetizers,Chicken Wings Tandori,Spicy Indian style chicken wings.,10.95 USD
+2279,Appetizers,Onion Bhaji,A spicy onion battered and then deep fried.,4.95 USD
+2338,Picked for you,Oreo Cookies Blizzard Treat,OREO cookie pieces blended with creamy DQ vanilla soft serve to BLIZZARD perfection,5.63 USD
+2338,Picked for you,Caramel Fudge Cheesecake Blizzard® Treat,"Cheesecake pieces, caramel topping and salty caramel filled fudge pieces all blended with DQ’s world famous soft serve
+",5.63 USD
+2338,Picked for you,OREO® Dirt Pie Blizzard® Treat,"OREO cookie pieces, gummy worms, and fudge crumble blended with DQ’s world famous soft serve
+",5.63 USD
+2338,Picked for you,Chocolate Chip Cookie Dough Blizzard Treat,"Chocolate chip cookie dough, rich fudge and blended with cream DQ vanilla soft serve to BLIZZARD perfection",5.63 USD
+2338,Picked for you,Royal New York Cheesecake Blizzard Treat,Cheesecake pieces and graham blended with creamy DQ vanilla soft serve then filled with a perfectly paired strawberry center,6.35 USD
+2338,Blizzards,Caramel Fudge Cheesecake Blizzard® Treat,"Cheesecake pieces, caramel topping and salty caramel filled fudge pieces all blended with DQ’s world famous soft serve
+",5.63 USD
+2338,Blizzards,Cotton Candy Blizzard® Treat,"Cotton candy sprinkles blended with our world-famous vanilla soft serve to Blizzard® perfection
+",5.63 USD
+2338,Blizzards,Girl Scout Thin Mints® Blizzard® Treat,"Girl Scout Thin Mints® cookies and cool mint blended with our world-famous vanilla soft serve to Blizzard® perfection
+",5.63 USD
+2338,Blizzards,Nestle® Drumstick® with Peanuts Blizzard® Treat,"Choco covered drumstick cone pieces and chopped peanuts blended with our world-famous vanilla soft serve to Blizzard® perfection
+",5.63 USD
+2338,Blizzards,OREO® Dirt Pie Blizzard® Treat,"OREO cookie pieces, gummy worms, and fudge crumble blended with DQ’s world famous soft serve
+",5.63 USD
+2338,Blizzards,Very Cherry Chip Blizzard® Treat,Cherry and choco chunks blended with our world-famous vanilla soft serve to Blizzard® perfection,5.63 USD
+2338,Blizzards,Mint Oreo Premium Blizzard® Treat,Oreo cookie pieces and cool mint blended with our world famous soft serve to Blizzard® perfection.,6.82 USD
+2338,Blizzards,Royal New York Cheesecake Blizzard Treat,Cheesecake pieces and graham blended with creamy DQ vanilla soft serve then filled with a perfectly paired strawberry center,6.35 USD
+2338,Blizzards,Royal Ultimate Choco Brownie Blizzard® Treat,"Brownie pieces, choco chunks and cocoa fudge blended to blended with our world-famous soft serve to Blizzard® perfection and filled with a center fudge",6.35 USD
+2338,Blizzards,Oreo Cookies Blizzard Treat,OREO cookie pieces blended with creamy DQ vanilla soft serve to BLIZZARD perfection,5.63 USD
+2352,Picked for you,Two Protein Bowl- Large Size Only,Can't settle on just one type of protein? Choose 2 of your favorites in this bowl! Comes with 4oz of each protein.,17.26 USD
+2352,Picked for you,Chicken Eggroll (1 Eggroll),"Chicken &amp; veggies in a delicious, edible wonton sleeping bag. Comes with a side of gyoza sauce for dipping!",2.81 USD
+2352,Picked for you,Crab Rangoons,Crab and cream cheese wontons served with house-made sweet &amp; sour sauce. ,6.48 USD
+2352,Picked for you,Chicken Potstickers,Chicken &amp; veggies folded in a dumpling. Dip it in our house-made Gyoza sauce.,6.48 USD
+2352,Picked for you,Chewy Marshmallow with Brown Butter &amp; Sea Salt (GF),"Made with cage-free eggs and other quality, non-GMO ingredients. Gluten free too! ",3.42 USD
+2352,Bowls,Chicken Teriyaki Bowl,"This is it. The Hall of Famer. The MVP of Teriyaki. Marinated, hand-trimmed, fresh, all-natural grilled chicken thigh served with our house-made teriyaki sauce. Add some white rice, brown rice, fried rice or noodles and stir-fried veggies. So good, you have to give us a little money to get it. ",0.0 USD
+2352,Bowls,Spicy Chicken Bowl,"A crowd favorite. Our fresh chicken teriyaki is stir-fried in our signature house-made spicy sauce and placed upon some white rice, brown rice, fried rice or noodles and stir-fried veggies. More flavor than heat. Warning: highly addictive. This is THE staff favorite!",0.0 USD
+2352,Bowls,Mad Spicy Chicken Bowl,"A whole new flavor (and level of heat)! This is not just our famous spicy chicken with the volume turned up, this is a whole new bowl! Our fresh chicken teriyaki is first wok-tossed with our signature spicy sauce and then wok-tossed with our new signature MAD SAUCE and placed on your choice of white rice, brown rice, fried rice or noodles and includes stir-fry veggies!
+",0.0 USD
+2352,Bowls,Mad Spicy Steak Bowl,"A spicy twist on our steak teriyaki bowl! Fire at first, then sweet and tangy. Hand-trimmed, lean, marinated steak wok-tossed in our new, signature MAD SAUCE! Tossed over your choice of white rice, brown rice, fried rice or noodles and includes stir-fry veggies! A fiery protein-powered meal.
+
+ ",0.0 USD
+2352,Bowls,Mad Spicy Orange Chicken Bowl,"Whoa – spicy and sweet in one bowl? That’s Mad! Try our new Mad Orange bowl with our delicious orange chicken first wok-tossed with our famous orange sauce and then tossed with our new MAD SAUCE! Piled over your choice of white rice, brown rice, fried rice or noodles and includes stir-fry veggies!",0.0 USD
+2352,Bowls,Mad Spicy Tofu Bowl,"Crisp tofu on the outside, soft on the inside. Our Spicy Tofu is amazing, but you have to try this new MAD SPICY tofu wok-tossed with our new MAD SAUCE! Piled over your choice of white rice, brown rice, fried rice or noodles and includes stir-fry veggies! Even carnivores will love it!",0.0 USD
+2352,Bowls,Chicken Breast Teriyaki Bowl,"Let’s get fresh! Our breasts are plump, juicy and hand-trimmed white meat chicken served with our house-made teriyaki sauce. Add it to white rice, brown rice, fried rice or noodles and stir-fried veggies for a double D-elicious meal. ",0.0 USD
+2352,Bowls,Orange Chicken Bowl,"Orange doesn’t rhyme with anything, but it’s delicious! Big pieces of chicken in sweet orange sauce for a delicious take on everyone’s favorite go-to chicken dish. Add it to your choice of white rice, brown rice, fried rice or noodles and stir-fried veggies.",0.0 USD
+2352,Bowls,Chicken Katsu Bowl,"Fresh chicken thigh, hand-breaded in Japanese Panko breadcrumbs, lightly fried and served with our house-made Katsu sauce. Choice of white rice, brown rice, fried rice or noodles and stir-fried veggies. ",0.0 USD
+2352,Bowls,Steak Teriyaki Bowl,"Got beef, bro? We do. And it’s hand-trimmed, lean, marinated steak, cooked in a hot wok and served with our house-made sauce. Throw it in with white rice, brown rice, fried rice or noodles and stir-fried veggies for a protein-powered meal.",0.0 USD
+2372,Picked for you,A Wreck®,"A meaty fan favorite! Turkey breast, hickory smoked ham, Angus roast beef, salami, swiss",7.69 USD
+2372,Picked for you,Skinny Sandwich + Cup of Soup,"Pair two of your favorites: a skinny sandwich with a cup of mac &amp; cheese, chili or soup",11.89 USD
+2372,Picked for you,Mac &amp; Cheese,"Creamy, three-cheese mac",5.39 USD
+2372,Picked for you,Turkey Breast,"Hand-sliced turkey breast, swiss",6.69 USD
+2372,Picked for you,Chicken Pot Pie Soup,"Tender, slow-roasted chicken breast and delicious veggies with a flaky crumb topping",5.39 USD
+2372,Sandwiches,A Wreck®,"A meaty fan favorite! Turkey breast, hickory smoked ham, Angus roast beef, salami, swiss",7.69 USD
+2372,Sandwiches,Italian,"Salami, old-world capicola, pepperoni, mortadella, provolone",7.69 USD
+2372,Sandwiches,Avo Turkey,"Hand-sliced turkey breast, swiss, fresh-sliced avocado, cucumbers",7.69 USD
+2372,Sandwiches,Chicken Club,"All-natural grilled chicken, applewood smoked bacon, cheddar",7.69 USD
+2372,Sandwiches,Veggie Melt,"Fresh-sliced avocado, swiss, cheddar, provolone, mushrooms (where available)",7.09 USD
+2372,Sandwiches,Pizza Melt ,"Pepperoni, old-world capicola, crumbled meatball, smothered in marinara sauce, provolone, Italian seasoning, mushrooms (where available)",7.49 USD
+2372,Sandwiches,Mediterranean,"All-natural grilled chicken, feta, zesty hummus, artichoke hearts, roasted red peppers, cucumbers (can be made vegetarian)",7.69 USD
+2372,Sandwiches,BLTA,"Applewood smoked bacon, lettuce, tomato, fresh-sliced avocado",7.69 USD
+2372,Sandwiches,Mama's Meatball,"Homestyle beef + pork meatballs smothered in marinara sauce, provolone, Italian seasoning",7.49 USD
+2372,Sandwiches,Turkey Breast,"Hand-sliced turkey breast, swiss",6.69 USD
+2412,Picked for you,Famous Bowl,"Creamy mashed potatoes, sweet corn, and bite-sized chunks of crispy chicken are layered together then drizzled with home-style gravy and topped with a perfect blend of three shredded cheeses.",6.59 USD
+2412,Picked for you,5 pc. Crispy Tenders Box,"5 Extra Crispy tenders, 2 sides of your choice, a biscuit, 2 dipping sauces, and a medium drink.",13.19 USD
+2412,Picked for you,8 pc. Family Fill Up Bucket Meal,"Feeds 3-4. 8 pieces of our freshly prepared chicken, available in Original Recipe or Extra Crispy, 1 large mashed potatoes &amp; gravy, 1 large mashed potatoes, 1 large cole slaw, and 4 biscuits.",27.95 USD
+2412,Picked for you,Large Popcorn Nuggets,All white meat Popcorn Nuggets.,5.87 USD
+2412,Picked for you,3 pc. Chicken Box,"3 pieces of our freshly prepared chicken, available in Original Recipe or Extra Crispy, 2 sides of your choice, a biscuit, and a medium drink.",12.35 USD
+2412,Family Bucket Meals,8 pc. Family Bucket Meal,"Feeds 3-4. 8 pieces of our freshly prepared World Famous Chicken, available in Original Recipe or Extra Crispy, 2 large sides of your choice, and 4 biscuits.",30.35 USD
+2412,Family Bucket Meals,8 pc. Family Fill Up Bucket Meal,"Feeds 3-4. 8 pieces of our freshly prepared chicken, available in Original Recipe or Extra Crispy, 1 large mashed potatoes &amp; gravy, 1 large mashed potatoes, 1 large cole slaw, and 4 biscuits.",27.95 USD
+2412,Family Bucket Meals,10 Piece Feast,"10 pieces of our freshly prepared chicken, available in Original Recipe or Extra Crispy, 2 large mashed potatoes, a gravy, a large cole slaw, 4 biscuits, a beverage bucket, and 4 cookies.",40.8 USD
+2412,Family Bucket Meals,12 pc. Family Bucket Meal,"Feeds 5-6. 12 pieces of our freshly prepared World Famous Chicken, available in Original Recipe or Extra Crispy, 3 large sides of your choice, and 6 biscuits.",41.99 USD
+2412,Family Bucket Meals,16 pc. Family Bucket Meal,"Feeds 7-8. 16 pieces of our freshly prepared World Famous Chicken, available in Original Recipe or Extra Crispy, 4 large sides of your choice, and 8 biscuits.",53.99 USD
+2412,World Famous Buckets,Sides Lovers 8 pc. Chicken Meal,"8 pieces of our World Famous Chicken, 3 large sides of your choice, and 4 biscuits.",32.39 USD
+2412,World Famous Buckets,8 pc. Chicken,"8 pieces of our freshly prepared chicken, available in Original Recipe or Extra Crispy.",22.55 USD
+2412,World Famous Buckets,12 pc. Chicken,"12 pieces of our freshly prepared chicken, available in Original Recipe or Extra Crispy.",30.23 USD
+2412,World Famous Buckets,16 pc. Chicken,"16 pieces of our freshly prepared chicken, available in Original Recipe or Extra Crispy.",39.11 USD
+2412,World Famous Buckets,8 Tenders Bucket,8 pieces of our freshly prepared Extra Crispy Tenders served with 4 dipping sauces.,20.39 USD
+2687,Picked for you,Ham &amp; Provolone,"Ham, provolone cheese, lettuce, onions, tomatoes, oregano &amp; mayo",8.74 USD
+2687,Picked for you,Club,"Ham, turkey breast, provolone cheese, lettuce, onions, tomatoes, oregano &amp; mayo. ",9.36 USD
+2687,Picked for you,Turkey Breast,"Turkey breast, lettuce, onions, tomatoes, salt &amp; mayo",8.74 USD
+2687,Picked for you,Steak Cheese Steak,"Steak, provolone cheese, lettuce, onions, tomatoes &amp; salt",10.99 USD
+2687,Picked for you,Tuna,"A blend of tuna &amp; mayo with lettuce, onions, tomatoes &amp; oregano",8.74 USD
+2687,GRILLED TO ORDER,Steak Cheese Steak,"Steak, provolone cheese, lettuce, onions, tomatoes &amp; salt",10.99 USD
+2687,GRILLED TO ORDER,Double Steak Cheese Steak,"Double steak &amp; provolone cheese with lettuce, onions, tomatoes &amp; salt",14.98 USD
+2687,GRILLED TO ORDER,Steak Philly,"Steak, American cheese, sautéed green peppers &amp; onions ",10.99 USD
+2687,GRILLED TO ORDER,Steak Bacon Cheddar ,"Steak, bacon, cheddar cheese, lettuce, onions &amp; tomatoes",11.24 USD
+2687,GRILLED TO ORDER,Chicken Cheese Steak,"Chicken, provolone cheese, lettuce, onions, tomatoes, salt",10.99 USD
+2687,GRILLED TO ORDER,Double Chicken Cheese Steak,"Double chicken &amp; provolone cheese with lettuce, onions, tomatoes, salt",14.98 USD
+2687,GRILLED TO ORDER,Chicken Philly,"Chicken, American cheese, sautéed green peppers &amp; onions",10.99 USD
+2687,GRILLED TO ORDER,Chicken Bacon Cheddar,"Chicken, bacon, cheddar cheese, lettuce, onions &amp; tomatoes",11.24 USD
+2687,CLASSICS,Club,"Ham, turkey breast, provolone cheese, lettuce, onions, tomatoes, oregano &amp; mayo. ",9.36 USD
+2687,CLASSICS,Italian Special,"Cappacolla ham, coteghino bologna, Genoa salami, provolone cheese, lettuce, onions, tomatoes, salt, oregano &amp; oil",9.36 USD
+2710,Picked for you,Half Dozen Chocolate Chip Cookies,(310 cal each),11.39 USD
+2710,Picked for you,"Caramel Apple Pie, slice","Luscious apples with a crumb topping and rich caramel icing. (500 cal/slice)
+
+",4.79 USD
+2710,Picked for you,NEW! Chocolate Overload Cake,"Four rich, dark chocolate, melt-in-your-mouth cake layers stacked high with sweet milk chocolate mousse filling and covered in decadent chocolate ganache. Since there can never be too much chocolate, it’s garnished with generous amounts of chocolate shavings. 940 calories/slice.",4.79 USD
+2710,Picked for you,Half Dozen Oatmeal Cranberry Cookies,Oatmeal Cranberry Cookie (contains coconut)  (290 cal each),11.39 USD
+2710,Picked for you,"Peanut Butter Silk Pie, slice","Layers of chocolate, peanut butter silk, real whipped cream and mini chocolate peanut butter cups. (930 cal/slice)
+
+",5.19 USD
+2710,Pie Slices,"Banana Cream Pie, slice","Loaded with hand-sliced bananas and topped with real whipped cream and chopped walnuts.
+(700 cal/slice)
+
+",4.79 USD
+2710,Pie Slices,"Caramel Apple Pie, slice","Luscious apples with a crumb topping and rich caramel icing. (500 cal/slice)
+
+",4.79 USD
+2710,Pie Slices,"Cherry Pie, slice",Sweet and tangy cherries baked inside a golden double crust. (580 cal/slice),4.79 USD
+2710,Pie Slices,"Chocolate French Silk Pie, slice","Creamy chocolate topped with real whipped cream and dark chocolate curls. (760 cal/slice)
+
+",5.19 USD
+2710,Pie Slices,"Coconut Cream Pie, slice","Shredded coconut in a vanilla filling, topped with real whipped cream. (640 cal/slice)
+
+",4.79 USD
+2710,Pie Slices,"Fresh Strawberry Pie, slice",Fresh glazed strawberries layered with Bavarian cream in a flaky pie crust. (540 cal/slice)   ,5.19 USD
+2710,Pie Slices,"Homestyle Apple Pie, slice","Juicy sweet apples baked fresh inside a golden flaky crust.
+(570 cal/slice)
+
+",4.79 USD
+2710,Pie Slices,"Lemon Meringue Pie, slice","Tangy lemon filling, light and fluffy. (500 cal/slice)
+
+",4.79 USD
+2710,Pie Slices,"Peanut Butter Silk Pie, slice","Layers of chocolate, peanut butter silk, real whipped cream and mini chocolate peanut butter cups. (930 cal/slice)
+
+",5.19 USD
+2710,Pie Slices,"Wildberry Pie, slice","Seasonal ripe berries.  No sugar added. (470 cal/slice)
+
+",4.79 USD
+3939,Picked for you,3-Cheese Queso &amp; Chips,"Our signature 3-Cheese Queso, served with freshly fried tortilla chips seasoned with salt and lime. [Cal 940]",6.2 USD
+3939,Picked for you,Hand-Crafted Guacamole &amp; Chips,"Hand-crafted guacamole made-in-house daily, served with freshly fried tortilla chips seasoned with salt and lime. [Cal 740]",4.95 USD
+3939,Picked for you,Coca-Cola® 20 oz Bottle Beverage,[Cal 240],3.85 USD
+3939,Picked for you,Chocolate Chunk Cookie,Chocolaty deliciousness baked in-house daily. [Cal 280] ,1.9 USD
+3939,Picked for you,Salsa &amp; Chips,"Choice of salsa, served with freshly fried  tortilla chips seasoned with salt and lime. [Cal 580-680]",3.6 USD
+3939,Great for Groups,Taco Kit (Serves 10),"Build your own tacos with chicken, steak or pork and all the fixings for 10 people, including hand-crafted guacamole, pico de gallo, salsa, pickled red onions, shredded cheese, lettuce, warm tortillas and tortilla chips. Easy to serve and perfect for any occasion. Serves 10 based on 2 tacos per person. [Cal 7720 – 9640]
+
+Maximum order number is 3. For groups larger than 10, visit our catering menu at catering.qdoba.com.",0.0 USD
+3939,Great for Groups,Family Meals (Serves 4-5),"Feed the family for less with all of the fixings to make flavorful bowls &amp; tacos or nachos at home! Your choice of chicken or steak, signature 3-cheese queso, tortilla chips, plus all the toppings and flavors to make your Family Meal your own. [Cal 1170 – 9640]
+
+Maximum order number is 3. For groups of 10, try our Taco Kit. For groups larger than 10, visit our catering menu at catering.qdoba.com. ",0.0 USD
+3939,Bowls,Create Your Own Bowl,"Choice of protein, rice, beans, flavorful salsas, sauces, and toppings. Top it with with guac and queso at no extra cost. [Cal 310-330]",0.0 USD
+3939,Bowls,Chicken Protein Bowl,"Double portion of freshly grilled adobo chicken and hand-sliced and sautéed fajita veggies, crisp lettuce, freshly made pico de gallo,  salsa verde, hand-smashed guac and black beans. [Cal 500]
+
+For additional ingredients or substitutions, please order a Create Your Own Entree.",13.15 USD
+3939,Bowls,Chicken Queso Bowl,"Grilled adobo chicken, signature 3-Cheese queso, pico de gallo, shredded 3-cheese blend, chile corn salsa, cilantro lime rice, and black beans, served in a bowl. [Cal 750]
+
+For additional ingredients or substitutions, please order a Create Your Own Entree.",10.95 USD
+3939,Bowls,Fresca Chicken Bowl,"Grilled adobo chicken,  jalapeno verde, salsa verde, pickled red onions and cotija cheese atop crisp romaine lettuce, cilantro lime rice, and black beans. [Cal 490]
+
+For additional ingredients or substitutions, please order a Create Your Own Entree.",11.05 USD
+3939,Bowls,Cholula® Hot &amp; Sweet Chicken Bowl,"Cholula® Hot &amp; Sweet Chicken made with Cholula® Original Hot Sauce and real honey paired with pico de gallo, cilantro lime rice, black beans, sour cream, and cotija cheese. [Cal 590]
+
+For additional ingredients or substitutions, please order a Create Your Own Entree.",11.55 USD
+3939,Bowls,IMPOSSIBLE™ Fajita Bowl,"IMPOSSIBLE™ Meat Made From Plants and grilled fajita veggies with cilantro lime rice, black beans, salsa verde, and chile corn salsa served in a bowl or wrapped in a flour or whole wheat tortilla. [Cal 580]
+
+For additional ingredients or substitutions, please order a Create Your Own Entree.",12.75 USD
+3939,Bowls,Fajita Vegan Bowl,"Hand-sliced and sautéed fajita veggies with hand-craftd guacamole, freshly made pico de gallo, chile corn salsa, salsa verde, black beans, and seasoned brown rice. Vegan. [Cal 530]
+
+For additional ingredients or substitutions, please order a Create Your Own Entree.",10.6 USD
+3939,Bowls,Create Your Own Mini Bowl,"A smaller version of our create your own bowl, with choice of protein, rice, beans, and flavorful toppings. [Cal 150-260]",0.0 USD
+4113,Pizzas,Cheese Pizza,,9.0 USD
+4113,Pizzas,Sausage Pizza,,10.0 USD
+4113,Pizzas,Pepperoni Pizza,,10.0 USD
+4113,Pizzas,Sausage and Pepperoni Pizza,,12.0 USD
+4113,Pizzas,Sausage and Mushroom Pizza,,12.0 USD
+4113,Pizzas,Supreme Pizza,,12.0 USD
+4113,Pizzas,Chicken Alfredo Pizza,,12.0 USD
+4113,Pizzas,Buffalo Chicken Pizza,,12.0 USD
+4113,Pizzas,Bacon Cheese Burger,,12.0 USD
+4113,Pizzas,Mac Attack Pizza,,12.0 USD
+4113,Chicken,Strips,,6.0 USD
+4113,Chicken,Buffalo Strips,,6.0 USD
+4113,Chicken,Sriracha Bites ,,5.0 USD
+4113,Chicken,Wings ,,5.5 USD
+4113,Chicken,Boneless Wings,,5.5 USD
+4778,Picked for you,Mountain Dew Baja Blast®,,2.39 USD
+4778,Picked for you,Crunchwrap Supreme®,"A flour tortilla layered with seasoned beef, warm nacho cheese sauce, a crispy tostada shell, crispy lettuce, ripe tomatoes and topped with cool sour cream all wrapped in our signature crunchwrap fold and grilled to go.",6.23 USD
+4778,Picked for you,Quesarito,"A melty cheese quesadilla, with shredded cheddar cheese and warm nacho cheese sauce is opened and wrapped around a burrito filled with seasoned beef, seasoned rice, cool sour cream and creamy chipotle sauce.",5.51 USD
+4778,Picked for you,Beefy Melt Burrito,"Seasoned Rice, Seasoned Beef, Nacho Cheese Sauce, Fiesta Strips, Three Cheese Blend, Reduced Fat Sour Cream wrapped in a warm tortilla.",3.0 USD
