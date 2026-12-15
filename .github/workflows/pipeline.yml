@@ -3,6 +3,13 @@ name: Pipeline ETL + Reporte BI
 on:
   workflow_dispatch:          # botón "Run workflow" en la pestaña Actions
     inputs:
+      datos:
+        description: "¿Qué datos usar?"
+        type: choice
+        options:
+          - prueba
+          - completos
+        default: prueba
       sin_agente:
         description: "Usar resumen automático (sin Claude)"
         type: boolean
@@ -31,7 +38,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # opcional: sin él se usa el resumen automático
-      ETL_FUENTE: github
       PYTHONPATH: src
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +47,11 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Ejecutar pipeline
-        run: python -m etl_bi.pipeline ${{ inputs.sin_agente && '--sin-agente' || '' }}
+        # "prueba" usa sample_data/; "completos" (y la ejecución semanal) lee los CSV reales desde GitHub
+        run: >-
+          python -m etl_bi.pipeline
+          ${{ inputs.datos == 'prueba' && '--prueba' || '--fuente github' }}
+          ${{ inputs.sin_agente && '--sin-agente' || '' }}
       - name: Publicar reporte como artefacto descargable
         uses: actions/upload-artifact@v4
         with:

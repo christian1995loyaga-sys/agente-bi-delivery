@@ -39,7 +39,7 @@ def _fmt(n: float, dec: int = 0) -> str:
 
 
 def construir_html(resumen: dict, kpis: pd.DataFrame, resultados: dict[str, pd.DataFrame],
-                   graficos: dict[str, Path], fecha: datetime) -> str:
+                   graficos: dict[str, Path], fecha: datetime, origen: str = "") -> str:
     e = html.escape
     k = kpis.iloc[0]
     hallazgos = {h["pregunta"]: h for h in resumen["hallazgos"]}
@@ -65,7 +65,7 @@ def construir_html(resumen: dict, kpis: pd.DataFrame, resultados: dict[str, pd.D
 <title>Reporte BI · Food Delivery · {fecha:%Y-%m-%d}</title><style>{CSS}</style></head>
 <body><main>
 <h1>Inteligencia de mercado · Food Delivery USA</h1>
-<div class="meta">Generado automáticamente el {fecha:%d/%m/%Y %H:%M} · {e(resumen['generado_por'])}</div>
+<div class="meta">Generado automáticamente el {fecha:%d/%m/%Y %H:%M} · {e(resumen['generado_por'])}{f" · Datos: {e(origen)}" if origen else ""}</div>
 <div class="titular">{e(resumen['titular'])}</div>
 <div class="kpis">
   <div class="kpi"><b>{_fmt(k['restaurantes'])}</b><span>restaurantes consolidados</span></div>

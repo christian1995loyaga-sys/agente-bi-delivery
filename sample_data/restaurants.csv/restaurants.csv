@@ -1,0 +1,43 @@
+id,position,name,score,ratings,category,price_range,full_address,zip_code,lat,lng
+2279,21,Bollywood Grill,4.7,159.0,"Indian, Family Friendly, Vegetarian, Vegetarian Friendly, Kids Friendly, Soup",$,"1038 N Jackson St, Milwaukee, WI, 53202",53202,43.0448625,-87.9041301
+4778,24,Taco Bell (2210 W Wisconsin Ave),4.3,200.0,"Burritos, Fast Food, Mexican",$,"2210 W Wisconsin Ave, Milwaukee, WI, 53233",53233,43.0389556,-87.940917
+2372,37,Potbelly Sandwich Shop (Prospect &amp; Ivanhoe | 318),4.8,186.0,"Deli, Salads, Sandwich, Healthy",$,"2239 North Prospect Avenue, Milwaukee, WI, 53202",53202,43.05946,-87.8844868
+3939,45,Qdoba Mexican Eats (639 West Layton Avenue),4.7,110.0,"Mexican, Bowls, Salads",$,"639 West Layton Avenue, Milwaukee, WI, 53221",53221,42.958952,-87.9202341
+2276,26,Laughing Crab,4.5,200.0,"Seafood, American, Southern, Family Meals, Group Friendly",$,"5712 West Capitol Drive, Milwaukee, WI, 53216",53216,43.09027,-87.98491
+2218,28,Panera (5595 N Port Washington Road),4.7,178.0,"Breakfast and Brunch, salad, Sandwich, Family Meals, Pizza, Healthy, American, Chicken",$,"5595 N Port Washington Road, Milwaukee, WI, 53217",53217,43.118116,-87.916988
+2338,10,Dairy Queen (245 E Hampton Ave),4.6,121.0,"Ice Cream &amp; Frozen Yogurt, Desserts, Family Friendly, Kids Friendly",$,"245 E Hampton Ave, Milwaukee, WI, 53211",53211,43.1038507,-87.908279
+2277,24,Botanas II Mexican Restaurant,4.6,200.0,"Mexican, Tacos, Vegetarian Friendly",$$,"1421 E Howard Ave, Milwaukee, WI, 53207",53207,42.9735218,-87.8910658
+2687,184,Cousins Subs (Oakland &amp; Locust - UWM),4.7,137.0,Sandwich,$,"2900 N Oakland Ave, Milwaukee, WI, 53211",53211,43.0712197,-87.8877077
+2412,26,KFC (1402 South 43rd Street),4.0,115.0,"American, Fast Food, wings, Family Meals, Family Friendly",$,"1402 S 43RD St, Milwaukee, WI, 53214",53214,43.0165562,-87.9682159
+4779,16,KFC (1570 W. Mitchell),4.3,200.0,"American, Fast Food, wings, Family Meals, Family Friendly",$,"1570 W. Mitchell, Milwaukee, WI, 53204",53204,43.0124926,-87.9325104
+2221,24,George Webb (Oakland),4.1,200.0,"Breakfast and Brunch, American, Burgers",$,"2935 N Oakland Ave, Milwaukee, WI, 53211",53211,43.0718284,-87.8881875
+8566,34,Timeless Tea (Seattle),4.8,167.0,"Asian, Desserts, Juice and Smoothies",$,"1000 NE 50th St, Seattle, WA, 98105",98105,47.6652084,-122.3170894
+8366,108,Wing Dome (Greenwood),4.5,170.0,"BBQ, Wings, Family Friendly",$$,"7818 Greenwood Ave N, Seattle, WA, 98103",98103,47.6861157,-122.354989
+8390,80,Stanford's Restaurant and Bar (Northgate),4.7,116.0,"Steak, American, Burgers, Allergy Friendly, Family Meals",$,"401 NE Northgate Way Spc 1106, Seattle, WA, 98125",98125,47.7083312,-122.3281982
+8967,95,Starbucks (1st &amp; University),4.9,159.0,"Bakery, Cafe, Coffee and Tea, Breakfast and Brunch",$,"1305 1st Avenue, Seattle, WA, 98101",98101,47.6070275,-122.33822
+8434,31,Sopranos Pizza Lake City,4.8,185.0,"Pizza, Italian, Gluten Free Friendly, Vegetarian Friendly, Salads, Healthy, Exclusive to Eats",$,"11754 15th Ave NE, Seattle, WA, 98125",98125,47.715476,-122.312111
+8324,150,Just Burgers,4.7,118.0,"Burgers, American, Vegetarian Friendly, Family Friendly",$$,"4510 University Way NE, Seattle, WA, 98105",98105,47.661601,-122.3127921
+8111,170,"Memo's Mexican Food - Seattle, WA",4.6,179.0,"Black-owned, Mexican, Latin American, New Mexican",$,"4743 University Way NE, Seattle, WA, 98105",98105,47.6643272,-122.3133227
+8443,20,Friendship BBQ 友情客串,4.6,101.0,"BBQ, Seafood, Asian",,"13520 Aurora Ave N, Seattle, WA, 98133",98133,47.72749,-122.34461
+8334,143,Chi Mac,4.8,157.0,"Korean, Wings, Bar Food",$$,"4525 University Way NE, Seattle, WA, 98105",98105,47.6620569,-122.3134651
+8579,21,Leena's Cafe,4.5,169.0,"American, Family Friendly, Exclusive to Eats",$,"17732 15th Ave NE, Seattle, WA, 98155",98155,47.7584695,-122.3132701
+7778,146,Qdoba Mexican Eats (6208 196th St SW),4.5,182.0,"Mexican, Bowls, Salads",$,"6208 196th St SW, Lynnwood, WA, 98036",98036,47.8209213,-122.317054
+7752,64,La Terraza Food Truck (Lynwood),4.7,117.0,"Mexican, Tacos, Burritos",$,"16530 Highway 99, Lynnwood, WA, 98037",98037,47.84807,-122.2949
+8417,50,Applebee's (Lynnwood),4.6,154.0,"American, Bar Food, BBQ, burger, Chicken Strips, Comfort Food, Dinner, pasta, salad, Sandwich, Soup, Steak, Traditional American, wings, Family Meals",$$,"4626 196th Street S.W., Lynnwood, WA, 98036",98036,47.8206088,-122.2964468
+8927,54,Panda Express (4120 196th St SW),4.7,161.0,"Asian, Chinese, Family Meals",$,"4120 196th St SW, Lynnwood, WA, 98036",98036,47.820715,-122.2887199
+8329,148,Starbucks (148th St. SW &amp; Highway 99),4.8,171.0,"Cafe, Coffee &amp; Tea, Breakfast and Brunch, Bakery, Group Friendly",$,"3625 148th St SW, Lynnwood, WA, 98087",98087,47.8644202,-122.2835563
+8448,14,MOD Pizza (Lynnwood Crossroads),4.5,131.0,"Pizza, Desserts, Salads, American, Healthy, Vegetarian Friendly, Kids Friendly, Family Friendly",$,"19718 Hwy 99, Lynnwood, WA, 98036",98036,47.8197022,-122.3170205
+2233,10,Wings Over Milwaukee,4.6,200.0,"wings, Chicken, American",$$$,"1434 E Brady St, Milwaukee, WI, 53202",53202,43.0534588,-87.8928034
+8336,141,Heaven Sent Fried Chicken (Everett),4.4,198.0,"Chicken, Mac and Cheese, Black-owned, Seafood, Fast Food, Chicken, Desserts, Gourmet, MarketingCampaign, Fried Chicken, Fried Foods, Southern, Kids Friendly, Local Specialities, whatever, American",$$$,"615 112th Street Southeast, Everett, WA, 98208",98208,47.8969810540982,-122.22341035779849
+1961,2,Fusion Poke,4.8,200.0,"Asian, Ramen, Poke",,"1433 North Jefferson Street, Milwaukee, WI, 53202",53202,43.04896,-87.90621
+2001,75,No 1 Chinese Restaurant (4501 N Oakland Ave),4.5,160.0,Asian,,"4501 N Oakland Ave, Shorewood, WI, 53211",53211,43.09841,-87.88766
+1793,15,Sandra's on the Park,4.8,12.0,"American, Pizza, Salads",,"10049 West Forest Home Avenue, Hales Corners, WI, 53130",53130,42.94223,-88.03901
+7584,26,Bruchis (W Nob Hill Blvd),4.5,22.0,"Sandwich, Burgers, Salads, Healthy, Exclusive to Eats",$,"1806 South 1st Street, Yakima, WA, 98903",98903,46.57723,-120.49162
+742,75,RD’s Smokehouse Barbecue,4.7,54.0,"American, Wings, BBQ",$,"1811 Nick Davis Road, Harvest, AL, 35749",35749,34.80645,-86.77933
+2352,135,Teriyaki Madness  (W182N9606 Appleton Avenue),4.3,26.0,"Comfort Food, Fast Food",$,"W182N9606 Appleton Avenue, Germantown, WI, 53022",53022,43.19283535210055,-88.1371849703009
+708,74,Pita Mediterranean Street Food - Madison,4.8,74.0,"Mediterranean, Greek, Vegetarian",,"300 Hughes Rd. ste I, Madison, AL, 35758",35758,34.70685,-86.74224
+5727,82,All Occasions Catering,,,"BBQ, American, Burgers",$$,"W230S8855 Clark Street, Big Bend, WI, 53103",53103,42.88366,-88.20995
+2710,24,Bakery by Perkins (9428 Highway 16),,,"Breakfast and Brunch, American, Dinner, Bakery",$$,"9428 Highway 16, Onalaska, WI, 54650",54650,43.87367,-91.1912
+1397,3,Jalisco Mexican Grill,,,"Mexican, Latin American, New Mexican",$$,"197 Bear River Dr, Evanston, WY, 82930",82930,41.27056,-110.95095
+4113,24,In The Bag,,,"American, Burgers, Sandwiches",$$,"1501 Union Avenue, Sheboygan, WI, 53081",53081,43.73196,-87.72502
+5816,65,Jimano's Pizzeria (W Grand Ave),,,"Pizza, Italian, Sandwiches",$$,"7010 W Grand Ave, Gurnee, IL, 60031",60031,42.3864,-87.97671

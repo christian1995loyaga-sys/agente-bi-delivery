@@ -1,0 +1,393 @@
+restaurant_id,category,name,description,price
+4778,Picked for you,Cheesy Gordita Crunch,"A warm flatbread layered with three-cheese blend and wrapped around a crunchy taco filled with seasoned beef, spicy ranch sauce, crispy lettuce and shredded cheddar cheese.",5.51 USD
+4778,Featured,Mexican Pizza,"Seasoned beef and refried beans between two Mexican Pizza shells with Mexican Pizza sauce, three-cheese blend, and tomatoes on top.",5.51 USD
+4778,Featured,Veggie Mexican Pizza,"Refried beans between two Mexican Pizza shells with Mexican Pizza sauce, three-cheese blend, and tomatoes on top.",5.51 USD
+4778,Featured,Toasted Cheddar Chalupa,"A Chalupa shell with 6-month aged cheddar toasted on the outside and with seasoned beef, reduced-fat sour cream, tomatoes, lettuce, and cheddar cheese on the inside.",5.39 USD
+4778,Featured,Black Bean Toasted Cheddar Chalupa,"A Chalupa shell with 6-month aged cheddar toasted on the outside and with black beans, reduced-fat sour cream, tomatoes, lettuce, and cheddar cheese on the inside.",5.39 USD
+4778,Featured,Toasted Cheddar Chalupa Deluxe Box,"Includes one Toasted Cheddar Chalupa with grilled, all-white-meat chicken, one Crunchy Taco, chips and nacho cheese sauce, and a medium fountain drink.",8.99 USD
+4778,Featured,Toasted Cheddar Chalupa Box,"Includes one Toasted Cheddar Chalupa, one Crunchy Taco, Cinnamon Twists, and a medium fountain drink.",6.59 USD
+4778,Featured,Brisk® Dragon Paradise™ Sparkling Iced Tea,,2.63 USD
+4778,Featured,Dole® Lemonade Strawberry Squeeze,,2.63 USD
+4778,Featured,Taco &amp; Burrito Cravings Pack,Includes 4 Crunchy Tacos and 4 Beefy 5-layer Burritos,19.2 USD
+4778,Featured,Taco Party Pack,"Your choice of 12 of the following tacos: Crunchy or Soft Tacos, Crunchy or Soft Taco Supremes®.",21.59 USD
+4779,Picked for you,Famous Bowl,"Creamy mashed potatoes, sweet corn, and bite-sized chunks of crispy chicken are layered together then drizzled with home-style gravy and topped with a perfect blend of three shredded cheeses.",6.59 USD
+4779,Picked for you,5 pc. Crispy Tenders Box,"5 Extra Crispy tenders, 2 sides of your choice, a biscuit, 2 dipping sauces, and a medium drink.",13.19 USD
+4779,Picked for you,8 pc. Family Bucket Meal,"Feeds 3-4. 8 pieces of our freshly prepared World Famous Chicken, available in Original Recipe or Extra Crispy, 2 large sides of your choice, and 4 biscuits.",30.35 USD
+4779,Picked for you,Large Popcorn Nuggets,All white meat Popcorn Nuggets.,5.87 USD
+4779,Picked for you,12 pc. Family Bucket Meal,"Feeds 5-6. 12 pieces of our freshly prepared World Famous Chicken, available in Original Recipe or Extra Crispy, 3 large sides of your choice, and 6 biscuits.",41.99 USD
+4779,Family Bucket Meals,8 pc. Family Bucket Meal,"Feeds 3-4. 8 pieces of our freshly prepared World Famous Chicken, available in Original Recipe or Extra Crispy, 2 large sides of your choice, and 4 biscuits.",30.35 USD
+4779,Family Bucket Meals,8 pc. Family Fill Up Bucket Meal,"Feeds 3-4. 8 pieces of our freshly prepared chicken, available in Original Recipe or Extra Crispy, 1 large mashed potatoes &amp; gravy, 1 large mashed potatoes, 1 large cole slaw, and 4 biscuits.",27.95 USD
+4779,Family Bucket Meals,10 Piece Feast,"10 pieces of our freshly prepared chicken, available in Original Recipe or Extra Crispy, 2 large mashed potatoes, a gravy, a large cole slaw, 4 biscuits, a beverage bucket, and 4 cookies.",40.8 USD
+4779,Family Bucket Meals,12 pc. Family Bucket Meal,"Feeds 5-6. 12 pieces of our freshly prepared World Famous Chicken, available in Original Recipe or Extra Crispy, 3 large sides of your choice, and 6 biscuits.",41.99 USD
+4779,Family Bucket Meals,16 pc. Family Bucket Meal,"Feeds 7-8. 16 pieces of our freshly prepared World Famous Chicken, available in Original Recipe or Extra Crispy, 4 large sides of your choice, and 8 biscuits.",53.99 USD
+4779,World Famous Buckets,Sides Lovers 8 pc. Chicken Meal,"8 pieces of our World Famous Chicken, 3 large sides of your choice, and 4 biscuits.",32.39 USD
+4779,World Famous Buckets,8 pc. Chicken,"8 pieces of our freshly prepared chicken, available in Original Recipe or Extra Crispy.",22.55 USD
+4779,World Famous Buckets,12 pc. Chicken,"12 pieces of our freshly prepared chicken, available in Original Recipe or Extra Crispy.",30.23 USD
+4779,World Famous Buckets,16 pc. Chicken,"16 pieces of our freshly prepared chicken, available in Original Recipe or Extra Crispy.",39.11 USD
+4779,World Famous Buckets,8 Tenders Bucket,8 pieces of our freshly prepared Extra Crispy Tenders served with 4 dipping sauces.,20.39 USD
+5727,Appetizers ,Chicken Fried Steak Biscuits,Green tomato marmalade.,2.75 USD
+5727,Appetizers ,Short Rib Strudel,"Sauteed onions, roasted garlic, and horseradish.",2.95 USD
+5727,Appetizers ,Beef Brisket Tostadas,Chimichurri and cotija cheese.,2.75 USD
+5727,Appetizers ,Beef Meatballs,,2.5 USD
+5816,Picked for you,Cheese Thin Crust Pizza,Signature thin crust.,12.59 USD
+5816,Picked for you,Double Dough Pizza,Twice the crust with a hand braided edge.,13.59 USD
+5816,Picked for you,Fried Chicken,Fresh fried chicken breaded in house and fried fresh.,10.49 USD
+5816,Picked for you,Jimano's Beef Sandwich,Italian beef with cheese and giardiniera.,10.97 USD
+5816,Picked for you,Taste of Mexico Stuffed Pizza,"Ground beef, onion, tomatoes, black olives, jalapenos, mozzarella, and cheddar cheese.",27.95 USD
+5816,Appetizers,Steak Cut Fries,,3.69 USD
+5816,Appetizers,Side of Nacho Cheese,,2.29 USD
+5816,Appetizers,Fried Mushrooms with Ranch,Whole fresh mushrooms breaded in house.,8.99 USD
+5816,Appetizers,Mozzarella Sticks,Served with red sauce.,8.99 USD
+5816,Appetizers,Jalapeno Poppers,Served with spicy ranch dressing.,8.99 USD
+5816,Appetizers,Garlic Cheese Bread,,6.14 USD
+5816,Appetizers,Pizza Puff,,4.79 USD
+5816,Appetizers,Jimano's Famous Mouth Watering Breadstick,,8.99 USD
+5816,Appetizers,Cheese Curds with Red Sauce,,8.99 USD
+5816,Appetizers,Tater Tots,,4.49 USD
+7584,Picked for you,"12"" Steak Supreme","Thinly sliced steak grilled with onions, green peppers, and mushrooms on a freshly baked roll with melted white American cheese and mayo.",14.28 USD
+7584,Picked for you,"12"" Steak Classic",Thinly sliced steak grilled with onions on a freshly baked roll with melted white American cheese and mayo.,13.68 USD
+7584,Picked for you,"12"" Chicken Malibu",Chunks of marinated chicken breast grilled with pineapple and black forest ham on a freshly baked roll with melted Swiss cheese and mayo.,14.28 USD
+7584,Picked for you,"7"" Steak Classic",Thinly sliced steak grilled with onions on a freshly baked roll with melted white American cheese and mayo.,8.88 USD
+7584,Picked for you,"12"" Steak Bacon Cheddar",Thinly sliced steak grilled with onions and bacon on a freshly baked roll with melted cheddar cheese and mayo.,14.28 USD
+7584,"7"" Chicken Cheesesteaks","7"" Chicken Supreme","Chunks of marinated chicken breast grilled with onions, green peppers, and mushrooms on a freshly baked roll with melted white American cheese and mayo.",9.24 USD
+7584,"7"" Chicken Cheesesteaks","7"" Chicken Classic",Chunks of marinated chicken breast grilled with onions on a freshly baked roll with melted white American cheese and mayo.,8.64 USD
+7584,"7"" Chicken Cheesesteaks","7"" Chicken Malibu",Chunks of marinated chicken breast grilled with pineapple and black forest ham on a freshly baked roll with melted Swiss cheese and mayo.,9.48 USD
+7584,"7"" Chicken Cheesesteaks","7"" Chicken Bacon Cheddar",Chunks of marinated chicken breast grilled with onions and bacon on a freshly baked roll with melted cheddar cheese and mayo.,9.24 USD
+7584,"7"" Chicken Cheesesteaks","7"" Chicken Primavera","Chunks of marinated chicken breast grilled with onions, broccoli, and zucchini on a freshly baked roll with melted white American cheese and mayo.",9.24 USD
+7584,"7"" Chicken Cheesesteaks","7"" Chicken Luigi",Chunks of marinated chicken breast grilled with onions and pepperoni on a freshly baked roll with melted provolone cheese and ranch.,9.24 USD
+7584,"12"" Chicken Cheesesteaks","12"" Chicken Supreme","Chunks of marinated chicken breast grilled with onions, green peppers, and mushrooms on a freshly baked roll with melted white American cheese and mayo.",14.04 USD
+7584,"12"" Chicken Cheesesteaks","12"" Chicken Classic",Chunks of marinated chicken breast grilled with onions on a freshly baked roll with melted white American cheese and mayo.,13.44 USD
+7584,"12"" Chicken Cheesesteaks","12"" Chicken Malibu",Chunks of marinated chicken breast grilled with pineapple and black forest ham on a freshly baked roll with melted Swiss cheese and mayo.,14.28 USD
+7584,"12"" Chicken Cheesesteaks","12"" Chicken Bacon Cheddar",Chunks of marinated chicken breast grilled with onions and bacon on a freshly baked roll with melted cheddar cheese and mayo.,14.04 USD
+7752,Picked for you,Consome,"8oz of birria broth, with onions, cilantro, and lime. Perfect to pair with tacos de birria or tacos vampiros.",2.5 USD
+7752,Picked for you,Asada Taco (Steak),,2.5 USD
+7752,Picked for you,Taco Vampiro,"Same thing as a taco de birria, but with melted cheese inside. (Single taco)",3.5 USD
+7752,Picked for you,Taco De Birria,"A traditional taco made with beef and pork stew, simmered slowly with Mexican spices.  (Single taco)",3.25 USD
+7752,Picked for you,Quesadilla,"A large flour tortilla filled with melted cheese and your choice of meat. Served with lettuce, onions, tomatoes, sour cream, and guacamole on the side.",7.99 USD
+7752,Street Tacos,Asada Taco (Steak),,2.5 USD
+7752,Street Tacos,Carnitas Taco (Pork),,2.25 USD
+7752,Street Tacos,Chicken Taco,,2.25 USD
+7752,Specialty Tacos,Taco De Birria,"A traditional taco made with beef and pork stew, simmered slowly with Mexican spices.  (Single taco)",3.25 USD
+7752,Specialty Tacos,Taco Vampiro,"Same thing as a taco de birria, but with melted cheese inside. (Single taco)",3.5 USD
+7752,Specialty Tacos,Taco Dorado,"A deep fried taco filled with potatoes and topped with cabbage, pickled onions, pork carnitas, and a special tomato salsa. (Single taco)",3.25 USD
+7752,Tortas,Torta Ahogada,"A typical sandwich from Guadalajara, a crispy bread roll, filled with beans and pork carnitas, is ""drowned"" in a special tomato salsa. Topped with pickled onions and lime.",9.99 USD
+7752,Quesadillas,Quesadilla,"A large flour tortilla filled with melted cheese and your choice of meat. Served with lettuce, onions, tomatoes, sour cream, and guacamole on the side.",7.99 USD
+7752,Burritos,Supreme Burrito,"A large flour tortilla filled with your choice of meat, rice, beans, cheese, tomato, onions, lettuce, sour cream, and guacamole. ",7.99 USD
+7752,Sides,Consome,"8oz of birria broth, with onions, cilantro, and lime. Perfect to pair with tacos de birria or tacos vampiros.",2.5 USD
+7778,Picked for you,3-Cheese Queso &amp; Chips,"Our signature 3-Cheese Queso, served with freshly fried tortilla chips seasoned with salt and lime. [Cal 940]",6.45 USD
+7778,Picked for you,Salsa &amp; Chips,"Choice of salsa, served with freshly fried  tortilla chips seasoned with salt and lime. [Cal 580-680]",4.0 USD
+7778,Picked for you,Queso Diablo &amp; Chips,"Our spicy signature Queso Diablo, served with freshly fried tortilla chips seasoned with salt and lime. Spice level 3/4. [Cal 940]",6.45 USD
+7778,Picked for you,Diet Coke® 20 oz Bottle Beverage,[Cal 0],4.0 USD
+7778,Picked for you,Side of Cilantro Lime Rice,Long grain white rice cooked in-house and seasoned with lime juice and freshly chopped cilantro. [Cal 190],2.45 USD
+7778,Great for Groups,Taco Kit (Serves 10),"Build your own tacos with chicken, steak or pork and all the fixings for 10 people, including hand-crafted guacamole, pico de gallo, salsa, pickled red onions, shredded cheese, lettuce, warm tortillas and tortilla chips. Easy to serve and perfect for any occasion. Serves 10 based on 2 tacos per person. [Cal 7720 – 9640]
+
+Maximum order number is 3. For groups larger than 10, visit our catering menu at catering.qdoba.com.",0.0 USD
+7778,Great for Groups,Family Meals (Serves 4-5),"Feed the family for less with all of the fixings to make flavorful bowls &amp; tacos or nachos at home! Your choice of chicken or steak, signature 3-cheese queso, tortilla chips, plus all the toppings and flavors to make your Family Meal your own. [Cal 1170 – 9640]
+
+Maximum order number is 3. For groups of 10, try our Taco Kit. For groups larger than 10, visit our catering menu at catering.qdoba.com. ",0.0 USD
+7778,Bowls,Create Your Own Bowl,"Choice of protein, rice, beans, flavorful salsas, sauces, and toppings. Top it with with guac and queso at no extra cost. [Cal 310-330]",0.0 USD
+7778,Bowls,Chicken Protein Bowl,"Double portion of freshly grilled adobo chicken and hand-sliced and sautéed fajita veggies, crisp lettuce, freshly made pico de gallo,  salsa verde, hand-smashed guac and black beans. [Cal 500]
+
+For additional ingredients or substitutions, please order a Create Your Own Entree.",13.15 USD
+7778,Bowls,Chicken Queso Bowl,"Grilled adobo chicken, signature 3-Cheese queso, pico de gallo, shredded 3-cheese blend, chile corn salsa, cilantro lime rice, and black beans, served in a bowl. [Cal 750]
+
+For additional ingredients or substitutions, please order a Create Your Own Entree.",11.2 USD
+7778,Bowls,Fresca Chicken Bowl,"Grilled adobo chicken,  jalapeno verde, salsa verde, pickled red onions and cotija cheese atop crisp romaine lettuce, cilantro lime rice, and black beans. [Cal 490]
+
+For additional ingredients or substitutions, please order a Create Your Own Entree.",11.3 USD
+7778,Bowls,Cholula® Hot &amp; Sweet Chicken Bowl,"Cholula® Hot &amp; Sweet Chicken made with Cholula® Original Hot Sauce and real honey paired with pico de gallo, cilantro lime rice, black beans, sour cream, and cotija cheese. [Cal 590]
+
+For additional ingredients or substitutions, please order a Create Your Own Entree.",12.05 USD
+7778,Bowls,IMPOSSIBLE™ Fajita Bowl,"IMPOSSIBLE™ Meat Made From Plants and grilled fajita veggies with cilantro lime rice, black beans, salsa verde, and chile corn salsa served in a bowl or wrapped in a flour or whole wheat tortilla. [Cal 580]
+
+For additional ingredients or substitutions, please order a Create Your Own Entree.",13.0 USD
+7778,Bowls,Fajita Vegan Bowl,"Hand-sliced and sautéed fajita veggies with hand-craftd guacamole, freshly made pico de gallo, chile corn salsa, salsa verde, black beans, and seasoned brown rice. Vegan. [Cal 530]
+
+For additional ingredients or substitutions, please order a Create Your Own Entree.",10.7 USD
+7778,Bowls,Create Your Own Mini Bowl,"A smaller version of our create your own bowl, with choice of protein, rice, beans, and flavorful toppings. [Cal 150-260]",0.0 USD
+8111,Breakfast Dishes,Huevos Rancheros,,8.42 USD
+8111,Breakfast Dishes,Ham and Egg Scramble,Cheese and Mexican salsa.,8.44 USD
+8111,Breakfast Dishes,Machaca Plate,"Shredded beef, bell pepper, onion and tomato scrambled with eggs",8.44 USD
+8324,Picked for you,The California,"[UPDATE: Washington Serviceware restriction, you can add-on serviceware under ""Serviceware Add-on""] 
+1/3 pound handcrafted Angus Blend Patty, honey-cured bacons,  fried egg, fresh avocado, swiss cheese, tomato, aioli, and house sauce. Garnished with Freshly Ground Pepper 
+
+Disclaimer: Food in containers, bag, or cup may get cold, stale, and soggy after delivery and pickup. Menu based on added commissions, fees, and/or monthly subscriptions. Our burgers are cut in half in vertical position (trust us, getting a bit colder burger is better than a soggy burger). Burger may be bland without sauces. Patty is cooked Medium to Medium-well (Residual heat will cook to well-done after delivery/pickup). Recommend to dine-in for best burger experience. ",14.95 USD
+8324,Picked for you,Bacon Cheese Burger,"[UPDATE: Washington Serviceware restriction, you can add-on serviceware under ""Serviceware Add-on""; Veggies are excluded by default but it can be added under ""Add-ons""] 
+1/3 pound handcrafted Angus Blend Patty, honey-cured bacons, American cheese, mayo, house sauce. Garnished with Freshly Ground Pepper.
+
+Disclaimer: Food in containers, bag, or cup may get cold, stale, and soggy after delivery and pickup. Menu based on added commissions, fees, and/or monthly subscriptions. Our burgers are cut in half in vertical position (trust us, getting a bit colder burger is better than a soggy burger). Burger may be bland without sauces. Patty is cooked Medium to Medium-well (Residual heat will cook to well-done after delivery/pickup). Recommend to dine-in for best burger experience.",13.8 USD
+8324,Picked for you,The Tennessee,"[UPDATE: Washington Serviceware restriction, you can add-on serviceware under ""Serviceware Add-on""] 
+
+*Contains Grilled/Burnt Cheeses with Smashed Patties for crispness
+
+Double 1/6lbs Smashed Patties, Double Grilled Cheeses, Caramelized Onions, Aioli, House Sauce
+
+Disclaimer: Food in containers, bag, or cup may get cold, stale, and soggy after delivery and pickup. Menu based on added commissions, fees, and/or monthly subscriptions. Burger may be bland without sauces. Patty is cooked Well-done. Recommend to dine-in for best burger experience.",12.65 USD
+8324,Picked for you,Cheese Burger,"[UPDATE: Washington Serviceware restriction, you can add-on serviceware under ""Serviceware Add-on""; Veggies are excluded by default but it can be added under ""Add-ons""] 
+1/3 pound handcrafted Angus beef, American cheese, mayo, and house sauce. Garnished with Freshly Ground Pepper. 
+
+Disclaimer: Food in containers, bag, or cup may get cold, stale, and soggy after delivery and pickup. Menu based on added commissions, fees, and/or monthly subscriptions. Our burgers are cut in half in vertical position (trust us, getting a bit colder burger is better than a soggy burger). Burger may be bland without sauces. Patty is cooked Medium to Medium-well (Residual heat will cook to well-done after delivery/pickup). Recommend to dine-in for best burger experience.",11.5 USD
+8324,Picked for you,Oreo Shake,"[UPDATE: Washington Serviceware restriction, you can add-on serviceware under ""Serviceware Add-on""] 
+Real Vanilla ice cream, real Oreos, milk, and whip cream.
+
+Disclaimer: Shakes may get watery and warm after delivery and pickup. Menu based on added commissions, fees, and/or monthly subscriptions. Our Shakes are wrapped to prevent spillage and protection against COVID. Recommend to dine-in for best Shake experience.",7.5 USD
+8324,Monthly Special,Summertime Magic (Pineapple Sorbet),"**NOTICE: SORBET WILL MELT AS SOON AS IT IS MADE. HIGHLY RECOMMEND TO DINE-IN FOR BEST EXPERIENCE
+
+Pineapple Sorbet: Real Pineapples, Vanilla Ice Cream, Lemon Juice, Pineapple Juice
+
+*Summertime Magic compliments Summertime Joy, try them together!",7.48 USD
+8324,Monthly Special,Summertime Joy (Hawaiian Burger),"**No Modification or Substitutions**
+
+Hawaiian Burger: Toasted Buns, Angus Beef, Swiss Cheese, Teriyaki/K-BBQ sauce, Grilled Pineapple, Lettuce, Tomatoes, Aioli, Garnished with Fresh Pineapple piece(s). Cut-in-half by default",13.8 USD
+8324,Monthly Special,The Possible (Vegan Plant-based Burger),"*Note: we use the same grill to cook the vegan patty, we will try our best to avoid cross-contamination
+
+The Possible: Toasted Vegan Bun, Vegan Plant-based Patty, Vegan Cheddar Cheese, Teriyaki/K-BBQ, Vegan Mayo, Lettuce, Tomatoes, Pickles, Red Onions, Garnished with Black Pepper. Cut-in-half by default
+
+** No Modification or Substitutions",15.53 USD
+8324,Classic Burgers,Bacon Cheese Burger,"[UPDATE: Washington Serviceware restriction, you can add-on serviceware under ""Serviceware Add-on""; Veggies are excluded by default but it can be added under ""Add-ons""] 
+1/3 pound handcrafted Angus Blend Patty, honey-cured bacons, American cheese, mayo, house sauce. Garnished with Freshly Ground Pepper.
+
+Disclaimer: Food in containers, bag, or cup may get cold, stale, and soggy after delivery and pickup. Menu based on added commissions, fees, and/or monthly subscriptions. Our burgers are cut in half in vertical position (trust us, getting a bit colder burger is better than a soggy burger). Burger may be bland without sauces. Patty is cooked Medium to Medium-well (Residual heat will cook to well-done after delivery/pickup). Recommend to dine-in for best burger experience.",13.8 USD
+8324,Classic Burgers,Cheese Burger,"[UPDATE: Washington Serviceware restriction, you can add-on serviceware under ""Serviceware Add-on""; Veggies are excluded by default but it can be added under ""Add-ons""] 
+1/3 pound handcrafted Angus beef, American cheese, mayo, and house sauce. Garnished with Freshly Ground Pepper. 
+
+Disclaimer: Food in containers, bag, or cup may get cold, stale, and soggy after delivery and pickup. Menu based on added commissions, fees, and/or monthly subscriptions. Our burgers are cut in half in vertical position (trust us, getting a bit colder burger is better than a soggy burger). Burger may be bland without sauces. Patty is cooked Medium to Medium-well (Residual heat will cook to well-done after delivery/pickup). Recommend to dine-in for best burger experience.",11.5 USD
+8324,Classic Burgers,Hamburger,"[UPDATE: Washington Serviceware restriction, you can add-on serviceware under ""Serviceware Add-on""; Veggies are excluded by default but it can be added under ""Add-ons""] 
+
+1/3 pound handcrafted Angus Blend Patty,  mayo, house sauce. Garnished with Freshly Ground Pepper. 
+
+Disclaimer: Food in containers, bag, or cup may get cold, stale, and soggy after delivery and pickup. Menu based on added commissions, fees, and/or monthly subscriptions. Our burgers are cut in half in vertical position (trust us, getting a bit colder burger is better than a soggy burger). Burger may be bland without sauces. Patty is cooked Medium to Medium-well (Residual heat will cook to well-done after delivery/pickup). Recommend to dine-in for best burger experience.",11.0 USD
+8324,Signature Burgers,The Bulgogi,"[UPDATE: Washington Serviceware restriction, you can add-on serviceware under ""Serviceware Add-on""] 
+""Featured in Eater Seattle"" 
+Korean-style Marinated Sliced Ribeye, Grilled Jalapenos, Caramelized Onions, swiss cheese, lettuce, tomato, and aioli. Garnished with Roasted Garlic. 
+
+Disclaimer: Food in containers, bag, or cup may get cold, stale, and soggy after delivery and pickup. Menu based on added commissions, fees, and/or monthly subscriptions. Our burgers are cut in half in vertical position (trust us, getting a bit colder burger is better than a soggy burger). Burger may be bland without sauces. Marinated Sliced Ribeye is cooked well-done. Recommend to dine-in for best burger experience.",15.55 USD
+8324,Signature Burgers,The California,"[UPDATE: Washington Serviceware restriction, you can add-on serviceware under ""Serviceware Add-on""] 
+1/3 pound handcrafted Angus Blend Patty, honey-cured bacons,  fried egg, fresh avocado, swiss cheese, tomato, aioli, and house sauce. Garnished with Freshly Ground Pepper 
+
+Disclaimer: Food in containers, bag, or cup may get cold, stale, and soggy after delivery and pickup. Menu based on added commissions, fees, and/or monthly subscriptions. Our burgers are cut in half in vertical position (trust us, getting a bit colder burger is better than a soggy burger). Burger may be bland without sauces. Patty is cooked Medium to Medium-well (Residual heat will cook to well-done after delivery/pickup). Recommend to dine-in for best burger experience. ",14.95 USD
+8324,Signature Burgers,The Tennessee,"[UPDATE: Washington Serviceware restriction, you can add-on serviceware under ""Serviceware Add-on""] 
+
+*Contains Grilled/Burnt Cheeses with Smashed Patties for crispness
+
+Double 1/6lbs Smashed Patties, Double Grilled Cheeses, Caramelized Onions, Aioli, House Sauce
+
+Disclaimer: Food in containers, bag, or cup may get cold, stale, and soggy after delivery and pickup. Menu based on added commissions, fees, and/or monthly subscriptions. Burger may be bland without sauces. Patty is cooked Well-done. Recommend to dine-in for best burger experience.",12.65 USD
+8324,Signature Burgers,The Katsu,"[UPDATE: Washington Serviceware restriction, you can add-on serviceware under ""Serviceware Add-on""] 
+Japanese-style Double panko-battered chicken cutlet, swiss cheese, Japanese-style mixed veggies with white dressing, and katsu sauce. Garnished with Sesame Seeds. 
+
+Disclaimer: Food in containers, bag, or cup may get cold, stale, and soggy after delivery and pickup. Menu based on added commissions, fees, and/or monthly subscriptions. Our burgers are cut in half in vertical position (trust us, getting a bit colder burger is better than a soggy burger). Burger may be bland without sauces. Patty is Fried with Vegetable Oil, fully cooked. Recommend to dine-in for best burger experience.",13.8 USD
+8329,Picked for you,"Bacon, Gouda &amp; Egg Sandwich","Sizzling applewood-smoked bacon, Parmesan cage-free egg frittata and melted aged Gouda on an artisan roll. - HIGH-PROTEIN",5.45 USD
+8329,Picked for you,Cheese Danish,"Flaky, butter croissant dough with soft, warm cheese in the center. - VEGETARIAN",3.95 USD
+8329,Picked for you,Chocolate Croissant,"Two generous pieces of chocolate wrapped in a butter croissant with soft, flaky layers and a golden-brown crust. - VEGETARIAN",3.95 USD
+8329,Picked for you,"Sausage, Cheddar &amp; Egg Sandwich","A savory sausage patty, fluffy cage-free eggs and aged Cheddar cheese on a perfectly toasted English muffin. - HIGH-PROTEIN",5.15 USD
+8329,Picked for you,"Double-Smoked Bacon, Cheddar &amp; Egg Sandwich","Bacon smoked for six hours over hickory wood chips, stacked with a cage-free fried egg, topped with a melted slice of sharp Cheddar cheese—all on our signature croissant bun.
+- HIGH-PROTEIN",6.25 USD
+8329,Hot Coffees,Caffè Americano,"Espresso shots topped with hot water create a light layer of crema culminating in this wonderfully rich cup with depth and nuance. Pro Tip: For an additional boost, ask your barista to try this with an extra shot.",3.15 USD
+8329,Hot Coffees,Caffè Misto,A one-to-one combination of fresh-brewed coffee and steamed milk add up to one distinctly delicious coffee drink remarkably mixed.,3.75 USD
+8329,Hot Coffees,Featured Starbucks® Dark Roast Coffee,"This full-bodied dark roast coffee with bold, robust flavors showcases our roasting and blending artistry—an essential blend of balanced and lingering flavors.",2.95 USD
+8329,Hot Coffees,Pike Place® Roast,"From our first store in Seattle’s Pike Place Market to our coffeehouses around the world, customers requested a freshly brewed coffee they could enjoy throughout the day. In 2008 our master blenders and roasters created this for you—a smooth, well-rounded blend of Latin American coffees with subtly rich flavors of chocolate and toasted nuts, it’s served fresh every day at a Starbucks® store near you.",2.95 USD
+8329,Hot Coffees,Decaf Pike Place® Roast,"From our first store in Seattle’s Pike Place Market to our coffeehouses around the world, customers requested a freshly brewed coffee they could enjoy throughout the day. In 2008 our master blenders and roasters created this for you—a smooth, well-rounded blend of Latin American coffees with subtly rich flavors of chocolate and toasted nuts, it’s served fresh every day at a Starbucks® store near you. (Decaf as you like it.)",2.95 USD
+8329,Hot Coffees,Cappuccino,"Dark, rich espresso lies in wait under a smoothed and stretched layer of thick milk foam. An alchemy of barista artistry and craft.",4.25 USD
+8329,Hot Coffees,Flat White,"Smooth ristretto shots of espresso get the perfect amount of steamed whole milk to create a not-too-strong, not-too-creamy, just-right flavor.",4.95 USD
+8329,Hot Coffees,Honey Almondmilk Flat White,"This flat white intentionally pairs almondmilk and Starbucks® Blonde Espresso Roast with a hint of honey, making a perfect amount of creamy, nutty sweetness.",5.95 USD
+8329,Hot Coffees,Caffè Latte,"Our dark, rich espresso balanced with steamed milk and a light layer of foam. A perfect milk-forward warm-up.",4.25 USD
+8329,Hot Coffees,Cinnamon Dolce Latte,"We add freshly steamed milk and cinnamon dolce-flavored syrup to our classic espresso, topped with sweetened whipped cream and a cinnamon dolce topping to bring you specialness in a treat.",5.65 USD
+8334,Picked for you,Snow Wings,This is for another Dry rub wings. It's a great mixture of Parmesan cheese with onion powder. Another unique way to enjoy wings,14.5 USD
+8334,Picked for you,Sichuan Wings,"Unlike traditional wet sauce, this is a dry rub, we're one of the first restaurants to create this menu in NW area. It is made from raw Sichuan peppers that are roasted. With a hint of spice, it is a unique and new way to enjoy wings.",14.5 USD
+8334,Picked for you,Corn Cheese,Classic Korean side dish or appetizer. Charbroiled with melted cheese smothered over pan-roasted corn.,17.5 USD
+8334,Picked for you,Korean Wings,"Our signature sauce. Korean-style with a gochujang-based sauce, topped with chopped green onion.",14.5 USD
+8334,Picked for you,Soy Garlic Wings,Soy Garlic is one of our classic sauces created in our kitchen. It is a sweet garlicky wet sauce.,14.5 USD
+8334,Chicken,Pride Chicken,"Our traditional Korean style fried chicken. Comes with 2 breasts, 2 wings, 2 drumsticks and 4 thighs.",20.5 USD
+8334,Chicken,Korean Wings,"Our signature sauce. Korean-style with a gochujang-based sauce, topped with chopped green onion.",14.5 USD
+8334,Chicken,Snow Wings,This is for another Dry rub wings. It's a great mixture of Parmesan cheese with onion powder. Another unique way to enjoy wings,14.5 USD
+8334,Chicken,Sichuan Wings,"Unlike traditional wet sauce, this is a dry rub, we're one of the first restaurants to create this menu in NW area. It is made from raw Sichuan peppers that are roasted. With a hint of spice, it is a unique and new way to enjoy wings.",14.5 USD
+8334,Chicken,Soy Garlic Wings,Soy Garlic is one of our classic sauces created in our kitchen. It is a sweet garlicky wet sauce.,14.5 USD
+8334,Chicken,Chili Jam Wings,Traditional Thai style sweet and spicy sauce,14.5 USD
+8334,Chicken,Naked Wings,You can now enjoy our wings without any sauces or rubs!,14.5 USD
+8334,Chicken,Popcorn Chicken,Our popcorn chicken is made with thigh meat and we brine it like all our chicken. What does that mean? More flavor!,19.5 USD
+8334,Chicken,Chicken Tenders,"100% real tender, all - white meat chicken, breaded lightly and fried fresh to perfection.",18.5 USD
+8334,Chicken,Chicken Sandwich,Deep fried boneless chicken served drizzled with our famous in-house Korean sauce and jalapenos.,13.5 USD
+8336,Picked for you,Large Strips,"Large chicken strips. Regular combo includes small side, roll, and drink. The large combo includes sides 2 pieces, a roll, and a large drink.",21.33 USD
+8336,Picked for you,Mac n' Cheese,,4.89 USD
+8336,Picked for you,Family Meals with Sides,"Include a combination of breasts, wings, legs, and thighs, served with large sides 2 pieces.",39.56 USD
+8336,Picked for you,Meal (3 pcs),"Thighs 2 pieces and legs or breasts 2 pieces and wing. Regular combo includes small side, roll, and drink. The large combo includes sides 2 pieces, a roll, and a large drink.",15.3 USD
+8336,Picked for you,Small Strips,"Small chicken strips. Regular combo includes small side, roll, and drink. The large combo includes sides 2 pieces, a roll, and a large drink.",13.69 USD
+8336,Combo Meals,Meal (2 pcs),"Breast and wing or leg and thigh. Regular combo includes small side, roll, and drink. The large combo includes sides 2 pieces, a roll, and a large drink.",11.62 USD
+8336,Combo Meals,Meal (3 pcs),"Thighs 2 pieces and legs or breasts 2 pieces and wing. Regular combo includes small side, roll, and drink. The large combo includes sides 2 pieces, a roll, and a large drink.",15.3 USD
+8336,Combo Meals,Small Strips,"Small chicken strips. Regular combo includes small side, roll, and drink. The large combo includes sides 2 pieces, a roll, and a large drink.",13.69 USD
+8336,Combo Meals,Large Strips,"Large chicken strips. Regular combo includes small side, roll, and drink. The large combo includes sides 2 pieces, a roll, and a large drink.",21.33 USD
+8336,Combo Meals,Snack,,8.15 USD
+8336,Chicken,Chicken (1 pc),,3.4 USD
+8336,Chicken,Chicken Strips,,10.52 USD
+8336,Chicken,Chicken Tenders (3 pcs),Snack with a roll.,8.16 USD
+8336,Family Meals,Family Meals,"Includes a combination of breasts, wings, legs, and thighs.",26.37 USD
+8336,Family Meals,Family Meals with Sides,"Include a combination of breasts, wings, legs, and thighs, served with large sides 2 pieces.",39.56 USD
+8366,Picked for you,18 wings,Tossed in up to 3 sauces,28.55 USD
+8366,Picked for you,12 wings,Tossed in up to 2 sauces,20.85 USD
+8366,Picked for you,5 Tenders,Tossed in 1 sauce,12.05 USD
+8366,Picked for you,Fried Garlic Cheese Curds .,Served with marinara,10.95 USD
+8366,Picked for you,Fried Pickle Chips,"Breaded seasoned pickle chips, served with Bigger Badder Cheese Sauce ",8.2 USD
+8366,Wings,6 wings,Tossed in 1 sauce,12.05 USD
+8366,Wings,12 wings,Tossed in up to 2 sauces,20.85 USD
+8366,Wings,18 wings,Tossed in up to 3 sauces,28.55 USD
+8366,Wings,7-Alarm Wing,one 7-Alarm Wing,2.15 USD
+8366,Tenders,5 Tenders,Tossed in 1 sauce,12.05 USD
+8366,Tenders,8 tenders,Tossed in up to 2 sauces,20.85 USD
+8366,Tenders,12 tenders,Tossed in up to 3 sauces,28.55 USD
+8366,Burgers,Dome Burger,"Lettuce, tomato, onion, cheddar cheese, and house sauce on a brioche bun",10.95 USD
+8366,Burgers,Backfire Burger,"4-Alarm sauce, cheddar, pepper jack, bacon, lettuce, tomato, pickles, and onion on a brioche bun",11.5 USD
+8366,Burgers,Beyond The Burger,"Plant-based patty with mixed greens, tomato, onion, garlic mayo, and jack cheese",13.15 USD
+8390,Picked for you,Rock Salted Roasted Prime Rib,"Slow-roasted prime rib, herbs and spices, au jus, and horseradish sauce, served with a choice of two sides. Consuming raw or undercooked foods may increase your risk of foodborne illness, especially in people with certain illnesses.
+",43.0 USD
+8390,Picked for you,Rib Eye,"Consuming raw or undercooked foods may increase your risk of foodborne illness, especially in people with certain illnesses.",46.0 USD
+8390,Picked for you,Stanford’s Burger,"Angus beef blend, mayonnaise, pickles, cheddar, lettuce, tomato, red onion, and brioche bun. Served with choice of French fries, side house salad, cup of soup, or coleslaw. Can be ordered raw or undercooked. Consuming raw or undercooked foods may increase your risk of foodborne illness, especially in people with certain illnesses.",17.0 USD
+8390,Picked for you,Pepper Bacon Macaroni &amp; Cheese Pasta,"Swiss, fontina, cheddar, blue cheese, and black pepper bacon.",17.0 USD
+8390,Picked for you,Hand Breaded Buttermilk Chicken Tenders,"House-made buttermilk batter, fries, and coleslaw.",21.0 USD
+8390,Appetizers,Iconic Cheese Bread,"Italian herb Focaccia bread, and four cheese spread.",7.0 USD
+8390,Appetizers,Creamed Spinach &amp; Artichoke Dip,"Grilled flatbread, and tri color tortilla chips.",15.0 USD
+8390,Appetizers,Crispy Brussels Sprouts,"balsamic glaze, spicy aioli, and garlic aioli dipping sauces.",11.0 USD
+8390,Appetizers,Pan Seared Crab Cakes,"Arugula, roasted red pepper remoulade, and parsley.",17.0 USD
+8390,Appetizers,Onion Rings,Shaved parmesan buttermilk garlic dipping sauce.,12.0 USD
+8390,Appetizers,Stanford's Wings,"Choice of classic buffalo, BBQ, or soy ginger.",15.0 USD
+8390,Appetizers,Spinach Stuffed Mushrooms,"Caps stuffed with spinach, artichoke hearts, parmesan, Jack cheeses, and topped with herb Focaccia bread crumbs.",13.0 USD
+8390,Soup &amp; Salads,Caesar Salad,"Romaine hearts, aged parmesan, house-made garlic croutons, fried capers, and Caesar dressing.",7.0 USD
+8390,Soup &amp; Salads,Southwest Chop,"Black beans, corn, grape tomatoes, tortilla strips, monterey Jack and cheddar cheeses, chipotle BBQ sauce, and creamy pesto dressing.",15.0 USD
+8390,Soup &amp; Salads,Cobb Salad,"Crisp romaine, pepper bacon, avocado, hard-boiled egg, grape tomatoes, blue cheese crumbles, and blue cheese dressing.",14.0 USD
+8417,Picked for you,2 for $25 (Price may vary by location or selection.),"Two Entrees + One Appetizer
+(For menu item descriptions, please see the regular menu item)",30.09 USD
+8417,Picked for you,12 oz. Ribeye*,"Rich, tender and juicy.  Our marbled, USDA Select ribeye steak* is served hot off the grill.  Served with garlic mashed potatoes and steamed broccoli.",28.79 USD
+8417,Picked for you,Chicken Wonton Tacos,Sweet Asian chile marinated grilled chicken stuffed into crispy wonton shells topped with our signature coleslaw and cilantro.,11.79 USD
+8417,Picked for you,Triple Chocolate Meltdown®,"Warm, rich, fudge-filled chocolate cake is drizzled with hot fudge. Served with vanilla ice cream.",8.79 USD
+8417,Picked for you,NEW Sugar Dusted Donut Dippers,"Golden brown, crispy, and delicious donut bites tossed and shaken in powdered sugar. Served hot and fresh in the bag ready to dip in Caramel and Hot Fudge dipping sauces.",8.79 USD
+8417,Appetizers,NEW Brew Pub Loaded Waffle Fries,"Load up on fries and flavor with our crispy waffle fries topped with a blend of melted Cheddar cheeses, BLUE MOON® white Cheddar beer cheese and crispy Applewood-smoked bacon. Served with house-made buttermilk ranch dressing.",10.79 USD
+8417,Appetizers,The Classic Combo,"All the classic apps you love – Boneless Wings, Spinach &amp; Artichoke Dip, Chicken Quesadilla, and Mozzarella Sticks.",18.39 USD
+8417,Appetizers,Breadsticks with Alfredo Sauce,Five golden brown signature breadsticks brushed with buttery garlic and parsley. Served with creamy Alfredo sauce for dipping.,7.99 USD
+8417,Appetizers,Neighborhood Nachos Chipotle Lime Chicken,"Freshly made white corn tortilla chips are topped with grilled chicken, queso blanco, a blend of melted Cheddar cheeses, house-made pico de gallo, fresh jalapeños, chopped cilantro, sour cream and guacamole.",15.19 USD
+8417,Appetizers,Neighborhood Nachos Beef,"Freshly made white corn tortilla chips are topped with taco-seasoned ground beef, queso blanco, a blend of melted Cheddar cheeses, house-made pico de gallo, fresh jalapeños, chopped cilantro, sour cream and guacamole.",15.19 USD
+8417,Appetizers,White Queso Dip &amp; Chips,Melty white queso served with freshly made white corn tortilla chips.,8.39 USD
+8417,Appetizers,Chicken Quesadilla,"Warm, grilled tortillas are loaded with chipotle lime chicken, house-made pico de gallo and a blend of melted Cheddar cheeses. Served with our chipotle lime salsa and sour cream.",11.99 USD
+8417,Appetizers,Spinach &amp; Artichoke Dip,Creamy spinach and artichoke dip topped with Parmesan cheese.  Served with freshly made white corn tortilla chips and our chipotle lime salsa.,11.59 USD
+8417,Appetizers,Chicken Wonton Tacos,Sweet Asian chile marinated grilled chicken stuffed into crispy wonton shells topped with our signature coleslaw and cilantro.,11.79 USD
+8417,Appetizers,Boneless Wings,Crispy breaded pieces of tender boneless chicken tossed in your choice of sauce. Served with Bleu cheese or house-made ranch dressing with real buttermilk.,15.59 USD
+8434,Picked for you,Spaghetti Pasta,In meat or marinara sauce. Served with garlic bread.,15.5 USD
+8434,Picked for you,Chicken Fettuccine Alfredo Pasta,"Cucina Fresca's fettuccine, chicken, basil, alfredo sauce, and parmesan. Served with garlic bread.",18.0 USD
+8434,Picked for you,Cheese Tortellini Pasta,Pasta rings filled with cheese and topped with alfredo or marinara sauce. Served with garlic bread.,16.0 USD
+8434,Picked for you,The House Calzone,"Pepperoni, sausage, ricotta cheese, onions, and mushrooms.",15.0 USD
+8434,Picked for you,"Signature Cheese Pizza (12"" Medium)",,16.99 USD
+8434,Appetizers,Pepperoni Rolls,"Pepperoni, mozzarella, and parmesan cheese rolled up in strips of famous pizza dough and baked to perfection. Served with marinara sauce.",11.0 USD
+8434,Appetizers,Garlic Bread,Served with marinara sauce on the side.,7.0 USD
+8434,Appetizers,Cheese Bread,Served with marinara sauce on the side.,9.0 USD
+8434,Appetizers,Chicken Strips,Served with marinara sauce on the side.,11.0 USD
+8434,Appetizers,Mozzarella Sticks,Eight pieces. Served with marinara sauce on the side.,10.0 USD
+8434,Appetizers,BBQ Ribs,12 oz. baby back BBQ pork ribs.,12.0 USD
+8434,Appetizers,Chicken Wings,BBQ or hot. Served with ranch or blue cheese dressing.,0.0 USD
+8434,Appetizers,Breaded Cheese Ravioli,Eight pieces. Breaded with spicy Italian seasoning and served with marinara.,10.0 USD
+8434,Appetizers,Cup of Soup,,6.0 USD
+8434,Salad,Cobb Salad,"Chicken breast, avocado, blue cheese, bacon, tomato, egg, and lettuce with Italian dressing.",17.0 USD
+8443,Picked for you,Garlic Eggplant 蒜香茄子,"Per order.
+每份。",9.99 USD
+8443,Picked for you,Beef with Tendon 肉筋,"3 skewers.
+3串。",6.99 USD
+8443,Picked for you,Beef Tendon 熟筋,"3 skewers.
+3串。",6.99 USD
+8443,Picked for you,Beef Back Straps 牛板筋,"3 skewers.
+3串。",6.49 USD
+8443,Picked for you,Chicken Cartilage(烤鸡脆骨）,"3 skewer 
+3 串",7.99 USD
+8443,Meat 烤肉类,Mongolian Beef 蒙古大牛,1 skewer(1 串）,4.99 USD
+8443,Meat 烤肉类,Lamb Skewer 羊肉串,"3 skewers.
+3串。",5.99 USD
+8443,Meat 烤肉类,Beef Skewer 牛肉串,"3 skewers.
+3串。",5.99 USD
+8443,Meat 烤肉类,Beef Back Straps 牛板筋,"3 skewers.
+3串。",6.49 USD
+8443,Meat 烤肉类,Beef Tendon 熟筋,"3 skewers.
+3串。",6.99 USD
+8443,Meat 烤肉类,Beef with Tendon 肉筋,"3 skewers.
+3串。",6.99 USD
+8443,Meat 烤肉类,Pork Belly 五花肉,"3 skewers.
+3串。",5.49 USD
+8443,Meat 烤肉类,Orleans Chicken 奥尔良鸡肉,"3 skewers.
+3串。",5.99 USD
+8443,Meat 烤肉类,Gizzards 鸡胗,"3 skewers.
+3串。",5.99 USD
+8443,Meat 烤肉类,Chicken Heart 鸡心,"3 skewers.
+3串。",5.99 USD
+8448,Picked for you,Create Your Own Pizza,"Any toppings, one price ",10.39 USD
+8448,Picked for you,No Name Cake,"A chocolate cake with rich vanilla buttercream center, covered with chocolaty glaze.",3.29 USD
+8448,Picked for you,Create Your Own Salad,"Any toppings, one price",10.39 USD
+8448,Picked for you,Mad Dog,"Red sauce, mozzarella, pepperoni, mild sausage, ground beef ",10.39 USD
+8448,Picked for you,Caspian,"BBQ sauce, mozzarella, gorgonzola, chicken, red onions, BBQ swirl finish ",10.39 USD
+8448,Bundles,CYO Pizza + Drink,"Create Your Own pizza (MOD-size), plus a bottled drink",0.0 USD
+8448,Bundles,CYO Salad + Drink,"Create Your Own salad (MOD-size), plus a bottled drink",0.0 USD
+8448,Pizzas,Create Your Own Pizza,"Any toppings, one price ",10.39 USD
+8448,Pizzas,Jasmine - Flash MOD,"Pesto, kale &amp; broccoli power blend, mozzarella, red Thai curry chicken, pineapple, sri-rancha",10.39 USD
+8448,Pizzas,Maddy,"Red sauce, mozzarella",10.39 USD
+8448,Pizzas,Mad Dog,"Red sauce, mozzarella, pepperoni, mild sausage, ground beef ",10.39 USD
+8448,Pizzas,Tristan,"Mozzarella, asiago, roasted red peppers, mushrooms, pesto drizzle finish ",10.39 USD
+8448,Pizzas,Dominic,"White sauce, fresh chopped basil, asiago, mild sausage, red onion, sliced tomatoes ",10.39 USD
+8448,Pizzas,Lucy Sunshine,"Mozzarella, parmesan, garlic, artichokes, finished with dollops of red sauce ",10.39 USD
+8448,Pizzas,Jasper,"Red sauce, mozzarella, spicy chicken sausage, mushrooms ",10.39 USD
+8566,Picked for you,Oreo Mille Crepe Cake(S) 奥利奥千层一片,,12.99 USD
+8566,Picked for you,Match Mille Crepe Cake(S) 抹茶千层一片,,11.99 USD
+8566,Picked for you, Watermelon Fruit Tea   西瓜水果茶,Cold.,7.5 USD
+8566,Picked for you,Mango Pomelo Sago 杨枝甘露,LARGE ONLY,12.99 USD
+8566,Picked for you,Chocolate Mille Crepe Cake(S) 巧克力千层一片,,10.99 USD
+8566,New ！！,Seasalt&amp;Caramel Mille Crepe Cake (S),,12.99 USD
+8566,New ！！,Seasalt&amp;Caramel Mille Crepe Cake (W),,95.99 USD
+8566,New ！！,Mango Pomelo Mille Crepe Cake (S),,12.99 USD
+8566,New ！！,Mango Pomelo Mille Crepe Cake (W),,95.99 USD
+8566,New ！！,Caramel Pudding,,4.99 USD
+8566,Milk Tea,Milk Tea   奶茶,,4.99 USD
+8566,Milk Tea,Four Season Green Milk Tea  四季春奶茶,,6.0 USD
+8566,Milk Tea,Black Sugar Boba Fresh Milk   火山黑金珍珠,Cold.         This drink is not allowed to change its sweetness.,6.5 USD
+8566,Milk Tea,Yellow Milk Tea   黄茶奶茶,,6.5 USD
+8566,Milk Tea,Black Pearl Milk Tea   珍珠奶茶,,6.5 USD
+8579,Picked for you,Short Stack of 2 Pancakes,,10.0 USD
+8579,Picked for you,Biscuits and Gravy,,9.5 USD
+8579,Picked for you,Breakfast Sandwich,"One egg any style, choice of Canadian bacon, ham, or sausage patty, and cheese.",8.0 USD
+8579,Picked for you,Home Style Breakfast,"Choice of bacon, ham, sausage links or patty. Served with three eggs, choice of hash browns, fruit, or sliced tomatoes, and toast.",16.5 USD
+8579,Picked for you,French Toast Breakfast,"Two slices french toast , two eggs, and two sausage links or bacon.",13.5 USD
+8579,Breakfast Off the Grill,Chicken Fried Steak and Eggs,"Topped with country gravy. Served with three eggs, choice of hash browns, fruit, or sliced tomatoes, and toast.",17.5 USD
+8579,Breakfast Off the Grill,Three Eggs Any Style,"Served with three eggs, choice of hash browns, fruit, or sliced tomatoes, and toast.",12.0 USD
+8579,Breakfast Off the Grill,Biscuits and Gravy,"Served with three eggs, choice of hash browns, fruit, or sliced tomatoes, and toast.",15.0 USD
+8579,Breakfast Off the Grill,Home Style Breakfast,"Choice of bacon, ham, sausage links or patty. Served with three eggs, choice of hash browns, fruit, or sliced tomatoes, and toast.",16.5 USD
+8579,Breakfast Off the Grill,Canadian Bacon and Eggs,"Served with three eggs, choice of hash browns, fruit, or sliced tomatoes, and toast.",16.0 USD
+8579,Breakfast Off the Grill,Hamburger Steak and Eggs,"Served with three eggs, choice of hash browns, fruit, or sliced tomatoes, and toast.",17.0 USD
+8579,Breakfast Off the Grill,Steak and Eggs,"Served with three eggs, choice of hash browns, fruit, or sliced tomatoes, and toast.",21.0 USD
+8579,Breakfast Off the Grill,Kielbasa and Eggs,"Served with three eggs, choice of hash browns, fruit, or sliced tomatoes, and toast.",17.0 USD
+8579,French Toast and Waffles,French Toast Combo,"Three slices of french toast, choice of ham, bacon, sausage links or patty, and two eggs.",16.5 USD
+8579,French Toast and Waffles,Peanut Butter and Banana French Toast,"French toast with two eggs, choice of ham, bacon, sausage links, or patty.",14.5 USD
+8927,Picked for you,Plate,Any 1 Side &amp; 2 Entrees,11.65 USD
+8927,Picked for you,Bigger Plate,Any 1 Side &amp; 3 Entrees,13.5 USD
+8927,Picked for you,Bowl,Any 1 Side &amp; 1 Entree,9.75 USD
+8927,Picked for you,Coca Cola,,2.75 USD
+8927,Picked for you,Family Meal,Any 2 Large Sides &amp; 3 Large Entrees,40.0 USD
+8927,Family Meal,Family Meal,Any 2 Large Sides &amp; 3 Large Entrees,40.0 USD
+8927,Bowl,Bowl,Any 1 Side &amp; 1 Entree,9.75 USD
+8927,Plate,Plate,Any 1 Side &amp; 2 Entrees,11.65 USD
+8927,Bigger Plate,Bigger Plate,Any 1 Side &amp; 3 Entrees,13.5 USD
+8927,Cub Meal,Orange Chicken Cub Meal,"White Rice, Super Greens, Orange Chicken, Fruit Side &amp; Bottled Water or Kid's Juice",8.15 USD
+8927,Cub Meal,Grilled Teriyaki Chicken Cub Meal,"Chow Mein, Super Greens, Grilled Teriyaki Chicken, Fruit Side &amp; Bottled Water or Kid's Juice",8.15 USD
+8927,Cub Meal,Broccoli Beef Cub Meal,"White Rice, Super Greens, Broccoli Beef, Fruit Side &amp; Bottled Water or Kid's Juice",8.15 USD
+8927,A La Carte,Wok-Fired Shrimp,,0.0 USD
+8927,A La Carte,The Original Orange Chicken,,0.0 USD
+8927,A La Carte,Black Pepper Angus Steak,,0.0 USD
+8967,Picked for you,Chocolate Croissant,"Two generous pieces of chocolate wrapped in a butter croissant with soft, flaky layers and a golden-brown crust. - VEGETARIAN",4.55 USD
+8967,Picked for you,"Sausage, Cheddar &amp; Egg Sandwich","A savory sausage patty, fluffy cage-free eggs and aged Cheddar cheese on a perfectly toasted English muffin. - HIGH-PROTEIN",5.15 USD
+8967,Picked for you,Caffè Latte,"Our dark, rich espresso balanced with steamed milk and a light layer of foam. A perfect milk-forward warm-up.",4.85 USD
+8967,Picked for you,Cheese Danish,"Flaky, butter croissant dough with soft, warm cheese in the center. - VEGETARIAN",3.95 USD
+8967,Picked for you,Egg White &amp; Roasted Red Pepper Egg Bites,"Cage-free egg whites combined with Monterey Jack cheese, spinach and fire-roasted red peppers and cooked using the French ""sous vide"" technique to create a velvety texture that's full of flavor. - VEGETARIAN - HIGH-PROTEIN",5.95 USD
+8967,Hot Coffees,Caffè Americano,"Espresso shots topped with hot water create a light layer of crema culminating in this wonderfully rich cup with depth and nuance. Pro Tip: For an additional boost, ask your barista to try this with an extra shot.",3.75 USD
+8967,Hot Coffees,Caffè Misto,A one-to-one combination of fresh-brewed coffee and steamed milk add up to one distinctly delicious coffee drink remarkably mixed.,4.25 USD
+8967,Hot Coffees,Featured Starbucks® Dark Roast Coffee,"This full-bodied dark roast coffee with bold, robust flavors showcases our roasting and blending artistry—an essential blend of balanced and lingering flavors.",3.25 USD
+8967,Hot Coffees,Pike Place® Roast,"From our first store in Seattle’s Pike Place Market to our coffeehouses around the world, customers requested a freshly brewed coffee they could enjoy throughout the day. In 2008 our master blenders and roasters created this for you—a smooth, well-rounded blend of Latin American coffees with subtly rich flavors of chocolate and toasted nuts, it’s served fresh every day at a Starbucks® store near you.",3.25 USD
+8967,Hot Coffees,Cappuccino,"Dark, rich espresso lies in wait under a smoothed and stretched layer of thick milk foam. An alchemy of barista artistry and craft.",4.85 USD
+8967,Hot Coffees,Flat White,"Smooth ristretto shots of espresso get the perfect amount of steamed whole milk to create a not-too-strong, not-too-creamy, just-right flavor.",5.25 USD
+8967,Hot Coffees,Honey Almondmilk Flat White,"This flat white intentionally pairs almondmilk and Starbucks® Blonde Espresso Roast with a hint of honey, making a perfect amount of creamy, nutty sweetness.",5.95 USD
+8967,Hot Coffees,Caffè Latte,"Our dark, rich espresso balanced with steamed milk and a light layer of foam. A perfect milk-forward warm-up.",4.85 USD
+8967,Hot Coffees,Cinnamon Dolce Latte,"We add freshly steamed milk and cinnamon dolce-flavored syrup to our classic espresso, topped with sweetened whipped cream and a cinnamon dolce topping to bring you specialness in a treat.",5.95 USD
+8967,Hot Coffees,Starbucks® Blonde Vanilla Latte,"Extra-smooth Starbucks® Blonde Espresso, velvety steamed milk and vanilla syrup come together to create a delightful new twist on a beloved espresso classic. An ideal cup for those who prefer a lighter-roasted coffee.",5.75 USD
+2279,Prueba,Plato precio negativo,,-5.00 USD
+2279,Prueba,Plato sin precio,,N/A

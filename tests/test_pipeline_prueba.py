@@ -1,0 +1,19 @@
+"""Prueba de punta a punta con los datos de sample_data/ (sin internet ni API key)."""
+import json
+from pathlib import Path
+
+from etl_bi import pipeline
+
+RAIZ = Path(__file__).resolve().parents[1]
+
+
+def test_pipeline_completo_con_datos_de_prueba(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    pipeline.main(["--fuente", "local", "--carpeta", str(RAIZ / "sample_data"), "--sin-agente"])
+
+    carpeta = next((tmp_path / "reportes").iterdir())
+    for archivo in ["reporte.html", "resumen.json", "resumen.md", "p1.png", "p2.png", "p3.png", "p4.png"]:
+        assert (carpeta / archivo).exists(), archivo
+    resumen = json.loads((carpeta / "resumen.json").read_text(encoding="utf-8"))
+    assert len(resumen["hallazgos"]) == 4
