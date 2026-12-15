@@ -38,13 +38,17 @@ def ejecutar_etl(cfg: Config) -> None:
     with paso("TRANSFORM"):
         master = transform.construir_master(restaurantes, menus, cfg.mapa_precios, cfg.min_ratings_consolidado)
     with paso("LOAD"):
-        load.cargar(master, cfg)
+        load.cargar(master, cfg, {"restaurantes": len(restaurantes), "platos": len(menus)})
 
 
 def ejecutar_bi(cfg: Config) -> Path:
     fecha = datetime.now()
     salida = cfg.carpeta_reportes / fecha.strftime("%Y-%m-%d")
     salida.mkdir(parents=True, exist_ok=True)
+
+    ejecucion = load.ultima_ejecucion(cfg)
+    log.info("Datos usados: %s (%s restaurantes y %s platos leídos)", ejecucion["datos"],
+             f"{ejecucion['restaurantes_leidos']:,}", f"{ejecucion['platos_leidos']:,}")
 
     with paso("BI: consultas"):
         kpis = load.consultar(cfg, KPIS)
@@ -58,12 +62,12 @@ def ejecutar_bi(cfg: Config) -> Path:
     with paso("AGENTE: resumen ejecutivo"):
         resumen = generar_resumen(cfg, resultados, kpis)
         (salida / "resumen.json").write_text(a_json(resumen), encoding="utf-8")
-        report.guardar_markdown(resumen, salida / "resumen.md")
+        report.guardar_markdown(resumen, salida / "resumen.md", ejecucion)
 
     with paso("REPORTE"):
         ruta = salida / "reporte.html"
-        origen = f"{cfg.fuente}: {cfg.carpeta_local}" if cfg.fuente == "local" else cfg.fuente
-        ruta.write_text(report.construir_html(resumen, kpis, resultados, graficos, fecha, origen), encoding="utf-8")
+        ruta.write_text(report.construir_html(resumen, kpis, resultados, graficos, fecha, ejecucion),
+                        encoding="utf-8")
     log.info("Reporte listo: %s", ruta)
     return ruta
 

@@ -1,4 +1,8 @@
 name: Pipeline ETL + Reporte BI
+run-name: >-
+  ${{ github.event_name == 'pull_request' && format('PR: {0}', github.event.pull_request.title)
+  || format('Reporte BI · datos {0}',
+     (github.event_name == 'schedule' || inputs.datos == 'completos') && 'COMPLETOS' || 'PRUEBA') }}
 
 on:
   workflow_dispatch:          # botón "Run workflow" en la pestaña Actions
@@ -15,8 +19,8 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "0 13 * * 1"      # lunes 8:00 a. m. hora de Lima
-  pull_request:
+    - cron: "0 13 * * 1"      # lunes 8:00 a. m. hora de Lima (datos completos)
+  pull_request:               # en PR se prueba con los datos de prueba
 
 permissions:
   contents: read
@@ -39,6 +43,8 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # opcional: sin él se usa el resumen automático
       PYTHONPATH: src
+      ETL_CARPETA_REPORTES: salida
+      DATOS: ${{ (github.event_name == 'schedule' || inputs.datos == 'completos') && 'completos' || 'prueba' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,16 +53,19 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Ejecutar pipeline
-        # "prueba" usa sample_data/; "completos" (y la ejecución semanal) lee los CSV reales desde GitHub
+        # prueba = sample_data/ del repo; completos = CSV reales leídos desde GitHub
         run: >-
           python -m etl_bi.pipeline
-          ${{ inputs.datos == 'prueba' && '--prueba' || '--fuente github' }}
+          ${{ env.DATOS == 'prueba' && '--prueba' || '--fuente github' }}
           ${{ inputs.sin_agente && '--sin-agente' || '' }}
-      - name: Publicar reporte como artefacto descargable
+      - name: Publicar reporte (descarga el zip y abre reporte.html)
         uses: actions/upload-artifact@v4
         with:
-          name: reporte-bi-${{ github.run_number }}
-          path: reportes/
+          name: reporte-bi-datos-${{ env.DATOS }}-${{ github.run_number }}
+          path: salida/*/*
           retention-days: 30
       - name: Resumen en la ejecución
-        run: cat reportes/*/resumen.md >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "📦 Descarga el artefacto **reporte-bi-datos-${DATOS}-${{ github.run_number }}** (abajo, en Artifacts), descomprímelo y abre **reporte.html**." >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          cat salida/*/resumen.md >> "$GITHUB_STEP_SUMMARY"

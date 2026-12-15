@@ -17,3 +17,6 @@ def test_pipeline_completo_con_datos_de_prueba(tmp_path, monkeypatch):
         assert (carpeta / archivo).exists(), archivo
     resumen = json.loads((carpeta / "resumen.json").read_text(encoding="utf-8"))
     assert len(resumen["hallazgos"]) == 4
+    # El reporte debe decir claramente qué datos se usaron
+    assert "Datos usados: PRUEBA" in (carpeta / "reporte.html").read_text(encoding="utf-8")
+    assert "leídos 42 restaurantes" in (carpeta / "resumen.md").read_text(encoding="utf-8")

@@ -1,3 +1,5 @@
+> **Datos usados: COMPLETOS · leídos 63,469 restaurantes y 836,350 platos · tras la limpieza quedan 671 restaurantes consolidados con 63,221 platos**
+
 # Milwaukee y Seattle lideran la oferta consolidada y el mercado es mayoritariamente económico (67% de los restaurantes).
 
 _Resumen automático (sin IA)_
