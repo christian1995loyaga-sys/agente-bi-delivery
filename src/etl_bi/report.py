@@ -15,6 +15,8 @@ body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:
 main{max-width:980px;margin:0 auto;padding:40px 24px 64px}
 h1{font-size:28px;margin:0 0 4px} h2{font-size:20px;margin:40px 0 8px}
 .meta{color:#666;font-size:13px;margin-bottom:24px}
+.datos{padding:12px 16px;border-radius:6px;margin-bottom:16px;font-size:14px;line-height:1.5}
+.datos.prueba{background:#fff4d6;border:1px solid #f2a600} .datos.completos{background:#e8f1fc;border:1px solid #257de0}
 .titular{font-size:19px;line-height:1.45;background:#fff;border-left:4px solid #257de0;padding:16px 20px;border-radius:6px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
 .kpi{background:#fff;border-radius:8px;padding:14px 16px}
@@ -30,6 +32,19 @@ footer{color:#888;font-size:12px;margin-top:48px}
 """
 
 
+def _texto_datos(ej: dict) -> str:
+    return (f"Datos usados: {ej['datos']} · leídos {int(ej['restaurantes_leidos']):,} restaurantes y "
+            f"{int(ej['platos_leidos']):,} platos · tras la limpieza quedan {int(ej['restaurantes_master']):,} "
+            f"restaurantes consolidados con {int(ej['filas_master']):,} platos")
+
+
+def _banner_datos(ej: dict) -> str:
+    clase = "prueba" if ej["datos"] == "PRUEBA" else "completos"
+    aviso = (" <b>Son datos de prueba: las cifras no representan el mercado real.</b>"
+             if clase == "prueba" else "")
+    return f'<div class="datos {clase}">{html.escape(_texto_datos(ej))}.{aviso}</div>'
+
+
 def _img(ruta: Path) -> str:
     return "data:image/png;base64," + base64.b64encode(ruta.read_bytes()).decode()
 
@@ -39,7 +54,7 @@ def _fmt(n: float, dec: int = 0) -> str:
 
 
 def construir_html(resumen: dict, kpis: pd.DataFrame, resultados: dict[str, pd.DataFrame],
-                   graficos: dict[str, Path], fecha: datetime, origen: str = "") -> str:
+                   graficos: dict[str, Path], fecha: datetime, ejecucion: dict) -> str:
     e = html.escape
     k = kpis.iloc[0]
     hallazgos = {h["pregunta"]: h for h in resumen["hallazgos"]}
@@ -65,7 +80,8 @@ def construir_html(resumen: dict, kpis: pd.DataFrame, resultados: dict[str, pd.D
 <title>Reporte BI · Food Delivery · {fecha:%Y-%m-%d}</title><style>{CSS}</style></head>
 <body><main>
 <h1>Inteligencia de mercado · Food Delivery USA</h1>
-<div class="meta">Generado automáticamente el {fecha:%d/%m/%Y %H:%M} · {e(resumen['generado_por'])}{f" · Datos: {e(origen)}" if origen else ""}</div>
+<div class="meta">Generado automáticamente el {fecha:%d/%m/%Y %H:%M} · {e(resumen['generado_por'])}</div>
+{_banner_datos(ejecucion)}
 <div class="titular">{e(resumen['titular'])}</div>
 <div class="kpis">
   <div class="kpi"><b>{_fmt(k['restaurantes'])}</b><span>restaurantes consolidados</span></div>
@@ -83,8 +99,9 @@ def construir_html(resumen: dict, kpis: pd.DataFrame, resultados: dict[str, pd.D
 </main></body></html>"""
 
 
-def guardar_markdown(resumen: dict, ruta: Path) -> None:
-    lineas = [f"# {resumen['titular']}", "", f"_{resumen['generado_por']}_", "", "## Hallazgos"]
+def guardar_markdown(resumen: dict, ruta: Path, ejecucion: dict) -> None:
+    lineas = [f"> **{_texto_datos(ejecucion)}**", "",
+              f"# {resumen['titular']}", "", f"_{resumen['generado_por']}_", "", "## Hallazgos"]
     lineas += [f"- **{h['titulo']}:** {h['conclusion']}" for h in resumen["hallazgos"]]
     lineas += ["", "## Recomendaciones"] + [f"- {r}" for r in resumen["recomendaciones"]]
     lineas += ["", "## Limitaciones"] + [f"- {x}" for x in resumen["limitaciones"]]

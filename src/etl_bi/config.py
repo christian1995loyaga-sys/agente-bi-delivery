@@ -47,5 +47,14 @@ class Config:
     })
 
     @property
+    def etiqueta_datos(self) -> str:
+        """Nombre legible de los datos usados: PRUEBA, COMPLETOS o la fuente."""
+        if self.fuente == "local" and self.carpeta_local.name == "sample_data":
+            return "PRUEBA"
+        if self.fuente == "github":
+            return "COMPLETOS"
+        return f"{self.fuente.upper()} ({self.carpeta_local if self.fuente == 'local' else 'base de datos'})"
+
+    @property
     def url_base_github(self) -> str:
         return f"https://raw.githubusercontent.com/{self.repo_datos}/{self.rama_datos}"

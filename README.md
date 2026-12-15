@@ -42,8 +42,11 @@ No necesitas instalar Python ni tener una API key. GitHub ejecuta todo en sus se
 2. Entra a la pestaña **Actions**. En un fork, la primera vez presiona *I understand my workflows, go ahead and enable them*.
 3. En la lista de la izquierda elige **Pipeline ETL + Reporte BI**.
 4. Presiona **Run workflow**, deja **datos = prueba** y vuelve a presionar **Run workflow** (el botón verde).
-5. Espera 1 o 2 minutos hasta que aparezca el check verde ✅ y entra a la ejecución.
-6. Verás el resumen ejecutivo en la misma página. Abajo, en **Artifacts**, descarga `reporte-bi-…`, descomprime el zip y abre `reporte.html` con tu navegador.
+5. Aparece una ejecución llamada **"Reporte BI · datos PRUEBA"**. Espera 1 o 2 minutos al check verde ✅ y entra a ella.
+6. Verás el resumen en la misma página. La primera línea dice qué datos se usaron y cuántas filas se leyeron (con los datos de prueba: 42 restaurantes y 609 platos).
+7. Abajo, en **Artifacts**, descarga `reporte-bi-datos-prueba-…`, descomprime el zip y abre **`reporte.html`** con tu navegador. Arriba del reporte, un recuadro amarillo indica que son datos de prueba.
+
+> Las ejecuciones llamadas **"PR: …"** son las pruebas automáticas de cada pull request. No las uses para ver tu reporte; usa **Run workflow**.
 
 Para correrlo con los datos completos (63 mil restaurantes), elige **datos = completos** en el paso 4.
 
