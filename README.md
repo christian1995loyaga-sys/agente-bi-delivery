@@ -183,13 +183,30 @@ Opciones útiles:
 
 Toda la configuración también se puede pasar por variables de entorno (ver [`.env.example`](.env.example) y [`src/etl_bi/config.py`](src/etl_bi/config.py)).
 
+## Reporte publicado en la web (enlace fijo)
+
+Cada ejecución (salvo las de pull requests) publica el reporte en **GitHub Pages**:
+
+- **Último reporte:** `https://<tu-usuario>.github.io/agente-bi-delivery/`
+- **Historial:** `…/historial.html`, con todos los reportes anteriores
+- **API JSON:** `…/api/latest.json` y `…/api/historial.json`, para que otras apps lean los resultados
+
+Para activarlo, una sola vez (después de la primera ejecución, que crea la rama `gh-pages`):
+
+1. Ve a **Settings → Pages**.
+2. En **Build and deployment → Source**, elige **Deploy from a branch**.
+3. En **Branch**, elige **gh-pages** y la carpeta **/ (root)**. Presiona **Save**.
+4. En 1 o 2 minutos aparece arriba el enlace "Your site is live at …".
+
 ## Automatización con GitHub Actions
 
 El workflow [`.github/workflows/pipeline.yml`](.github/workflows/pipeline.yml):
 
 - corre los tests en cada pull request,
-- ejecuta el pipeline **cada lunes a las 8:00 a. m. (hora de Lima)** o cuando presionas **Actions → Pipeline ETL + Reporte BI → Run workflow**,
-- deja el reporte como artefacto descargable y muestra el resumen en la página de la ejecución.
+- ejecuta el pipeline **solo** cuando subes o cambias un CSV en `mis_datos/`,
+- ejecuta el pipeline **cada lunes a las 8:00 a. m. (hora de Lima)** con los datos completos,
+- también se puede lanzar a mano con **Actions → Pipeline ETL + Reporte BI → Run workflow**,
+- publica el reporte en GitHub Pages, lo deja como artefacto descargable y muestra el resumen en la página de la ejecución.
 
 Para activar el agente en Actions, agrega tu clave en **Settings → Secrets and variables → Actions → New repository secret** con el nombre `ANTHROPIC_API_KEY`. Nunca pongas la clave en el código.
 

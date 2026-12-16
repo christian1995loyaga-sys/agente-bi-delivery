@@ -10,6 +10,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import time
 from contextlib import contextmanager
@@ -65,6 +66,17 @@ def ejecutar_bi(cfg: Config) -> Path:
         report.guardar_markdown(resumen, salida / "resumen.md", ejecucion)
 
     with paso("REPORTE"):
+        datos = {
+            "generado_en": fecha.isoformat(timespec="seconds"),
+            "ejecucion": {k: (v.isoformat() if hasattr(v, "isoformat") else v) for k, v in ejecucion.items()},
+            "kpis": json.loads(kpis.to_json(orient="records"))[0],
+            "preguntas": {c: {"titulo": PREGUNTAS[c][0], "pregunta": PREGUNTAS[c][1],
+                              "filas": json.loads(df.to_json(orient="records", force_ascii=False))}
+                          for c, df in resultados.items()},
+            "resumen": resumen,
+        }
+        (salida / "datos.json").write_text(json.dumps(datos, ensure_ascii=False, indent=2, default=str),
+                                           encoding="utf-8")
         ruta = salida / "reporte.html"
         ruta.write_text(report.construir_html(resumen, kpis, resultados, graficos, fecha, ejecucion),
                         encoding="utf-8")

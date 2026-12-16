@@ -2,8 +2,8 @@ name: Pipeline ETL + Reporte BI
 run-name: >-
   ${{ github.event_name == 'pull_request' && format('PR: {0}', github.event.pull_request.title)
   || format('Reporte BI · datos {0}',
-     github.event_name == 'schedule' && 'COMPLETOS' || inputs.datos == 'completos' && 'COMPLETOS'
-     || inputs.datos == 'propios' && 'PROPIOS' || 'PRUEBA') }}
+     github.event_name == 'schedule' && 'COMPLETOS' || github.event_name == 'push' && 'PROPIOS'
+     || inputs.datos == 'completos' && 'COMPLETOS' || inputs.datos == 'propios' && 'PROPIOS' || 'PRUEBA') }}
 
 on:
   workflow_dispatch:          # botón "Run workflow" en la pestaña Actions
@@ -22,6 +22,9 @@ on:
         default: false
   schedule:
     - cron: "0 13 * * 1"      # lunes 8:00 a. m. hora de Lima (datos completos)
+  push:                       # al subir o cambiar archivos en mis_datos/ se genera el reporte solo
+    branches: [main]
+    paths: ["mis_datos/**.csv"]
   pull_request:               # en PR se prueba con los datos de prueba
 
 permissions:
@@ -42,11 +45,18 @@ jobs:
   pipeline:
     needs: tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # para publicar el reporte en la rama gh-pages (GitHub Pages)
+    concurrency:
+      group: publicar-reporte
+      cancel-in-progress: false
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # opcional: sin él se usa el resumen automático
       PYTHONPATH: src
       ETL_CARPETA_REPORTES: salida
-      DATOS: ${{ github.event_name == 'schedule' && 'completos' || inputs.datos || 'prueba' }}
+      DATOS: >-
+        ${{ github.event_name == 'schedule' && 'completos' || github.event_name == 'push' && 'propios'
+        || inputs.datos || 'prueba' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -66,8 +76,29 @@ jobs:
           name: reporte-bi-datos-${{ env.DATOS }}-${{ github.run_number }}
           path: salida/*/*
           retention-days: 30
+      - name: Publicar en GitHub Pages (enlace fijo + historial)
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID="$(date -u +%Y-%m-%d_%H%M)_${DATOS}"
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git clone --depth 1 --branch gh-pages "$URL" site 2>/dev/null || {
+            mkdir site && git -C site init -q -b gh-pages && git -C site remote add origin "$URL"; }
+          python -m etl_bi.publicar --reporte salida/*/ --sitio site --id "$ID" \
+            --repo "${{ github.server_url }}/${{ github.repository }}"
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Reporte $ID" && git push -q origin gh-pages
+          PAGES="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          echo "PAGES_URL=$PAGES" >> "$GITHUB_ENV"
       - name: Resumen en la ejecución
         run: |
+          if [ -n "${PAGES_URL:-}" ]; then
+            echo "🌐 Reporte publicado en **${PAGES_URL}** (historial: ${PAGES_URL}historial.html)" >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+          fi
           echo "📦 Descarga el artefacto **reporte-bi-datos-${DATOS}-${{ github.run_number }}** (abajo, en Artifacts), descomprímelo y abre **reporte.html**." >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           cat salida/*/resumen.md >> "$GITHUB_STEP_SUMMARY"
