@@ -53,7 +53,12 @@ jobs:
       group: publicar-reporte
       cancel-in-progress: false
     env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # opcional: sin él se usa el resumen automático
+      # Agente de IA (opcional). Gratis y sin tarjeta: GEMINI_API_KEY (Google AI Studio) o GROQ_API_KEY.
+      # Sin ninguna clave se usa el resumen automático.
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ETL_LLM_MODELO: ${{ vars.ETL_LLM_MODELO }}
       PYTHONPATH: src
       ETL_CARPETA_REPORTES: salida
       DATOS: >-

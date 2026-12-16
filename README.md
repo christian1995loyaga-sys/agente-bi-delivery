@@ -3,10 +3,10 @@
 [![Pipeline](https://github.com/christian1995loyaga-sys/agente-bi-delivery/actions/workflows/pipeline.yml/badge.svg)](https://github.com/christian1995loyaga-sys/agente-bi-delivery/actions/workflows/pipeline.yml)
 [![Demo en vivo](https://img.shields.io/badge/demo-en%20vivo-257de0)](https://christian1995loyaga-sys.github.io/agente-bi-delivery/)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Claude](https://img.shields.io/badge/agente-Claude-D97757)
+![Agente IA](https://img.shields.io/badge/agente%20IA-Gemini%20%C2%B7%20Claude-8E75B2)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 
-**Sube datos de restaurantes y obtén un reporte BI para gerencia, sin hacer nada a mano.** Un pipeline en Python limpia los datos, responde 4 preguntas de negocio con SQL, genera gráficos y un resumen ejecutivo (con IA de Claude, opcional) y lo publica en una página web.
+**Sube datos de restaurantes y obtén un reporte BI para gerencia, sin hacer nada a mano.** Un pipeline en Python limpia los datos, responde 4 preguntas de negocio con SQL, genera gráficos y un resumen ejecutivo redactado por un agente de IA que consulta los datos por su cuenta y lo publica en una página web.
 
 ### 🌐 [Ver demo en vivo](https://christian1995loyaga-sys.github.io/agente-bi-delivery/)
 
@@ -19,7 +19,13 @@
 3. Elige **Pipeline ETL + Reporte BI → Run workflow**, deja **datos = prueba** y presiona el botón verde.
 4. Cuando termine (✅), abre la ejecución: verás el resumen ahí mismo y en **Artifacts** podrás descargar `reporte.html`.
 
-No necesitas API key: sin ella, el resumen se genera automáticamente a partir de las cifras.
+## Activa el agente de IA (gratis, sin tarjeta)
+
+1. Entra a [Google AI Studio](https://aistudio.google.com/apikey) con tu cuenta de Google y presiona **Create API key**. Es gratis y no pide tarjeta.
+2. En tu repo: **Settings → Secrets and variables → Actions → New repository secret**, nombre `GEMINI_API_KEY`, pega la clave y guarda.
+3. Vuelve a correr **Run workflow**. Arriba del reporte verás *"Resumen redactado por Agente IA: Google Gemini (…)"* y, al final, las consultas SQL que el agente decidió hacer.
+
+Sin clave todo funciona igual, con un resumen automático basado en reglas. También acepta Groq, Claude u otra API compatible: ver [docs/avanzado.md](docs/avanzado.md#el-agente).
 
 ## Usa tus propios datos
 
@@ -40,6 +46,6 @@ También puede leer desde Google Sheets, Drive, S3 o bases como Postgres y BigQu
 - [Conectores e integraciones](docs/conectores.md)
 - [Uso local, automatización, arquitectura y el agente](docs/avanzado.md)
 
-**Hecho con:** Python, pandas, DuckDB, SQL, matplotlib, API de Claude (tool use), GitHub Actions y GitHub Pages.
+**Hecho con:** Python, pandas, DuckDB, SQL, matplotlib, agentes de IA con tool use (Gemini, Claude), GitHub Actions y GitHub Pages.
 
 Datos de ejemplo: [Uber Eats USA Restaurants and Menus](https://www.kaggle.com/datasets/ahmedshahriarsakib/uber-eats-usa-restaurants-menus) (Kaggle). Licencia [MIT](LICENSE) · Christian Loyaga

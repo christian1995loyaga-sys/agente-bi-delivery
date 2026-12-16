@@ -11,6 +11,8 @@ import pandas as pd
 from .queries import PREGUNTAS
 
 CSS = """
+.agente{margin:12px 0;padding:10px 14px;border-radius:8px;background:#eef6ee;border:1px solid #b7dbb7;font-size:14px}
+.agente.auto{background:#f4f4f4;border-color:#ddd}
 body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#191919;background:#f6f6f4;margin:0}
 main{max-width:980px;margin:0 auto;padding:40px 24px 64px}
 h1{font-size:28px;margin:0 0 4px} h2{font-size:20px;margin:40px 0 8px}
@@ -43,6 +45,20 @@ def _banner_datos(ej: dict) -> str:
     aviso = (" <b>Son datos de prueba: las cifras no representan el mercado real.</b>"
              if clase == "prueba" else "")
     return f'<div class="datos {clase}">{html.escape(_texto_datos(ej))}.{aviso}</div>'
+
+
+def _caja_agente(resumen: dict) -> str:
+    """Indica quién redactó el resumen, para que se pueda verificar si actuó la IA."""
+    n = len(resumen.get("consultas_del_agente", []))
+    if resumen["generado_por"].startswith("Agente IA"):
+        extra = (f" Hizo {n} consulta{'s' if n != 1 else ''} SQL propia{'s' if n != 1 else ''} a los datos "
+                 "(listadas al final del reporte)." if n else " Redactó el resumen sin consultas adicionales.")
+        return f'<div class="agente">🤖 <b>Resumen redactado por {html.escape(resumen["generado_por"])}.</b>{extra}</div>'
+    if "no respondió" in resumen["generado_por"]:
+        return ('<div class="agente auto">⚠️ <b>La IA no respondió en esta ejecución</b> (revisa la clave o el '
+                'límite gratuito en el log de Actions); se usó el resumen automático.</div>')
+    return ('<div class="agente auto">📋 <b>Resumen automático (sin IA).</b> Para que lo redacte un agente de IA, '
+            'agrega el secreto gratuito <code>GEMINI_API_KEY</code> (ver README).</div>')
 
 
 def _pie(ej: dict) -> str:
@@ -92,6 +108,7 @@ def construir_html(resumen: dict, kpis: pd.DataFrame, resultados: dict[str, pd.D
 <div class="meta">Generado automáticamente el {fecha:%d/%m/%Y %H:%M} · {e(resumen['generado_por'])}</div>
 {_banner_datos(ejecucion)}
 <div class="titular">{e(resumen['titular'])}</div>
+{_caja_agente(resumen)}
 <div class="kpis">
   <div class="kpi"><b>{_fmt(k['restaurantes'])}</b><span>restaurantes consolidados</span></div>
   <div class="kpi"><b>{_fmt(k['platos'])}</b><span>platos analizados</span></div>

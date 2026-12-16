@@ -1,12 +1,13 @@
-"""Agente analista con Claude.
+"""Agente analista de IA (Google Gemini gratis, Groq u otro compatible, o Claude).
 
 El agente recibe los resultados de las preguntas BI y puede ejecutar consultas
 SQL de solo lectura sobre el warehouse para profundizar (por ejemplo, revisar
 categorías o ciudades). Al terminar entrega un resumen ejecutivo estructurado
 para gerencia mediante la herramienta `entregar_resumen`.
 
-Si no hay credenciales de Anthropic, se genera un resumen automático a partir
-de los mismos datos, para que el pipeline nunca se detenga.
+Orden de proveedores: Claude (si hay ANTHROPIC_API_KEY), luego un proveedor gratuito
+(GEMINI_API_KEY, GROQ_API_KEY o ETL_LLM_*). Si no hay ninguna clave o la IA falla, se genera
+un resumen automático a partir de los mismos datos, para que el pipeline nunca se detenga.
 """
 from __future__ import annotations
 
@@ -149,7 +150,7 @@ def resumen_con_claude(cfg: Config, resultados: dict[str, pd.DataFrame], kpis: p
         if final is not None:
             resumen = dict(final.input)
             resumen["consultas_del_agente"] = consultas_hechas
-            resumen["generado_por"] = f"Claude ({response.model})"
+            resumen["generado_por"] = f"Agente IA: Claude ({response.model})"
             log.info("Agente terminó en %d pasos con %d consultas propias", paso + 1, len(consultas_hechas))
             return resumen
 
@@ -266,15 +267,39 @@ def resumen_automatico(resultados: dict[str, pd.DataFrame], kpis: pd.DataFrame) 
     }
 
 
+def resumen_con_ia_gratis(cfg: Config, resultados: dict[str, pd.DataFrame], kpis: pd.DataFrame) -> dict:
+    from . import llm_gratis
+
+    prov = llm_gratis.detectar_proveedor()
+    if prov is None:
+        raise RuntimeError("no hay clave de un proveedor gratuito")
+    return llm_gratis.correr_agente(prov, SYSTEM, _contexto(resultados, kpis), HERRAMIENTAS,
+                                    lambda sql: ejecutar_sql_seguro(cfg, sql), cfg.max_pasos_agente)
+
+
 def generar_resumen(cfg: Config, resultados: dict[str, pd.DataFrame], kpis: pd.DataFrame) -> dict:
-    if cfg.usar_agente and _hay_credenciales():
+    from .llm_gratis import detectar_proveedor
+
+    if not cfg.usar_agente:
+        log.info("Agente desactivado: se usa el resumen automático")
+        return resumen_automatico(resultados, kpis)
+    intentos = []
+    if _hay_credenciales():
+        intentos.append(("Claude", resumen_con_claude))
+    if detectar_proveedor() is not None:
+        intentos.append(("IA gratuita", resumen_con_ia_gratis))
+    if not intentos:
+        log.info("Sin claves de IA (GEMINI_API_KEY, GROQ_API_KEY o ANTHROPIC_API_KEY): "
+                 "se usa el resumen automático")
+    for nombre, funcion in intentos:
         try:
-            return resumen_con_claude(cfg, resultados, kpis)
+            return funcion(cfg, resultados, kpis)
         except Exception as exc:
-            log.warning("El agente falló (%s); se usa el resumen automático", exc)
-    else:
-        log.info("Sin ANTHROPIC_API_KEY: se usa el resumen automático")
-    return resumen_automatico(resultados, kpis)
+            log.warning("El agente (%s) falló: %s", nombre, exc)
+    resumen = resumen_automatico(resultados, kpis)
+    if intentos:
+        resumen["generado_por"] += " · la IA no respondió en esta ejecución"
+    return resumen
 
 
 def a_json(resumen: dict) -> str:
