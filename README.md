@@ -33,6 +33,15 @@ Sube tu `restaurants.csv` y tus `menus*.csv` a la carpeta [`mis_datos/`](mis_dat
 
 También puede leer desde Google Sheets, Drive, S3 o bases como Postgres y BigQuery, y avisar por Slack, Discord o Teams: [docs/conectores.md](docs/conectores.md).
 
+## Encender o apagar las ejecuciones automáticas
+
+Por defecto el agente corre solo cada lunes y cada vez que subes datos a `mis_datos/`. Para pausarlo sin tocar código:
+
+1. Ve a **Settings → Secrets and variables → Actions → pestaña Variables → New repository variable**.
+2. Nombre `AGENTE_AUTOMATICO`, valor `off`. Guarda.
+
+Para volver a encenderlo, cambia el valor a `on` o borra la variable. **Run workflow** siempre funciona, aunque esté apagado.
+
 ## Qué responde
 
 1. ¿En qué ciudades se concentra la oferta?
