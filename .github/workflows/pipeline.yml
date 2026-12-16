@@ -2,8 +2,9 @@ name: Pipeline ETL + Reporte BI
 run-name: >-
   ${{ github.event_name == 'pull_request' && format('PR: {0}', github.event.pull_request.title)
   || format('Reporte BI · datos {0}',
-     github.event_name == 'schedule' && 'COMPLETOS' || inputs.datos == 'completos' && 'COMPLETOS'
-     || inputs.datos == 'propios' && 'PROPIOS' || 'PRUEBA') }}
+     github.event_name == 'schedule' && 'COMPLETOS' || github.event_name == 'push' && 'PROPIOS'
+     || inputs.datos == 'completos' && 'COMPLETOS' || inputs.datos == 'propios' && 'PROPIOS'
+     || inputs.datos == 'conector' && 'CONECTOR' || 'PRUEBA') }}
 
 on:
   workflow_dispatch:          # botón "Run workflow" en la pestaña Actions
@@ -15,13 +16,17 @@ on:
           - prueba
           - completos
           - propios
+          - conector
         default: prueba
       sin_agente:
         description: "Usar resumen automático (sin Claude)"
         type: boolean
         default: false
   schedule:
-    - cron: "0 13 * * 1"      # lunes 8:00 a. m. hora de Lima (datos completos)
+    - cron: "0 13 * * 1"      # lunes 8:00 a. m. hora de Lima (datos completos o tu conector)
+  push:                       # al subir o cambiar archivos en mis_datos/ se genera el reporte solo
+    branches: [main]
+    paths: ["mis_datos/**.csv"]
   pull_request:               # en PR se prueba con los datos de prueba
 
 permissions:
@@ -36,17 +41,37 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt pytest
+      - run: pip install -r requirements.txt pytest sqlalchemy openpyxl
       - run: pytest -q
 
   pipeline:
     needs: tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: write         # para publicar el reporte en la rama gh-pages (GitHub Pages)
+    concurrency:
+      group: publicar-reporte
+      cancel-in-progress: false
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # opcional: sin él se usa el resumen automático
       PYTHONPATH: src
       ETL_CARPETA_REPORTES: salida
-      DATOS: ${{ github.event_name == 'schedule' && 'completos' || inputs.datos || 'prueba' }}
+      DATOS: >-
+        ${{ github.event_name == 'schedule' && (vars.ETL_FUENTE && 'conector' || 'completos')
+        || github.event_name == 'push' && 'propios' || inputs.datos || 'prueba' }}
+      # Conectores (Settings → Secrets and variables → Actions). Ver README, sección Conectores.
+      ETL_FUENTE_CONECTOR: ${{ vars.ETL_FUENTE }}               # url | db
+      ETL_URL_RESTAURANTES: ${{ vars.ETL_URL_RESTAURANTES }}
+      ETL_URL_MENUS: ${{ vars.ETL_URL_MENUS }}
+      ETL_TABLA_RESTAURANTES: ${{ vars.ETL_TABLA_RESTAURANTES || 'restaurants' }}
+      ETL_TABLA_MENUS: ${{ vars.ETL_TABLA_MENUS || 'restaurant_menus' }}
+      ETL_SQL_RESTAURANTES: ${{ vars.ETL_SQL_RESTAURANTES }}
+      ETL_SQL_MENUS: ${{ vars.ETL_SQL_MENUS }}
+      ETL_MAPEO_COLUMNAS: ${{ vars.ETL_MAPEO_COLUMNAS }}
+      ETL_DB_URL: ${{ secrets.ETL_DB_URL }}                     # secreto: contiene la contraseña
+      ETL_WEBHOOK_URL: ${{ secrets.ETL_WEBHOOK_URL }}           # secreto: Slack, Discord, Teams…
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -54,11 +79,15 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Instalar conectores
+        if: env.DATOS == 'conector'
+        run: pip install -r requirements-conectores.txt
       - name: Ejecutar pipeline
         # prueba = sample_data/ · completos = CSV reales leídos desde GitHub · propios = mis_datos/
         run: >-
           python -m etl_bi.pipeline
-          ${{ env.DATOS == 'completos' && '--fuente github' || env.DATOS == 'propios' && '--propios' || '--prueba' }}
+          ${{ env.DATOS == 'completos' && '--fuente github' || env.DATOS == 'propios' && '--propios'
+          || env.DATOS == 'conector' && format('--fuente {0}', env.ETL_FUENTE_CONECTOR) || '--prueba' }}
           ${{ inputs.sin_agente && '--sin-agente' || '' }}
       - name: Publicar reporte (descarga el zip y abre reporte.html)
         uses: actions/upload-artifact@v4
@@ -66,8 +95,32 @@ jobs:
           name: reporte-bi-datos-${{ env.DATOS }}-${{ github.run_number }}
           path: salida/*/*
           retention-days: 30
+      - name: Publicar en GitHub Pages (enlace fijo + historial)
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID="$(date -u +%Y-%m-%d_%H%M)_${DATOS}"
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git clone --depth 1 --branch gh-pages "$URL" site 2>/dev/null || {
+            mkdir site && git -C site init -q -b gh-pages && git -C site remote add origin "$URL"; }
+          python -m etl_bi.publicar --reporte salida/*/ --sitio site --id "$ID" \
+            --repo "${{ github.server_url }}/${{ github.repository }}"
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Reporte $ID" && git push -q origin gh-pages
+          PAGES="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          echo "PAGES_URL=$PAGES" >> "$GITHUB_ENV"
+      - name: Notificar (Slack, Discord, Teams o webhook)
+        if: github.event_name != 'pull_request' && env.ETL_WEBHOOK_URL != ''
+        run: python -m etl_bi.notificar --reporte salida/*/ --url-reporte "${PAGES_URL:-}"
       - name: Resumen en la ejecución
         run: |
+          if [ -n "${PAGES_URL:-}" ]; then
+            echo "🌐 Reporte publicado en **${PAGES_URL}** (historial: ${PAGES_URL}historial.html)" >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+          fi
           echo "📦 Descarga el artefacto **reporte-bi-datos-${DATOS}-${{ github.run_number }}** (abajo, en Artifacts), descomprímelo y abre **reporte.html**." >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           cat salida/*/resumen.md >> "$GITHUB_STEP_SUMMARY"

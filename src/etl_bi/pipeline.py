@@ -10,6 +10,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import time
 from contextlib import contextmanager
@@ -65,6 +66,17 @@ def ejecutar_bi(cfg: Config) -> Path:
         report.guardar_markdown(resumen, salida / "resumen.md", ejecucion)
 
     with paso("REPORTE"):
+        datos = {
+            "generado_en": fecha.isoformat(timespec="seconds"),
+            "ejecucion": {k: (v.isoformat() if hasattr(v, "isoformat") else v) for k, v in ejecucion.items()},
+            "kpis": json.loads(kpis.to_json(orient="records"))[0],
+            "preguntas": {c: {"titulo": PREGUNTAS[c][0], "pregunta": PREGUNTAS[c][1],
+                              "filas": json.loads(df.to_json(orient="records", force_ascii=False))}
+                          for c, df in resultados.items()},
+            "resumen": resumen,
+        }
+        (salida / "datos.json").write_text(json.dumps(datos, ensure_ascii=False, indent=2, default=str),
+                                           encoding="utf-8")
         ruta = salida / "reporte.html"
         ruta.write_text(report.construir_html(resumen, kpis, resultados, graficos, fecha, ejecucion),
                         encoding="utf-8")
@@ -74,9 +86,11 @@ def ejecutar_bi(cfg: Config) -> Path:
 
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description="Pipeline ETL + reporte BI con agente Claude")
-    p.add_argument("--fuente", choices=["github", "local", "db"])
+    p.add_argument("--fuente", choices=["github", "local", "url", "db"])
     p.add_argument("--carpeta", help="Carpeta con restaurants.csv/ y restaurant-menus.csv/ (fuente local)")
     p.add_argument("--db-url", help="Cadena de conexión SQLAlchemy (fuente db)")
+    p.add_argument("--url-restaurantes", help="Link(s) a la tabla de restaurantes (fuente url)")
+    p.add_argument("--url-menus", help="Link(s) a la tabla de menús (fuente url)")
     p.add_argument("--prueba", action="store_true",
                    help="Usa los datos de prueba incluidos en sample_data/ (no necesita internet)")
     p.add_argument("--propios", action="store_true",
@@ -101,6 +115,10 @@ def main(argv: list[str] | None = None) -> None:
         cfg.carpeta_local = Path(a.carpeta)
     if a.db_url:
         cfg.db_url = a.db_url
+    if a.url_restaurantes:
+        cfg.url_restaurantes = a.url_restaurantes
+    if a.url_menus:
+        cfg.url_menus = a.url_menus
     if a.sin_agente:
         cfg.usar_agente = False
 

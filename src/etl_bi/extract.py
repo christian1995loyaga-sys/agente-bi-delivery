@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .conectores import leer_varias, mapear_columnas
 from .config import Config
 
 log = logging.getLogger(__name__)
@@ -60,16 +61,28 @@ def _desde_local(cfg: Config) -> tuple[pd.DataFrame, pd.DataFrame]:
     return _consolidar(arch_rest), _consolidar(arch_menus)
 
 
+def _desde_url(cfg: Config) -> tuple[pd.DataFrame, pd.DataFrame]:
+    if not cfg.url_restaurantes or not cfg.url_menus:
+        raise ValueError("Para fuente 'url' define ETL_URL_RESTAURANTES y ETL_URL_MENUS "
+                         "(links a CSV, Excel, Parquet, JSON, Google Sheets, Drive, S3…)")
+    return leer_varias(cfg.url_restaurantes), leer_varias(cfg.url_menus)
+
+
 def _desde_db(cfg: Config) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Cualquier base compatible con SQLAlchemy: Postgres, MySQL, SQL Server, SQLite, BigQuery, Snowflake…"""
     if not cfg.db_url:
         raise ValueError("Para fuente 'db' define ETL_DB_URL (cadena de conexión SQLAlchemy)")
-    from sqlalchemy import create_engine  # dependencia opcional
+    try:
+        from sqlalchemy import create_engine, text  # dependencia opcional
+    except ImportError:
+        raise ValueError("Instala los conectores de base de datos: pip install -r requirements-conectores.txt") from None
 
     motor = create_engine(cfg.db_url)
     with motor.connect() as con:
-        restaurantes = pd.read_sql_table(cfg.tabla_restaurantes, con)
-        menus = pd.read_sql_table(cfg.tabla_menus, con)
-    log.info("Leídas tablas %s y %s desde la base de datos", cfg.tabla_restaurantes, cfg.tabla_menus)
+        restaurantes = pd.read_sql(text(cfg.sql_restaurantes or f"SELECT * FROM {cfg.tabla_restaurantes}"), con)
+        menus = pd.read_sql(text(cfg.sql_menus or f"SELECT * FROM {cfg.tabla_menus}"), con)
+    log.info("Leídas %s filas de restaurantes y %s de menús desde %s", f"{len(restaurantes):,}",
+             f"{len(menus):,}", motor.url.render_as_string(hide_password=True))
     return restaurantes, menus
 
 
@@ -92,7 +105,7 @@ def validar_columnas(df: pd.DataFrame, requeridas: list[str], archivo: str) -> N
         )
 
 
-FUENTES = {"github": _desde_github, "local": _desde_local, "db": _desde_db}
+FUENTES = {"github": _desde_github, "local": _desde_local, "url": _desde_url, "db": _desde_db}
 
 
 def extraer(cfg: Config) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -100,6 +113,8 @@ def extraer(cfg: Config) -> tuple[pd.DataFrame, pd.DataFrame]:
         raise ValueError(f"Fuente desconocida '{cfg.fuente}'. Opciones: {', '.join(FUENTES)}")
     log.info("EXTRACT desde fuente '%s'", cfg.fuente)
     restaurantes, menus = FUENTES[cfg.fuente](cfg)
+    restaurantes = mapear_columnas(restaurantes, "restaurantes")
+    menus = mapear_columnas(menus, "menus")
     validar_columnas(restaurantes, COLUMNAS_RESTAURANTES, "restaurantes")
     validar_columnas(menus, COLUMNAS_MENUS, "menús")
     log.info("restaurantes: %s filas | menús: %s filas", f"{len(restaurantes):,}", f"{len(menus):,}")

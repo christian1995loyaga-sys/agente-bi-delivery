@@ -153,6 +153,70 @@ Al archivo de menús le faltan columnas: price.
 | `no quedó ningún dato` | Que haya restaurantes con `score`, con más de 100 `ratings` y platos con precio válido cuyo `restaurant_id` coincida con un `id` |
 | `direcciones no tienen el formato` (aviso) | Que `full_address` sea `calle, ciudad, estado, zip` |
 
+## Conectores: conecta tus propios datos
+
+Además de CSV en el repo, el pipeline lee desde **links** y **bases de datos en la nube**. Se configura con variables, sin tocar código.
+
+### Desde links (Google Sheets, Drive, Dropbox, OneDrive, S3, cualquier URL)
+
+Formatos aceptados: CSV, Excel (`.xlsx`), Parquet y JSON. Los links "para compartir" se convierten solos en descarga directa.
+
+| Origen | Ejemplo de link |
+|:--|:--|
+| Google Sheets (compartido con "cualquiera con el enlace") | `https://docs.google.com/spreadsheets/d/<id>/edit#gid=0` |
+| Google Drive | `https://drive.google.com/file/d/<id>/view` |
+| Dropbox / OneDrive | `https://www.dropbox.com/s/…/restaurants.csv?dl=0` |
+| Amazon S3 / Google Cloud Storage | `s3://mi-bucket/restaurants.parquet` · `gs://mi-bucket/menus.csv` |
+| Cualquier URL pública | `https://mi-servidor.com/export/menus.csv` |
+
+En GitHub: **Settings → Secrets and variables → Actions → Variables → New repository variable**:
+
+| Variable | Valor |
+|:--|:--|
+| `ETL_FUENTE` | `url` |
+| `ETL_URL_RESTAURANTES` | link a la tabla de restaurantes |
+| `ETL_URL_MENUS` | link(s) a los menús, separados por coma si son varios |
+
+Luego **Run workflow → datos = conector**. Con `ETL_FUENTE` definida, la ejecución de los lunes también usa tu conector.
+
+En local: `PYTHONPATH=src python -m etl_bi.pipeline --fuente url --url-restaurantes "<link>" --url-menus "<link1>,<link2>"`
+
+### Desde bases de datos (Postgres, MySQL, SQL Server, BigQuery, Snowflake, SQLite)
+
+Cualquier base compatible con SQLAlchemy. Guarda la cadena de conexión como **secreto** `ETL_DB_URL`, porque incluye la contraseña, y la variable `ETL_FUENTE=db`:
+
+| Base | `ETL_DB_URL` |
+|:--|:--|
+| PostgreSQL (Supabase, Neon, AWS RDS, Cloud SQL) | `postgresql+psycopg://usuario:clave@host:5432/base` |
+| MySQL / MariaDB | `mysql+pymysql://usuario:clave@host:3306/base` |
+| Google BigQuery | `bigquery://mi-proyecto/mi_dataset` |
+| SQLite | `sqlite:///ruta/archivo.db` |
+
+Por defecto lee las tablas `restaurants` y `restaurant_menus`. Si tus tablas o columnas se llaman distinto, usa `ETL_TABLA_RESTAURANTES` y `ETL_TABLA_MENUS`, o escribe tu propia consulta con alias en `ETL_SQL_RESTAURANTES` y `ETL_SQL_MENUS`:
+
+```sql
+SELECT local_id AS id, nombre AS name, puntaje AS score, resenas AS ratings, rubro AS category,
+       nivel_precio AS price_range, direccion AS full_address, lat, lng
+FROM locales
+```
+
+Instala los drivers con `pip install -r requirements-conectores.txt`. En Actions se instalan solos con datos = conector.
+
+### Columnas con otros nombres
+
+Si tus archivos usan otros nombres de columna, no hace falta editarlos. Define `ETL_MAPEO_COLUMNAS` con un JSON:
+
+```json
+{"restaurantes": {"nombre": "name", "puntaje": "score", "direccion": "full_address"},
+ "menus": {"local_id": "restaurant_id", "precio": "price"}}
+```
+
+## Integraciones
+
+- **Notificaciones:** guarda un webhook de Slack, Discord o Microsoft Teams como secreto `ETL_WEBHOOK_URL` y recibirás el titular, los KPIs y el link al reporte cada vez que se genere uno. Con cualquier otra URL (Zapier, Make, n8n o tu propia API) se envía el JSON completo del reporte.
+- **API JSON:** `…/api/latest.json` en GitHub Pages trae KPIs, resultados de las 4 preguntas y el resumen. Sirve para Power BI, Looker Studio, Excel (Datos → Desde la web) o tu propia app.
+- **CLI y librería Python:** `python -m etl_bi.pipeline --help`, o importa los módulos (`etl_bi.extract`, `etl_bi.transform`…) en tu propio código.
+
 ## Uso rápido (local)
 
 ```bash
@@ -177,19 +241,37 @@ Opciones útiles:
 | `--prueba` | Usar los datos de prueba de `sample_data/` |
 | `--propios` | Usar tus CSV de `mis_datos/` |
 | `--fuente local --carpeta data/raw` | Leer CSV desde una carpeta (`restaurants.csv/` y `restaurant-menus.csv/`) |
-| `--fuente db --db-url postgresql+psycopg://...` | Leer las tablas `restaurants` y `restaurant_menus` desde una base SQL (instala `sqlalchemy` y el driver) |
+| `--fuente url --url-restaurantes … --url-menus …` | Leer desde links (Sheets, Drive, S3, URL) |
+| `--fuente db --db-url postgresql+psycopg://...` | Leer desde una base de datos (ver [Conectores](#conectores-conecta-tus-propios-datos)) |
 | `--solo-reporte` | Regenerar el reporte sin volver a correr el ETL |
 | `--sin-agente` | No usar Claude |
 
 Toda la configuración también se puede pasar por variables de entorno (ver [`.env.example`](.env.example) y [`src/etl_bi/config.py`](src/etl_bi/config.py)).
+
+## Reporte publicado en la web (enlace fijo)
+
+Cada ejecución (salvo las de pull requests) publica el reporte en **GitHub Pages**:
+
+- **Último reporte:** `https://<tu-usuario>.github.io/agente-bi-delivery/`
+- **Historial:** `…/historial.html`, con todos los reportes anteriores
+- **API JSON:** `…/api/latest.json` y `…/api/historial.json`, para que otras apps lean los resultados
+
+Para activarlo, una sola vez (después de la primera ejecución, que crea la rama `gh-pages`):
+
+1. Ve a **Settings → Pages**.
+2. En **Build and deployment → Source**, elige **Deploy from a branch**.
+3. En **Branch**, elige **gh-pages** y la carpeta **/ (root)**. Presiona **Save**.
+4. En 1 o 2 minutos aparece arriba el enlace "Your site is live at …".
 
 ## Automatización con GitHub Actions
 
 El workflow [`.github/workflows/pipeline.yml`](.github/workflows/pipeline.yml):
 
 - corre los tests en cada pull request,
-- ejecuta el pipeline **cada lunes a las 8:00 a. m. (hora de Lima)** o cuando presionas **Actions → Pipeline ETL + Reporte BI → Run workflow**,
-- deja el reporte como artefacto descargable y muestra el resumen en la página de la ejecución.
+- ejecuta el pipeline **solo** cuando subes o cambias un CSV en `mis_datos/`,
+- ejecuta el pipeline **cada lunes a las 8:00 a. m. (hora de Lima)** con los datos completos,
+- también se puede lanzar a mano con **Actions → Pipeline ETL + Reporte BI → Run workflow**,
+- publica el reporte en GitHub Pages, lo deja como artefacto descargable y muestra el resumen en la página de la ejecución.
 
 Para activar el agente en Actions, agrega tu clave en **Settings → Secrets and variables → Actions → New repository secret** con el nombre `ANTHROPIC_API_KEY`. Nunca pongas la clave en el código.
 
@@ -207,7 +289,10 @@ Las consultas que hizo el agente quedan listadas al final del reporte, para que 
 ```
 src/etl_bi/
 ├── config.py     # configuración (fuente, reglas de negocio, rutas, modelo)
-├── extract.py    # EXTRACT: GitHub, carpeta local o base de datos SQL
+├── extract.py    # EXTRACT: GitHub, carpeta local, links o base de datos
+├── conectores.py # links (Sheets, Drive, S3…), formatos y mapeo de columnas
+├── notificar.py  # avisos a Slack, Discord, Teams o webhook
+├── publicar.py   # sitio de GitHub Pages: último reporte, historial y API JSON
 ├── transform.py  # TRANSFORM: reglas de limpieza (funciones puras y testeadas)
 ├── load.py       # LOAD: warehouse DuckDB
 ├── queries.py    # consultas BI (KPIs y 4 preguntas)

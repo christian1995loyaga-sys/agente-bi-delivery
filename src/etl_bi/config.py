@@ -24,6 +24,12 @@ class Config:
     db_url: str | None = os.getenv("ETL_DB_URL")
     tabla_restaurantes: str = os.getenv("ETL_TABLA_RESTAURANTES", "restaurants")
     tabla_menus: str = os.getenv("ETL_TABLA_MENUS", "restaurant_menus")
+    # Consultas SQL opcionales (para tablas con otros nombres o columnas: usa alias AS)
+    sql_restaurantes: str | None = os.getenv("ETL_SQL_RESTAURANTES") or None
+    sql_menus: str | None = os.getenv("ETL_SQL_MENUS") or None
+    # Fuente "url": uno o varios links (separados por coma) a CSV, Excel, Parquet o JSON
+    url_restaurantes: str | None = os.getenv("ETL_URL_RESTAURANTES") or None
+    url_menus: str | None = os.getenv("ETL_URL_MENUS") or None
     num_partes_menus: int = int(os.getenv("ETL_NUM_PARTES_MENUS", "10"))
 
     # Reglas de negocio (las mismas del trabajo manual)
@@ -55,6 +61,10 @@ class Config:
             return "PROPIOS"
         if self.fuente == "github":
             return "COMPLETOS"
+        if self.fuente == "url":
+            return "LINKS"
+        if self.fuente == "db":
+            return "BASE DE DATOS"
         return f"{self.fuente.upper()} ({self.carpeta_local if self.fuente == 'local' else 'base de datos'})"
 
     @property
