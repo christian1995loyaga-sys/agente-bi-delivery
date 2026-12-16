@@ -115,7 +115,17 @@ restaurant_id,category,name,description,price
 2279,Picked for you,Basmati Rice,,5.00 USD
 ```
 
-Tienes plantillas listas para copiar en [`plantillas/`](plantillas/), y un ejemplo más grande en [`sample_data/`](sample_data/).
+Tienes plantillas listas para copiar en [`plantillas/`](plantillas/), un ejemplo más grande en [`sample_data/`](sample_data/) y un set de **datos ficticios con otras ciudades, precios y tipos de local** en [`ejemplos/datos_ficticios/`](ejemplos/datos_ficticios/) para comprobar que funciona con datos distintos.
+
+### Qué datos acepta y cuáles no
+
+Funciona con **cualquier** ciudad, estado, tipo de local, cantidad de restaurantes y nivel de precios, siempre que se respete el formato. Los resultados, gráficos y el resumen se calculan a partir de tus datos.
+
+Tiene estos límites:
+- Las direcciones deben seguir el formato de EE. UU. `calle, ciudad, estado, zip`. Con otro formato (por ejemplo `Av. Larco 123, Miraflores, Lima`) la ciudad se leería mal.
+- El rango de precios debe venir como `$` a `$$$$`.
+- Los precios se asumen en una sola moneda (el reporte los muestra en USD).
+- Solo cuentan los restaurantes con más de 100 calificaciones. Puedes cambiar ese mínimo con la variable `ETL_MIN_RATINGS`.
 
 ### 3. Súbelos y ejecuta el pipeline (sin instalar nada)
 
@@ -208,6 +218,7 @@ src/etl_bi/
 sample_data/      # datos de prueba pequeños con el mismo formato
 plantillas/       # plantillas CSV con los encabezados correctos
 mis_datos/        # aquí van tus propios CSV
+ejemplos/         # datos ficticios distintos para probar
 tests/            # pytest: transformaciones, seguridad del SQL, bucle del agente y prueba de punta a punta
 ```
 

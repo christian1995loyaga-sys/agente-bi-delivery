@@ -107,7 +107,7 @@ def grafico_p4(df: pd.DataFrame, ruta: Path) -> Path:
     ax.set_yticks(range(0, 6))
     ax.yaxis.grid(True, color=GRILLA)
     ax.set_ylabel("Calificación promedio (1 a 5)", color=TEXTO_2)
-    _estilo(ax, "Pagar más no garantiza mejor calificación",
+    _estilo(ax, "Calificación promedio según el rango de precios",
             "Escala completa de 1 a 5; en gris, grupos con menos de 30 restaurantes")
     ax.tick_params(axis="x", labelsize=10, labelcolor=TEXTO, pad=6)
     return _guardar(fig, ruta)

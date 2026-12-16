@@ -1,0 +1,47 @@
+id,position,name,score,ratings,category,price_range,full_address,zip_code,lat,lng
+5001,1,Velvet Oven Vegan,4.3,2216,"Vegan, Takeout",$$,"Suite 407, 1691 Elm St, Denver, CO, 80289",80289,39.780164,-104.976157
+5002,2,Velvet Garden Bakery,4.9,2223,"Bakery, Healthy",$$,"1260 Market St, Denver, CO, 80221",80221,39.706016,-105.047458
+5003,3,Copper Garden BBQ,4.1,2268,"BBQ, Family Friendly",,"4247 Ocean Dr, Denver, CO, 80282",80282,39.752083,-104.947468
+5004,4,Iron Corner Fine Dining,4.5,2354,"Fine Dining, Takeout",$$$$,"4122 Sunset Ave, Denver, CO, 80261",80261,39.788783,-105.005688
+5005,5,Green Garden Bakery,3.9,2108,"Bakery, Family Friendly",$,"7655 Sunset Ave, Denver, CO, 80273",80273,39.793024,-105.019335
+5006,6,Urban House Vegan,4.8,1636,"Vegan, Family Friendly",$$,"1593 Elm St, Denver, CO, 80262",80262,39.674747,-104.997803
+5007,7,Rustic House Steakhouse,4.5,2472,"Steakhouse, Late Night",$$$$,"8070 Pine Rd, Denver, CO, 80279",80279,39.813324,-104.929841
+5008,8,Lucky Spoon Ramen,3.6,554,"Ramen, Family Friendly",$$,"6389 Oak Ave, Denver, CO, 80216",80216,39.664093,-104.993836
+5009,9,Rustic Kitchen Fine Dining,4.5,404,"Fine Dining, Family Friendly",$$$$,"8977 Ocean Dr, Denver, CO, 80214",80214,39.763717,-104.921047
+5010,10,Velvet Oven Seafood,4.5,881,"Seafood, Family Friendly",$$,"6399 Broadway, Denver, CO, 80264",80264,39.72131,-105.040048
+5011,11,Iron Spoon Food Truck,4.7,1067,"Food Truck, Takeout",$,"90 Oak Ave, Denver, CO, 80268",80268,39.74721,-104.936631
+5012,12,Blue Oven Ramen,4.3,2396,"Ramen, Late Night",$$,"2182 Oak Ave, Denver, CO, 80243",80243,39.676966,-105.060332
+5013,13,Blue Grill Steakhouse,,,"Steakhouse, Family Friendly",$$$$,"6801 Main St, Denver, CO, 80217",80217,39.709587,-105.054981
+5014,14,Little Spoon Fine Dining,4.9,57,"Fine Dining, Family Friendly",$$$$,"8222 Broadway, Denver, CO, 80259",80259,39.777662,-105.000121
+5015,1,Blue Fork Steakhouse,3.9,349,"Steakhouse, Late Night",$$$$,"Suite 416, 1854 Pine Rd, Miami, FL, 33125",33125,25.763613,-80.174488
+5016,2,Little Garden Steakhouse,4.8,724,"Steakhouse, Takeout",$$$$,"3749 Main St, Miami, FL, 33112",33112,25.746861,-80.116643
+5017,3,Rustic Garden Bakery,4.5,166,"Bakery, Late Night",,"3988 Lake Blvd, Miami, FL, 33117",33117,25.828357,-80.125033
+5018,4,Lucky Garden Fine Dining,3.8,1801,"Fine Dining, Takeout",$$$$,"2529 Lake Blvd, Miami, FL, 33110",33110,25.807259,-80.167741
+5019,5,Iron Kitchen Food Truck,4.8,1678,"Food Truck, Family Friendly",$,"8840 Sunset Ave, Miami, FL, 33192",33192,25.693686,-80.152788
+5020,6,Urban Garden Ramen,4.7,2086,"Ramen, Family Friendly",$,"6934 Market St, Miami, FL, 33178",33178,25.70874,-80.183745
+5021,7,Green Corner Ramen,3.7,1456,"Ramen, Healthy",$,"7949 Oak Ave, Miami, FL, 33119",33119,25.783607,-80.214352
+5022,8,Velvet Garden Fine Dining,3.9,1045,"Fine Dining, Healthy",$$$$,"2768 Market St, Miami, FL, 33165",33165,25.731631,-80.126302
+5023,9,Coastal Bistro Bakery,4.7,1683,"Bakery, Late Night",$$,"3497 Pine Rd, Miami, FL, 33166",33166,25.749007,-80.217364
+5024,10,Blue House Fine Dining,,,"Fine Dining, Late Night",$$$$,"5403 Ocean Dr, Miami, FL, 33153",33153,25.74791,-80.166284
+5025,11,Golden Grill Fine Dining,4.0,38,"Fine Dining, Takeout",$$$$,"1989 Broadway, Miami, FL, 33151",33151,25.762391,-80.170348
+5026,1,Iron Bistro Ramen,4.5,465,"Ramen, Late Night",$,"Suite 464, 9309 Ocean Dr, Boston, MA, 02176",02176,42.297289,-71.09666
+5027,2,Golden House Food Truck,4.7,1144,"Food Truck, Healthy",$,"611 Lake Blvd, Boston, MA, 02127",02127,42.320616,-71.019206
+5028,3,Copper Spoon Food Truck,4.4,2207,"Food Truck, Healthy",,"8569 Park Pl, Boston, MA, 02151",02151,42.337613,-71.127509
+5029,4,Velvet Grill Steakhouse,3.9,1877,"Steakhouse, Healthy",$$$$,"8333 Sunset Ave, Boston, MA, 02126",02126,42.404126,-71.025378
+5030,5,Little Kitchen Seafood,3.8,2466,"Seafood, Late Night",$$,"1010 Main St, Boston, MA, 02145",02145,42.322809,-71.053549
+5031,6,Lucky Kitchen Ramen,4.8,496,"Ramen, Family Friendly",$$,"7639 Ocean Dr, Boston, MA, 02129",02129,42.355334,-71.130693
+5032,7,Velvet Oven Ramen,3.9,2145,"Ramen, Takeout",$,"3495 Market St, Boston, MA, 02130",02130,42.353502,-71.081889
+5033,8,Golden Garden Bakery,,,"Bakery, Late Night",$,"7113 Elm St, Boston, MA, 02164",02164,42.383711,-70.993813
+5034,9,Blue House Ramen,4.2,81,"Ramen, Takeout",$$,"5355 Broadway, Boston, MA, 02197",02197,42.335351,-71.007848
+5035,1,Green Table Fine Dining,4.3,747,"Fine Dining, Late Night",$$$$,"Suite 113, 5226 Pine Rd, Austin, TX, 78723",78723,30.275563,-97.779208
+5036,2,Velvet Spoon Food Truck,3.9,2039,"Food Truck, Takeout",$,"3983 Ocean Dr, Austin, TX, 78740",78740,30.196605,-97.780125
+5037,3,Coastal Bistro Seafood,3.9,2255,"Seafood, Family Friendly",,"5152 Broadway, Austin, TX, 78765",78765,30.246555,-97.680877
+5038,4,Urban Garden BBQ,4.9,1120,"BBQ, Healthy",$$,"3231 Main St, Austin, TX, 78743",78743,30.335947,-97.806472
+5039,5,Blue Kitchen Fine Dining,4.8,898,"Fine Dining, Family Friendly",$$$$,"7898 Main St, Austin, TX, 78747",78747,30.23466,-97.818832
+5040,6,Green House Ramen,,,"Ramen, Family Friendly",$$,"5777 Elm St, Austin, TX, 78778",78778,30.228766,-97.817579
+5041,7,Rustic House Seafood,3.7,19,"Seafood, Late Night",$$$,"2144 Park Pl, Austin, TX, 78776",78776,30.299874,-97.768417
+5042,1,Sunny Bistro Steakhouse,3.9,1665,"Steakhouse, Late Night",$$$$,"Suite 404, 4020 Broadway, Phoenix, AZ, 85096",85096,33.4191,-112.065
+5043,2,Green Corner Fine Dining,3.7,136,"Fine Dining, Family Friendly",$$$$,"8651 Broadway, Phoenix, AZ, 85028",85028,33.44109,-112.102722
+5044,3,Coastal Bistro BBQ,4.2,1938,"BBQ, Takeout",,"4882 Broadway, Phoenix, AZ, 85067",85067,33.44512,-112.012399
+5045,4,Lucky Garden Bakery,4.6,1061,"Bakery, Takeout",$,"6320 Pine Rd, Phoenix, AZ, 85086",85086,33.403226,-112.062147
+5046,5,Copper Fork Food Truck,4.7,26,"Food Truck, Healthy",$,"7298 Ocean Dr, Phoenix, AZ, 85091",85091,33.488064,-112.02206

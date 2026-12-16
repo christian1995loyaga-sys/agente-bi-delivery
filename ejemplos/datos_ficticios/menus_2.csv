@@ -1,0 +1,113 @@
+restaurant_id,category,name,description,price
+5024,Menu,Wagyu Tartare,,52.40 USD
+5024,Menu,Truffle Risotto,,107.13 USD
+5024,Menu,Chef Dessert,,94.42 USD
+5025,Menu,Tasting Menu,,72.74 USD
+5025,Menu,Wagyu Tartare,,53.92
+5025,Menu,Truffle Risotto,,136.20 USD
+5025,Menu,Chef Dessert,,135.13
+5026,Menu,Tonkotsu Ramen,,14.90 USD
+5026,Menu,Shoyu Ramen,,19.99
+5026,Menu,Gyoza,,24.11
+5026,Menu,Edamame,,18.76 USD
+5026,Menu,Chashu Bowl,,13.73 USD
+5027,Menu,Street Tacos,,6.20 USD
+5027,Menu,Elote,,13.15 USD
+5027,Menu,Quesadilla,,6.41 USD
+5027,Menu,Horchata,,8.49 USD
+5027,Menu,Churros,,11.85 USD
+5028,Menu,Street Tacos,,10.12
+5028,Menu,Elote,,12.25
+5028,Menu,Quesadilla,,14.42 USD
+5028,Menu,Horchata,,13.43 USD
+5028,Menu,Churros,,14.05
+5029,Menu,Ribeye 16oz,,31.13 USD
+5029,Menu,Filet Mignon,,67.10 USD
+5029,Menu,NY Strip,,56.81 USD
+5029,Menu,Mashed Potatoes,,60.57 USD
+5029,Menu,Creamed Spinach,,54.61
+5030,Menu,Lobster Roll,,28.72 USD
+5030,Menu,Clam Chowder,,22.75 USD
+5030,Menu,Fish Tacos,,22.72 USD
+5030,Menu,Grilled Salmon,,38.71 USD
+5030,Menu,Oysters (6),,35.37 USD
+5031,Menu,Tonkotsu Ramen,,13.82
+5031,Menu,Shoyu Ramen,,19.42
+5031,Menu,Gyoza,,13.43 USD
+5031,Menu,Edamame,,16.25
+5031,Menu,Chashu Bowl,,9.56 USD
+5032,Menu,Tonkotsu Ramen,,11.49 USD
+5032,Menu,Shoyu Ramen,,20.06
+5032,Menu,Gyoza,,17.16 USD
+5032,Menu,Edamame,,22.34 USD
+5032,Menu,Chashu Bowl,,11.27
+5033,Menu,Croissant,,15.77 USD
+5033,Menu,Sourdough Loaf,,9.47 USD
+5033,Menu,Cinnamon Roll,,11.79
+5033,Menu,Espresso,,16.53 USD
+5033,Menu,Quiche,,6.10
+5034,Menu,Tonkotsu Ramen,,16.61 USD
+5034,Menu,Shoyu Ramen,,9.69 USD
+5034,Menu,Gyoza,,8.70 USD
+5034,Menu,Edamame,,9.24
+5034,Menu,Chashu Bowl,,17.24 USD
+5035,Menu,Tasting Menu,,111.59
+5035,Menu,Wagyu Tartare,,34.58 USD
+5035,Menu,Truffle Risotto,,38.73
+5035,Menu,Chef Dessert,,105.88
+5036,Menu,Street Tacos,,4.25 USD
+5036,Menu,Elote,,3.71 USD
+5036,Menu,Quesadilla,,5.75 USD
+5036,Menu,Horchata,,6.64 USD
+5036,Menu,Churros,,8.40 USD
+5037,Menu,Lobster Roll,,15.51 USD
+5037,Menu,Clam Chowder,,25.30
+5037,Menu,Fish Tacos,,25.89 USD
+5037,Menu,Grilled Salmon,,22.69
+5037,Menu,Oysters (6),,31.20
+5038,Menu,Brisket Plate,,9.20
+5038,Menu,Pulled Pork Sandwich,,10.27
+5038,Menu,Ribs Half Rack,,22.48 USD
+5038,Menu,Mac and Cheese,,24.50 USD
+5038,Menu,Cornbread,,6.44
+5039,Menu,Tasting Menu,,81.32 USD
+5039,Menu,Wagyu Tartare,,107.57 USD
+5039,Menu,Truffle Risotto,,88.41 USD
+5039,Menu,Chef Dessert,,75.31 USD
+5040,Menu,Tonkotsu Ramen,,10.10 USD
+5040,Menu,Shoyu Ramen,,13.39 USD
+5040,Menu,Gyoza,,8.40 USD
+5040,Menu,Edamame,,11.46 USD
+5040,Menu,Chashu Bowl,,8.88 USD
+5041,Menu,Lobster Roll,,23.63 USD
+5041,Menu,Clam Chowder,,11.44 USD
+5041,Menu,Fish Tacos,,35.26 USD
+5041,Menu,Grilled Salmon,,21.74 USD
+5041,Menu,Oysters (6),,24.05 USD
+5042,Menu,Ribeye 16oz,,45.88 USD
+5042,Menu,Filet Mignon,,38.45
+5042,Menu,NY Strip,,33.85 USD
+5042,Menu,Mashed Potatoes,,30.13
+5042,Menu,Creamed Spinach,,34.40 USD
+5043,Menu,Tasting Menu,,37.02 USD
+5043,Menu,Wagyu Tartare,,25.88 USD
+5043,Menu,Truffle Risotto,,32.86
+5043,Menu,Chef Dessert,,59.45 USD
+5044,Menu,Brisket Plate,,20.40 USD
+5044,Menu,Pulled Pork Sandwich,,15.35 USD
+5044,Menu,Ribs Half Rack,,23.59 USD
+5044,Menu,Mac and Cheese,,23.40
+5044,Menu,Cornbread,,9.30 USD
+5045,Menu,Croissant,,11.08 USD
+5045,Menu,Sourdough Loaf,,6.08 USD
+5045,Menu,Cinnamon Roll,,10.64 USD
+5045,Menu,Espresso,,4.19 USD
+5045,Menu,Quiche,,9.42
+5046,Menu,Street Tacos,,6.04 USD
+5046,Menu,Elote,,8.24 USD
+5046,Menu,Quesadilla,,7.25
+5046,Menu,Horchata,,8.55
+5046,Menu,Churros,,6.02
+5001,Menu,Plato gratis,,0 USD
+5002,Menu,Precio negativo,,-3.50 USD
+5003,Menu,Consultar precio,,Ask server

@@ -206,24 +206,55 @@ def resumen_automatico(resultados: dict[str, pd.DataFrame], kpis: pd.DataFrame) 
                  if len(p3) else "."))
         rec3 = "Agregar datos de más ciudades para comparar precios entre mercados."
 
+    # Segmento de precio dominante (sin contar "Sin información")
+    pct_conocido = pct.drop("Sin información", errors="ignore")
+    seg_top = pct_conocido.idxmax() if len(pct_conocido) else "Sin información"
+    orden = ["Económico", "Moderadamente caro", "Caro", "Muy caro"]
+    c2 = ("Distribución por rango de precios: "
+          + ", ".join(f"{r} {pct[r]:.1f}%" for r in orden + ["Sin información"] if r in pct.index)
+          + f". El segmento con más restaurantes es {seg_top}.")
+
+    # Precio vs. calidad: se describe lo que muestran los datos, no una conclusión fija
+    scores = p4i["score_promedio"].reindex([r for r in orden if r in p4i.index])
+    n_rest = p4i["cantidad_restaurantes"].reindex(scores.index)
+    confiables = scores[n_rest >= 30]
+    nota = ""
+    if len(confiables) >= 2:
+        if len(confiables) < len(scores):
+            nota = f" ({', '.join(scores.index.difference(confiables.index))} no se compara por muestra pequeña)"
+        scores = confiables
+    elif len(scores) >= 2:
+        nota = " (muestras pequeñas: tomar con cautela)"
+    if len(scores) >= 2:
+        detalle = ", ".join(f"{r} {v:.2f}" for r, v in scores.items())
+        if scores.max() - scores.min() < 0.15:
+            c4 = f"La calificación es similar entre rangos ({detalle}): pagar más no garantiza mejor experiencia"
+        elif scores.is_monotonic_increasing:
+            c4 = f"La calificación sube con el precio ({detalle}): los locales más caros sí están mejor calificados"
+        elif scores.iloc[-1] < scores.iloc[0]:
+            c4 = f"Los locales más caros tienen peor calificación que los económicos ({detalle})"
+        else:
+            c4 = f"No hay una relación clara entre precio y calificación ({detalle})"
+        c4 += nota + "."
+    else:
+        c4 = "Se necesita más de un rango de precios para comparar la calificación."
+
+    rec2 = (f"El segmento {seg_top} concentra la mayor oferta: evaluar si conviene competir ahí "
+            "o diferenciarse en los segmentos con menos restaurantes."
+            if seg_top != "Sin información" else "Completar el rango de precios de los restaurantes.")
+
     return {
         "titular": f"{lideres_txt} lidera{'n' if len(lideres) > 1 else ''} la oferta consolidada y el "
-                   f"{pct.get('Económico', 0):.0f}% de los restaurantes es económico.",
+                   f"segmento más grande es {seg_top} ({pct.get(seg_top, 0):.0f}% de los restaurantes).",
         "hallazgos": [
             {"pregunta": "p1", "titulo": "Penetración geográfica", "conclusion": c1},
-            {"pregunta": "p2", "titulo": "Oportunidad de precio",
-             "conclusion": f"El {pct.get('Económico', 0):.1f}% de los restaurantes es Económico y el "
-                           f"{pct.get('Moderadamente caro', 0):.1f}% Moderadamente caro; el segmento Caro "
-                           f"representa {pct.get('Caro', 0):.1f}%."},
+            {"pregunta": "p2", "titulo": "Oportunidad de precio", "conclusion": c2},
             {"pregunta": "p3", "titulo": "Precio por ciudad", "conclusion": c3},
-            {"pregunta": "p4", "titulo": "Precio vs. calidad",
-             "conclusion": "Calificación promedio por rango de precios: "
-                           + ", ".join(f"{r} {v:.2f}" for r, v in p4i["score_promedio"].items())
-                           + ". Pagar más no garantiza mejor experiencia."},
+            {"pregunta": "p4", "titulo": "Precio vs. calidad", "conclusion": c4},
         ],
         "recomendaciones": [
             f"Priorizar el lanzamiento en {lideres_txt}." if lideres else "Revisar los datos de entrada.",
-            "Enfocar la propuesta de valor en el segmento económico y moderado.",
+            rec2,
             rec3,
         ],
         "limitaciones": [
