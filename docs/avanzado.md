@@ -82,6 +82,8 @@ El workflow [`.github/workflows/pipeline.yml`](../.github/workflows/pipeline.yml
 - también se puede lanzar a mano con **Actions → Pipeline ETL + Reporte BI → Run workflow**,
 - publica el reporte en GitHub Pages, lo deja como artefacto descargable y muestra el resumen en la página de la ejecución.
 
+**Interruptor:** la variable de repositorio `AGENTE_AUTOMATICO` con valor `off` (o `apagado`) pausa las ejecuciones automáticas (lunes y al subir datos); quedan registradas como omitidas. `on` o borrar la variable las reactiva. Run workflow y las pruebas de los PR no se ven afectados.
+
 Para activar el agente en Actions, agrega tu clave en **Settings → Secrets and variables → Actions → New repository secret** con el nombre `GEMINI_API_KEY` (gratis) o `ANTHROPIC_API_KEY`. Nunca pongas la clave en el código.
 
 ## El agente

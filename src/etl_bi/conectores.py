@@ -38,6 +38,31 @@ def normalizar_link(url: str) -> str:
     return url
 
 
+def leer_csv(origen) -> pd.DataFrame:
+    """Lee un CSV tolerando lo que suele producir Excel: separador ';' o tabulación,
+    codificación de Windows (cp1252) y BOM. El caso normal (UTF-8 con comas) no cambia."""
+    for encoding in ("utf-8-sig", "cp1252"):
+        try:
+            df = pd.read_csv(origen, encoding=encoding)
+        except UnicodeDecodeError:
+            continue
+        except pd.errors.ParserError:
+            df = None
+        if df is None or (df.shape[1] == 1 and any(c in str(df.columns[0]) for c in ";\t|")):
+            sep = next((c for c in ";\t|" if df is None or c in str(df.columns[0])), ";")
+            df = pd.read_csv(origen, encoding=encoding, sep=sep)
+            log.info("  separador detectado: %r", sep)
+        if encoding != "utf-8-sig":
+            log.info("  codificación detectada: %s", encoding)
+        return df
+    raise ValueError(f"No se pudo leer {origen}: guárdalo como 'CSV UTF-8' desde Excel.")
+
+
+def normalizar_encabezados(df: pd.DataFrame) -> pd.DataFrame:
+    """'Price Range ' o 'PRICE-RANGE' -> 'price_range'."""
+    return df.rename(columns=lambda c: re.sub(r"[\s\-]+", "_", str(c).strip().lstrip("\ufeff")).lower())
+
+
 def leer_tabla(origen: str) -> pd.DataFrame:
     """Lee una tabla según su extensión (CSV por defecto)."""
     url = normalizar_link(origen)
@@ -48,7 +73,7 @@ def leer_tabla(origen: str) -> pd.DataFrame:
         return pd.read_parquet(url)
     if base.endswith((".json", ".jsonl")):
         return pd.read_json(url, lines=base.endswith(".jsonl"))
-    return pd.read_csv(url)
+    return leer_csv(url)
 
 
 def leer_varias(origenes: str) -> pd.DataFrame:
@@ -71,10 +96,12 @@ def mapear_columnas(df: pd.DataFrame, tabla: str) -> pd.DataFrame:
                                   "menus": {"local_id": "restaurant_id", "precio": "price"}}'
     """
     crudo = os.getenv("ETL_MAPEO_COLUMNAS", "").strip()
+    df = normalizar_encabezados(df)
     if not crudo:
         return df
     try:
-        mapeo = json.loads(crudo).get(tabla, {})
+        mapeo = {normalizar_encabezados(pd.DataFrame(columns=[k])).columns[0]: v
+                 for k, v in json.loads(crudo).get(tabla, {}).items()}
     except json.JSONDecodeError as exc:
         raise ValueError(f"ETL_MAPEO_COLUMNAS no es un JSON válido: {exc}") from None
     if mapeo:

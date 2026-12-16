@@ -19,7 +19,7 @@ on:
           - conector
         default: prueba
       sin_agente:
-        description: "Usar resumen automático (sin Claude)"
+        description: "Usar resumen automático (sin IA)"
         type: boolean
         default: false
   schedule:
@@ -32,8 +32,13 @@ on:
 permissions:
   contents: read
 
+# Interruptor: la variable de repositorio AGENTE_AUTOMATICO = off (o apagado) pausa las
+# ejecuciones automáticas (lunes y al subir datos). "Run workflow" y los PR siguen funcionando.
+# La condición está en el job `tests`; `pipeline` depende de él y se omite también.
+
 jobs:
   tests:
+    if: ${{ !((github.event_name == 'schedule' || github.event_name == 'push') && contains(fromJSON('["off","apagado","no","false"]'), vars.AGENTE_AUTOMATICO)) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

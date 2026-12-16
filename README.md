@@ -6,46 +6,47 @@
 ![Agente IA](https://img.shields.io/badge/agente%20IA-Gemini%20%C2%B7%20Claude-8E75B2)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 
-**Sube datos de restaurantes y obtén un reporte BI para gerencia, sin hacer nada a mano.** Un pipeline en Python limpia los datos, responde 4 preguntas de negocio con SQL, genera gráficos y un resumen ejecutivo redactado por un agente de IA que consulta los datos por su cuenta y lo publica en una página web.
+**Convierte datos crudos de restaurantes en un reporte BI para gerencia, sin trabajo manual.** Un pipeline limpia los datos, responde 4 preguntas de negocio con SQL y un agente de IA redacta el resumen ejecutivo. El reporte se publica solo en una página web.
 
 ### 🌐 [Ver demo en vivo](https://christian1995loyaga-sys.github.io/agente-bi-delivery/)
 
 <a href="https://christian1995loyaga-sys.github.io/agente-bi-delivery/"><img src="docs/captura-reporte.png" alt="Captura del reporte BI" width="720"></a>
 
-## Pruébalo en 2 minutos (sin instalar nada)
+## ¿Para qué sirve?
 
-1. Haz **Fork** de este repo (arriba a la derecha).
-2. En tu copia, entra a **Actions** y activa los workflows si te lo pide.
-3. Elige **Pipeline ETL + Reporte BI → Run workflow**, deja **datos = prueba** y presiona el botón verde.
-4. Cuando termine (✅), abre la ejecución: verás el resumen ahí mismo y en **Artifacts** podrás descargar `reporte.html`.
+Antes, cada reporte significaba correr notebooks a mano, exportar gráficos y escribir conclusiones. Ahora subes tus CSV (o conectas un link o una base de datos) y en 2 minutos tienes un reporte con KPIs, gráficos y recomendaciones, publicado en un enlace fijo con historial.
 
-## Activa el agente de IA (gratis, sin tarjeta)
+Responde: ¿en qué ciudades se concentra la oferta?, ¿cómo se reparte por rango de precio?, ¿qué ciudad es más cara por plato? y ¿pagar más asegura mejor calificación?
 
-1. Entra a [Google AI Studio](https://aistudio.google.com/apikey) con tu cuenta de Google y presiona **Create API key**. Es gratis y no pide tarjeta.
-2. En tu repo: **Settings → Secrets and variables → Actions → New repository secret**, nombre `GEMINI_API_KEY`, pega la clave y guarda.
-3. Vuelve a correr **Run workflow**. Arriba del reporte verás *"Resumen redactado por Agente IA: Google Gemini (…)"* y, al final, las consultas SQL que el agente decidió hacer.
+## ¿Por qué es un agente?
 
-Sin clave todo funciona igual, con un resumen automático basado en reglas. También acepta Groq, Claude u otra API compatible: ver [docs/avanzado.md](docs/avanzado.md#el-agente).
+La IA no rellena una plantilla: recibe los resultados, **decide por su cuenta qué consultas SQL adicionales hacer** sobre los datos (solo lectura) y luego redacta el resumen con cifras verificables. Para comprobar que actuó:
+
+- arriba del reporte aparece un recuadro verde: *"Resumen redactado por Agente IA: Google Gemini (…)"*;
+- al final se listan las consultas que el agente eligió ejecutar;
+- `api/latest.json` trae el campo `generado_por`.
+
+## Pruébalo en 2 minutos
+
+1. Haz **Fork** de este repo.
+2. *(Opcional, gratis y sin tarjeta)* crea una clave en [Google AI Studio](https://aistudio.google.com/apikey) y guárdala en **Settings → Secrets and variables → Actions → New repository secret** con el nombre `GEMINI_API_KEY`. Sin clave funciona igual, con un resumen automático por reglas.
+3. En **Actions → Pipeline ETL + Reporte BI → Run workflow**, elige los datos (*prueba*, *completos* o *propios*) y presiona el botón verde.
+4. Al terminar, abre la ejecución para ver el resumen y descarga `reporte.html` en **Artifacts**, o mira tu enlace de GitHub Pages ([cómo activarlo](docs/avanzado.md#reporte-publicado-en-la-web-enlace-fijo)).
 
 ## Usa tus propios datos
 
-Sube tu `restaurants.csv` y tus `menus*.csv` a la carpeta [`mis_datos/`](mis_datos/) (**Add file → Upload files**). El pipeline corre solo y publica el reporte. Las columnas que necesita están en [docs/datos.md](docs/datos.md) y hay plantillas listas en [`plantillas/`](plantillas/).
+Sube `restaurants.csv` y `menus*.csv` a [`mis_datos/`](mis_datos/) (**Add file → Upload files**) y el reporte se genera solo. Acepta CSV exportados desde Excel (separador `;`, coma decimal, precios con `$` o `USD`). Columnas y errores comunes: [docs/datos.md](docs/datos.md). También lee desde Google Sheets, Drive, S3, Postgres o BigQuery y avisa por Slack o Teams: [docs/conectores.md](docs/conectores.md).
 
-También puede leer desde Google Sheets, Drive, S3 o bases como Postgres y BigQuery, y avisar por Slack, Discord o Teams: [docs/conectores.md](docs/conectores.md).
+¿Quieres comprobar que aguanta datos desordenados? Usa [`ejemplos/datos_dificiles/`](ejemplos/datos_dificiles/).
 
-## Qué responde
+## Interruptor: encender o apagar
 
-1. ¿En qué ciudades se concentra la oferta?
-2. ¿Cómo se reparten los restaurantes por rango de precio?
-3. ¿Qué ciudad es más cara por plato?
-4. ¿Pagar más asegura mejor calificación?
+El agente corre solo cada lunes y cada vez que subes datos. Para pausarlo, crea la variable `AGENTE_AUTOMATICO` con valor `off` en **Settings → Secrets and variables → Actions → Variables**. Para reactivarlo, cambia el valor a `on` o borra la variable. **Run workflow** funciona siempre.
 
 ## Más información
 
-- [Formato de los datos y errores comunes](docs/datos.md)
-- [Conectores e integraciones](docs/conectores.md)
-- [Uso local, automatización, arquitectura y el agente](docs/avanzado.md)
+[Formato de datos](docs/datos.md) · [Conectores e integraciones](docs/conectores.md) · [Uso local, arquitectura y el agente](docs/avanzado.md)
 
-**Hecho con:** Python, pandas, DuckDB, SQL, matplotlib, agentes de IA con tool use (Gemini, Claude), GitHub Actions y GitHub Pages.
+**Hecho con:** Python, pandas, DuckDB, SQL, matplotlib, agentes de IA con tool use (Gemini, Claude), GitHub Actions y GitHub Pages. 25 tests automáticos.
 
 Datos de ejemplo: [Uber Eats USA Restaurants and Menus](https://www.kaggle.com/datasets/ahmedshahriarsakib/uber-eats-usa-restaurants-menus) (Kaggle). Licencia [MIT](LICENSE) · Christian Loyaga

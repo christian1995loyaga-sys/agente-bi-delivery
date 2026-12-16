@@ -4,11 +4,12 @@ El pipeline puede procesar tus propios archivos, siempre que tengan la estructur
 
 ### Reglas generales
 
-- Formato **CSV** separado por **comas**, con codificación **UTF-8** (en Excel: *Guardar como → CSV UTF-8*).
-- La **primera fila** debe tener los **encabezados** con los nombres exactos de abajo, en minúsculas y en inglés.
+- Formato **CSV**. Se aceptan separador `,` o `;` y codificación UTF-8 o la de Windows, así que sirve el CSV que guarda Excel en español.
+- La **primera fila** debe tener los **encabezados** con los nombres de abajo, en inglés. Mayúsculas y espacios no importan (`Price Range` = `price_range`).
 - Mantén las columnas **en el mismo orden** que las plantillas. El pipeline busca las columnas por nombre, así que lo indispensable es que los nombres sean exactos, pero usar el mismo orden evita confusiones.
 - Si un texto tiene comas (por ejemplo, la dirección), ponlo entre comillas: `"1038 N Jackson St, Milwaukee, WI, 53202"`. Excel lo hace solo al guardar como CSV.
-- Usa **punto** como separador decimal (`4.7`, `-87.90`).
+- Los números pueden usar punto o coma decimal (`4.7` o `4,7`), y los precios pueden llevar `$` o `USD` (`$12.50`, `12,50 USD`, `$1,299.00`).
+- Las filas vacías y los restaurantes duplicados (mismo `id`) se eliminan solos.
 
 ### 1. Archivo de restaurantes: `restaurants.csv`
 
