@@ -108,3 +108,11 @@ def test_carpeta_propia_con_archivos_sueltos(tmp_path):
     assert len(restaurantes) == 2 and len(menus) == 3
     master = construir_master(restaurantes, menus, MAPA, min_ratings=100)
     assert set(master["ciudad"]) == {"Milwaukee"}
+
+
+def test_a_numero_formatos_de_precio():
+    import pandas as pd
+    from etl_bi.transform import a_numero
+    s = pd.Series(["$12.50", "12,50", "USD 8", "8.00 USD", "$1,299.00", "1.299,00", "Gratis", None])
+    assert a_numero(s).tolist()[:6] == [12.5, 12.5, 8.0, 8.0, 1299.0, 1299.0]
+    assert a_numero(s).isna().tolist()[6:] == [True, True]

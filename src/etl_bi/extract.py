@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .conectores import leer_varias, mapear_columnas
+from .conectores import leer_csv, leer_varias, mapear_columnas, normalizar_encabezados
 from .config import Config
 
 log = logging.getLogger(__name__)
@@ -16,7 +16,7 @@ def _consolidar(rutas: list[str | Path]) -> pd.DataFrame:
     """Lee varios CSV con la misma estructura y los une con un único concat."""
     partes, columnas_base = [], None
     for ruta in rutas:
-        df = pd.read_csv(ruta)
+        df = normalizar_encabezados(leer_csv(ruta))
         if columnas_base is None:
             columnas_base = list(df.columns)
         elif list(df.columns) != columnas_base:

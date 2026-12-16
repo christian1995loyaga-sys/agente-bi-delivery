@@ -33,3 +33,15 @@ def test_pipeline_con_datos_ficticios_distintos(tmp_path, monkeypatch):
     assert resumen["titular"].startswith("Denver y Miami")
     assert "Muy caro" in resumen["titular"]
     assert "Miami es la ciudad más cara" in resumen["hallazgos"][2]["conclusion"]
+
+
+def test_pipeline_con_datos_dificiles(tmp_path, monkeypatch):
+    """CSV como los exporta Excel en español: ';', cp1252, coma decimal, '$', BOM, duplicados."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    pipeline.main(["--fuente", "local", "--carpeta", str(RAIZ / "ejemplos" / "datos_dificiles"), "--sin-agente"])
+
+    datos = json.loads(next((tmp_path / "reportes").iterdir()).joinpath("datos.json").read_text(encoding="utf-8"))
+    assert datos["ejecucion"]["restaurantes_master"] == 35
+    assert datos["kpis"]["ciudades"] == 5
+    assert datos["preguntas"]["p1"]["filas"][0]["ciudad"] == "Chicago"
