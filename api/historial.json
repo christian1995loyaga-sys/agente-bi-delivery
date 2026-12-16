@@ -1,5 +1,16 @@
 [
   {
+    "id": "2026-12-16_1347_completos",
+    "generado_en": "2026-12-16T13:43:25",
+    "datos": "COMPLETOS",
+    "restaurantes_leidos": 63469,
+    "restaurantes_consolidados": 671,
+    "titular": "Milwaukee y Seattle lideran la oferta consolidada y el segmento más grande es Económico (67% de los restaurantes).",
+    "generado_por": "Resumen automático (sin IA) · la IA no respondió en esta ejecución",
+    "url": "reportes/2026-12-16_1347_completos/reporte.html",
+    "json": "reportes/2026-12-16_1347_completos/datos.json"
+  },
+  {
     "id": "2026-12-16_1342_completos",
     "generado_en": "2026-12-16T13:39:15",
     "datos": "COMPLETOS",
