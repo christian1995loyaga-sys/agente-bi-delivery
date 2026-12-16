@@ -1,0 +1,47 @@
+ID;Name ;Full_Address;Score;Ratings;Category;Price_Range;lat;lng;Telefono
+901;Casa Garden Korean BBQ;9150 Harbor Dr, Chicago, IL, 60624;3,8;896;Korean BBQ, Takeout;$$$;41,853781;-87,624411;(555) 010-0000
+902;La Rincón Korean BBQ;3288 Music Row, Chicago, IL, 60619;3,8;890;Korean BBQ, Takeout; $$$ ;41,886010;-87,636236;(555) 010-0000
+903;Mama Rincón Omakase;6630 Main St, Chicago, IL, 60617;4,0;2274;Omakase, Takeout;$$$$;41,888252;-87,619441;(555) 010-0000
+904;Casa Corner Peruvian;9231 Music Row, Chicago, IL, 60625;4,6;1877;Peruvian, Latin, Healthy;N/A;41,878887;-87,614935;(555) 010-0000
+905;Mama Garden Pizza;7807 W Madison St, Chicago, IL, 60624;4,5;2014;Pizza, Takeout;$;41,918376;-87,666438;(555) 010-0000
+906;Little Señora Korean BBQ;4722 Broadway, Chicago, IL, 60647;4,2;1804;Korean BBQ, Takeout;$$;41,917390;-87,678170;(555) 010-0000
+907;Little Kitchen Omakase;6600 State St, Chicago, IL, 60672;3,9;3698;Omakase, Takeout;$$$$;41,917728;-87,615004;(555) 010-0000
+908;Little Garden Omakase;8272 Harbor Dr, Chicago, IL, 60693;4,9;3249;Omakase, Takeout;$$$$;41,870041;-87,593148;(555) 010-0000
+909;La Kitchen Café;2104 Canal St, Chicago, IL, 60685;4,3;3611;Café, Takeout;$;41,909434;-87,614731;(555) 010-0000
+910;Golden Rincón Café;2084 W Madison St, Chicago, IL, 60614;4,1;553;Café, Takeout;$;41,922088;-87,616322;(555) 010-0000
+911;Golden Corner Café;7156 Harbor Dr, Chicago, IL, 60634;;1045;Café, Takeout;$$;41,868665;-87,614067;(555) 010-0000
+912;Little Garden Pizza;4801 Canal St, Chicago, IL, 60643;4,0;45;Pizza, Takeout;$;41,879261;-87,610401;(555) 010-0000
+913;Golden Garden Peruvian;6280 State St, Salt Lake City, UT, 84155;4,7;2324;Peruvian, Latin, Healthy;$$;40,748595;-111,853264;(555) 010-0000
+914;El Peñarol Pizza;8084 Harbor Dr, Salt Lake City, UT, 84128;4,1;3824;Pizza, Takeout; $ ;40,739405;-111,904273;(555) 010-0000
+915;La Corner Café;6963 W Madison St, Salt Lake City, UT, 84171;4,9;3921;Café, Takeout;$;40,719081;-111,934190;(555) 010-0000
+916;La Kitchen Café;8945 Harbor Dr, Salt Lake City, UT, 84148;3,9;3988;Café, Takeout;N/A;40,718649;-111,921145;(555) 010-0000
+917;Casa Kitchen Juice Bar;4324 Canal St, Salt Lake City, UT, 84174;3,9;3352;Juice Bar, Latin, Healthy;$;40,804082;-111,903452;(555) 010-0000
+918;Casa Señora Omakase;3868 Main St, Salt Lake City, UT, 84141;3,8;2099;Omakase, Takeout;$$$$;40,808855;-111,875303;(555) 010-0000
+919;Little Garden Peruvian;8342 W Madison St, Salt Lake City, UT, 84142;;2115;Peruvian, Latin, Healthy;$$;40,792951;-111,897716;(555) 010-0000
+920;Golden Niño Korean BBQ;6771 Canal St, Salt Lake City, UT, 84144;3,5;45;Korean BBQ, Takeout;$$$;40,782422;-111,922622;(555) 010-0000
+921;El Kitchen Korean BBQ;9737 Broadway, New Orleans, LA, 70149;4,7;3869;Korean BBQ, Takeout;$$;29,990455;-90,065652;(555) 010-0000
+922;Nuevo Señora Café;9897 Music Row, New Orleans, LA, 70121;4,6;3426;Café, Takeout; $ ;29,952199;-90,042956;(555) 010-0000
+923;Little Kitchen Café;2520 State St, New Orleans, LA, 70183;4,4;2171;Café, Takeout;$$;29,995679;-90,074697;(555) 010-0000
+924;Golden Señora Juice Bar;5911 Main St, New Orleans, LA, 70162;4,1;1976;Juice Bar, Latin, Healthy;N/A;29,970380;-90,052139;(555) 010-0000
+925;Casa Señora Peruvian;480 Canal St, New Orleans, LA, 70196;4,1;3701;Peruvian, Latin, Healthy;$$;29,969045;-90,092078;(555) 010-0000
+926;Golden Peñarol Pizza;7079 Music Row, New Orleans, LA, 70160;4,3;158;Pizza, Takeout;$;29,994979;-90,079703;(555) 010-0000
+927;Mama Corner Juice Bar;6945 Broadway, New Orleans, LA, 70197;4,1;2909;Juice Bar, Latin, Healthy;$;29,919041;-90,060077;(555) 010-0000
+928;El Garden Korean BBQ;2193 Broadway, New Orleans, LA, 70117;;3787;Korean BBQ, Takeout;$$$;29,938023;-90,079684;(555) 010-0000
+929;Nuevo Señora Juice Bar;3197 Music Row, New Orleans, LA, 70112;4,5;45;Juice Bar, Latin, Healthy;$;29,977301;-90,081101;(555) 010-0000
+930;Casa Peñarol Café;6279 W Madison St, San Diego, CA, 92156;4,2;599;Café, Takeout;$;32,723020;-117,187222;(555) 010-0000
+931;La Peñarol Omakase;437 Canal St, San Diego, CA, 92148;3,7;288;Omakase, Takeout; $$$$ ;32,716462;-117,200882;(555) 010-0000
+932;Golden Corner Pizza;3529 Harbor Dr, San Diego, CA, 92180;3,8;650;Pizza, Takeout;$;32,678059;-117,194215;(555) 010-0000
+933;Mama Niño Omakase;5415 W Madison St, San Diego, CA, 92165;4,9;1637;Omakase, Takeout;N/A;32,707119;-117,118983;(555) 010-0000
+934;La Señora Omakase;8026 W Madison St, San Diego, CA, 92131;4,9;2694;Omakase, Takeout;$$$$;32,761213;-117,162114;(555) 010-0000
+935;Little Señora Juice Bar;5961 State St, San Diego, CA, 92152;4,8;3890;Juice Bar, Latin, Healthy;$;32,729516;-117,170096;(555) 010-0000
+936;Nuevo Peñarol Pizza;1607 Main St, San Diego, CA, 92186;4,3;1404;Pizza, Takeout;$$;32,732624;-117,157723;(555) 010-0000
+937;Casa Corner Juice Bar;2423 Broadway, San Diego, CA, 92189;4,1;777;Juice Bar, Latin, Healthy;$;32,734093;-117,126028;(555) 010-0000
+938;Mama Niño Juice Bar;1640 Main St, San Diego, CA, 92163;;3404;Juice Bar, Latin, Healthy;$;32,745181;-117,167195;(555) 010-0000
+939;Little Niño Peruvian;9938 Canal St, San Diego, CA, 92159;4,9;45;Peruvian, Latin, Healthy;$$;32,764436;-117,177541;(555) 010-0000
+940;Nuevo Kitchen Peruvian;8068 Broadway, Nashville, TN, 37296;3,8;353;Peruvian, Latin, Healthy;$$;36,165015;-86,776237;(555) 010-0000
+941;Little Kitchen Juice Bar;4859 Harbor Dr, Nashville, TN, 37229;3,8;1769;Juice Bar, Latin, Healthy; $ ;36,141426;-86,767899;(555) 010-0000
+942;Mama Garden Omakase;5571 Canal St, Nashville, TN, 37250;4,5;1295;Omakase, Takeout;$$$$;36,132511;-86,769657;(555) 010-0000
+943;Mama Kitchen Café;3169 Harbor Dr, Nashville, TN, 37260;3,9;2852;Café, Takeout;N/A;36,135164;-86,738594;(555) 010-0000
+944;Nuevo Kitchen Korean BBQ;6672 W Madison St, Nashville, TN, 37264;;1241;Korean BBQ, Takeout;$$$;36,179427;-86,827154;(555) 010-0000
+945;El Señora Pizza;6173 Broadway, Nashville, TN, 37248;3,5;45;Pizza, Takeout;$$;36,153859;-86,760250;(555) 010-0000
+901;Casa Garden Korean BBQ;9150 Harbor Dr, Chicago, IL, 60624;3,8;896;Korean BBQ, Takeout;$$$;41,853781;-87,624411;(555) 010-0000
