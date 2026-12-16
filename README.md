@@ -8,9 +8,9 @@
 
 **Convierte datos crudos de restaurantes en un reporte BI para gerencia, sin trabajo manual.** Un pipeline limpia los datos, responde 4 preguntas de negocio con SQL y un agente de IA redacta el resumen ejecutivo. El reporte se publica solo en una página web.
 
-### 🌐 [Ver demo en vivo](https://christian1995loyaga-sys.github.io/agente-bi-delivery/)
+### 🌐 [Ver demo en vivo](https://christian1995loyaga-sys.github.io/agente-bi-delivery/) · [Reporte con el dataset completo (836 mil platos)](https://christian1995loyaga-sys.github.io/agente-bi-delivery/reportes/2026-12-16_0732_completos/reporte.html)
 
-<a href="https://christian1995loyaga-sys.github.io/agente-bi-delivery/"><img src="docs/captura-reporte.png" alt="Captura del reporte BI" width="720"></a>
+<a href="https://christian1995loyaga-sys.github.io/agente-bi-delivery/reportes/2026-12-16_0732_completos/reporte.html"><img src="docs/captura-reporte.png" alt="Captura del reporte BI con resumen del agente de IA" width="720"></a>
 
 ## ¿Para qué sirve?
 
@@ -47,6 +47,6 @@ El agente corre solo cada lunes y cada vez que subes datos. Para pausarlo, crea 
 
 [Formato de datos](docs/datos.md) · [Conectores e integraciones](docs/conectores.md) · [Uso local, arquitectura y el agente](docs/avanzado.md)
 
-**Hecho con:** Python, pandas, DuckDB, SQL, matplotlib, agentes de IA con tool use (Gemini, Claude), GitHub Actions y GitHub Pages. 25 tests automáticos.
+**Hecho con:** Python, pandas, DuckDB, SQL, matplotlib, agentes de IA con tool use (Gemini, Claude), GitHub Actions y GitHub Pages. 26 tests automáticos.
 
 Datos de ejemplo: [Uber Eats USA Restaurants and Menus](https://www.kaggle.com/datasets/ahmedshahriarsakib/uber-eats-usa-restaurants-menus) (Kaggle). Licencia [MIT](LICENSE) · Christian Loyaga
