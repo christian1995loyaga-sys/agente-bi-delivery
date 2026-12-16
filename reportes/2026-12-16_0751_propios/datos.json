@@ -1,0 +1,168 @@
+{
+  "generado_en": "2026-12-16T07:49:36",
+  "ejecucion": {
+    "ejecutado_en": "2026-12-16T07:49:36.582130",
+    "datos": "PROPIOS",
+    "restaurantes_leidos": 46,
+    "platos_leidos": 181,
+    "filas_master": 137,
+    "restaurantes_master": 35
+  },
+  "kpis": {
+    "restaurantes": 35,
+    "platos": 137,
+    "ciudades": 5,
+    "precio_promedio_plato": 41.96,
+    "precio_mediano_plato": 13.28,
+    "score_promedio": 4.24
+  },
+  "preguntas": {
+    "p1": {
+      "titulo": "Penetración geográfica",
+      "pregunta": "¿Cuáles son las 5 ciudades con más restaurantes consolidados?",
+      "filas": [
+        {
+          "ciudad": "Chicago",
+          "cantidad_restaurantes": 10
+        },
+        {
+          "ciudad": "San Diego",
+          "cantidad_restaurantes": 8
+        },
+        {
+          "ciudad": "New Orleans",
+          "cantidad_restaurantes": 7
+        },
+        {
+          "ciudad": "Salt Lake City",
+          "cantidad_restaurantes": 6
+        },
+        {
+          "ciudad": "Nashville",
+          "cantidad_restaurantes": 4
+        }
+      ]
+    },
+    "p2": {
+      "titulo": "Oportunidad de precio",
+      "pregunta": "¿Cómo se distribuyen los restaurantes según su rango de precios?",
+      "filas": [
+        {
+          "rango_de_precios": "Económico",
+          "cantidad_restaurantes": 14,
+          "porcentaje": 40.0
+        },
+        {
+          "rango_de_precios": "Moderadamente caro",
+          "cantidad_restaurantes": 7,
+          "porcentaje": 20.0
+        },
+        {
+          "rango_de_precios": "Muy caro",
+          "cantidad_restaurantes": 7,
+          "porcentaje": 20.0
+        },
+        {
+          "rango_de_precios": "Sin información",
+          "cantidad_restaurantes": 5,
+          "porcentaje": 14.29
+        },
+        {
+          "rango_de_precios": "Caro",
+          "cantidad_restaurantes": 2,
+          "porcentaje": 5.71
+        }
+      ]
+    },
+    "p3": {
+      "titulo": "Precio por ciudad",
+      "pregunta": "En las 3 ciudades con más restaurantes, ¿cuál es el precio promedio por plato?",
+      "filas": [
+        {
+          "ciudad": "Chicago",
+          "precio_promedio_plato": 75.97,
+          "cantidad_platos": 39,
+          "cantidad_restaurantes": 10
+        },
+        {
+          "ciudad": "San Diego",
+          "precio_promedio_plato": 54.35,
+          "cantidad_platos": 29,
+          "cantidad_restaurantes": 8
+        },
+        {
+          "ciudad": "New Orleans",
+          "precio_promedio_plato": 13.64,
+          "cantidad_platos": 29,
+          "cantidad_restaurantes": 7
+        }
+      ]
+    },
+    "p4": {
+      "titulo": "Precio vs. calidad",
+      "pregunta": "¿Un restaurante más caro garantiza una mejor calificación?",
+      "filas": [
+        {
+          "rango_de_precios": "Económico",
+          "score_promedio": 4.25,
+          "cantidad_restaurantes": 14,
+          "orden_precio": 1
+        },
+        {
+          "rango_de_precios": "Moderadamente caro",
+          "score_promedio": 4.314,
+          "cantidad_restaurantes": 7,
+          "orden_precio": 2
+        },
+        {
+          "rango_de_precios": "Caro",
+          "score_promedio": 3.8,
+          "cantidad_restaurantes": 2,
+          "orden_precio": 3
+        },
+        {
+          "rango_de_precios": "Muy caro",
+          "score_promedio": 4.243,
+          "cantidad_restaurantes": 7,
+          "orden_precio": 4
+        }
+      ]
+    }
+  },
+  "resumen": {
+    "titular": "Chicago y San Diego lideran la oferta consolidada y el segmento más grande es Económico (40% de los restaurantes).",
+    "hallazgos": [
+      {
+        "pregunta": "p1",
+        "titulo": "Penetración geográfica",
+        "conclusion": "Chicago (10) y San Diego (8) concentran la mayor cantidad de restaurantes consolidados de 5 ciudades analizadas."
+      },
+      {
+        "pregunta": "p2",
+        "titulo": "Oportunidad de precio",
+        "conclusion": "Distribución por rango de precios: Económico 40.0%, Moderadamente caro 20.0%, Caro 5.7%, Muy caro 20.0%, Sin información 14.3%. El segmento con más restaurantes es Económico."
+      },
+      {
+        "pregunta": "p3",
+        "titulo": "Precio por ciudad",
+        "conclusion": "Chicago es la ciudad más cara ($75.97 por plato), 457% más que New Orleans ($13.64)."
+      },
+      {
+        "pregunta": "p4",
+        "titulo": "Precio vs. calidad",
+        "conclusion": "Los locales más caros tienen peor calificación que los económicos (Económico 4.25, Moderadamente caro 4.31, Caro 3.80, Muy caro 4.24) (muestras pequeñas: tomar con cautela)."
+      }
+    ],
+    "recomendaciones": [
+      "Priorizar el lanzamiento en Chicago y San Diego.",
+      "El segmento Económico concentra la mayor oferta: evaluar si conviene competir ahí o diferenciarse en los segmentos con menos restaurantes.",
+      "Usar Chicago para pedidos de mayor ticket y New Orleans para volumen."
+    ],
+    "limitaciones": [
+      "Grupos con muestra pequeña: Económico, Moderadamente caro, Caro, Muy caro.",
+      "14.3% de restaurantes sin rango de precios en la fuente."
+    ],
+    "consultas_del_agente": [],
+    "generado_por": "Resumen automático (sin IA) · la IA no respondió en esta ejecución"
+  }
+}

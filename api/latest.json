@@ -1,20 +1,20 @@
 {
-  "generado_en": "2026-12-16T07:30:13",
+  "generado_en": "2026-12-16T07:49:36",
   "ejecucion": {
-    "ejecutado_en": "2026-12-16T07:30:13.892031",
-    "datos": "COMPLETOS",
-    "restaurantes_leidos": 63469,
-    "platos_leidos": 836350,
-    "filas_master": 63221,
-    "restaurantes_master": 671
+    "ejecutado_en": "2026-12-16T07:49:36.582130",
+    "datos": "PROPIOS",
+    "restaurantes_leidos": 46,
+    "platos_leidos": 181,
+    "filas_master": 137,
+    "restaurantes_master": 35
   },
   "kpis": {
-    "restaurantes": 671,
-    "platos": 63221,
-    "ciudades": 64,
-    "precio_promedio_plato": 10.91,
-    "precio_mediano_plato": 8.99,
-    "score_promedio": 4.63
+    "restaurantes": 35,
+    "platos": 137,
+    "ciudades": 5,
+    "precio_promedio_plato": 41.96,
+    "precio_mediano_plato": 13.28,
+    "score_promedio": 4.24
   },
   "preguntas": {
     "p1": {
@@ -22,24 +22,24 @@
       "pregunta": "¿Cuáles son las 5 ciudades con más restaurantes consolidados?",
       "filas": [
         {
-          "ciudad": "Milwaukee",
-          "cantidad_restaurantes": 123
+          "ciudad": "Chicago",
+          "cantidad_restaurantes": 10
         },
         {
-          "ciudad": "Seattle",
-          "cantidad_restaurantes": 119
+          "ciudad": "San Diego",
+          "cantidad_restaurantes": 8
         },
         {
-          "ciudad": "Lynnwood",
-          "cantidad_restaurantes": 42
+          "ciudad": "New Orleans",
+          "cantidad_restaurantes": 7
         },
         {
-          "ciudad": "Everett",
-          "cantidad_restaurantes": 32
+          "ciudad": "Salt Lake City",
+          "cantidad_restaurantes": 6
         },
         {
-          "ciudad": "Bellevue",
-          "cantidad_restaurantes": 30
+          "ciudad": "Nashville",
+          "cantidad_restaurantes": 4
         }
       ]
     },
@@ -49,23 +49,28 @@
       "filas": [
         {
           "rango_de_precios": "Económico",
-          "cantidad_restaurantes": 450,
-          "porcentaje": 67.06
+          "cantidad_restaurantes": 14,
+          "porcentaje": 40.0
         },
         {
           "rango_de_precios": "Moderadamente caro",
-          "cantidad_restaurantes": 157,
-          "porcentaje": 23.4
+          "cantidad_restaurantes": 7,
+          "porcentaje": 20.0
+        },
+        {
+          "rango_de_precios": "Muy caro",
+          "cantidad_restaurantes": 7,
+          "porcentaje": 20.0
         },
         {
           "rango_de_precios": "Sin información",
-          "cantidad_restaurantes": 60,
-          "porcentaje": 8.94
+          "cantidad_restaurantes": 5,
+          "porcentaje": 14.29
         },
         {
           "rango_de_precios": "Caro",
-          "cantidad_restaurantes": 4,
-          "porcentaje": 0.6
+          "cantidad_restaurantes": 2,
+          "porcentaje": 5.71
         }
       ]
     },
@@ -74,22 +79,22 @@
       "pregunta": "En las 3 ciudades con más restaurantes, ¿cuál es el precio promedio por plato?",
       "filas": [
         {
-          "ciudad": "Seattle",
-          "precio_promedio_plato": 11.98,
-          "cantidad_platos": 9663,
-          "cantidad_restaurantes": 119
+          "ciudad": "Chicago",
+          "precio_promedio_plato": 75.97,
+          "cantidad_platos": 39,
+          "cantidad_restaurantes": 10
         },
         {
-          "ciudad": "Lynnwood",
-          "precio_promedio_plato": 10.76,
-          "cantidad_platos": 3673,
-          "cantidad_restaurantes": 42
+          "ciudad": "San Diego",
+          "precio_promedio_plato": 54.35,
+          "cantidad_platos": 29,
+          "cantidad_restaurantes": 8
         },
         {
-          "ciudad": "Milwaukee",
-          "precio_promedio_plato": 9.52,
-          "cantidad_platos": 11834,
-          "cantidad_restaurantes": 123
+          "ciudad": "New Orleans",
+          "precio_promedio_plato": 13.64,
+          "cantidad_platos": 29,
+          "cantidad_restaurantes": 7
         }
       ]
     },
@@ -99,65 +104,65 @@
       "filas": [
         {
           "rango_de_precios": "Económico",
-          "score_promedio": 4.616,
-          "cantidad_restaurantes": 450,
+          "score_promedio": 4.25,
+          "cantidad_restaurantes": 14,
           "orden_precio": 1
         },
         {
           "rango_de_precios": "Moderadamente caro",
-          "score_promedio": 4.641,
-          "cantidad_restaurantes": 157,
+          "score_promedio": 4.314,
+          "cantidad_restaurantes": 7,
           "orden_precio": 2
         },
         {
           "rango_de_precios": "Caro",
-          "score_promedio": 4.45,
-          "cantidad_restaurantes": 4,
+          "score_promedio": 3.8,
+          "cantidad_restaurantes": 2,
           "orden_precio": 3
+        },
+        {
+          "rango_de_precios": "Muy caro",
+          "score_promedio": 4.243,
+          "cantidad_restaurantes": 7,
+          "orden_precio": 4
         }
       ]
     }
   },
   "resumen": {
-    "titular": "La demanda y consolidación en delivery se concentran en opciones de precio accesible dentro del área de Seattle y Milwaukee, donde pagar más no se traduce en mayor satisfacción.",
+    "titular": "Chicago y San Diego lideran la oferta consolidada y el segmento más grande es Económico (40% de los restaurantes).",
     "hallazgos": [
       {
-        "conclusion": "De los 671 restaurantes consolidados en 64 ciudades, el 51.6% (346 locales) se concentra en solo 5 ciudades. Milwaukee lidera individualmente con 123 restaurantes (18.3%), seguida de cerca por Seattle con 119 (17.7%), Lynnwood con 42 (6.3%), Everett con 32 (4.8%) y Bellevue con 30 (4.5%), concentrando cuatro de las cinco plazas en el corredor metropolitano del estado de Washington.",
         "pregunta": "p1",
-        "titulo": "Fuerte concentración geográfica en Milwaukee y el área metropolitana de Seattle"
+        "titulo": "Penetración geográfica",
+        "conclusion": "Chicago (10) y San Diego (8) concentran la mayor cantidad de restaurantes consolidados de 5 ciudades analizadas."
       },
       {
-        "titulo": "El segmento económico domina ampliamente la oferta consolidada de delivery",
         "pregunta": "p2",
-        "conclusion": "El 67.1% de los restaurantes consolidados (450 locales) pertenece al segmento 'Económico', mientras que el 23.4% (157 locales) corresponde a 'Moderadamente caro'. La oferta de gama alta es casi inexistente en delivery consolidado con apenas 4 restaurantes clasificados como 'Caro' (0.6%), existiendo además un 8.9% (60 locales) sin rango de precio especificado."
+        "titulo": "Oportunidad de precio",
+        "conclusion": "Distribución por rango de precios: Económico 40.0%, Moderadamente caro 20.0%, Caro 5.7%, Muy caro 20.0%, Sin información 14.3%. El segmento con más restaurantes es Económico."
       },
       {
         "pregunta": "p3",
-        "conclusion": "Existe una marcada brecha de precios entre las principales ciudades: Seattle presenta el precio promedio más alto con $11.98 USD por plato (9,663 platos en 119 restaurantes), superando en un 25.8% a Milwaukee, cuyo promedio se ubica en $9.52 USD (11,834 platos en 123 restaurantes). Lynnwood se posiciona en un nivel intermedio con $10.76 USD por plato sobre 3,673 ítems analizados.",
-        "titulo": "Marcada disparidad en el ticket promedio por plato entre ciudades líderes"
+        "titulo": "Precio por ciudad",
+        "conclusion": "Chicago es la ciudad más cara ($75.97 por plato), 457% más que New Orleans ($13.64)."
       },
       {
-        "titulo": "Mayor precio no garantiza mejor satisfacción del cliente",
-        "conclusion": "Un precio más elevado no asegura una mejor valoración: los restaurantes 'Económicos' registran un score promedio de 4.62 y los 'Moderadamente caros' de 4.64, una diferencia prácticamente nula. En contraste, los locales en la categoría 'Caro' tienen la calificación promedio más baja con 4.45 puntos, evidenciando que el precio no es un predictor de mayor satisfacción.",
-        "pregunta": "p4"
+        "pregunta": "p4",
+        "titulo": "Precio vs. calidad",
+        "conclusion": "Los locales más caros tienen peor calificación que los económicos (Económico 4.25, Moderadamente caro 4.31, Caro 3.80, Muy caro 4.24) (muestras pequeñas: tomar con cautela)."
       }
     ],
     "recomendaciones": [
-      "Priorizar la expansión y adquisición de oferta en el corredor metropolitano de Seattle (Seattle, Lynnwood, Everett, Bellevue) y en Milwaukee, donde se concentra más del 50% de los restaurantes consolidados del mercado.",
-      "Enfocar la propuesta de valor y catálogo en restaurantes económicos y moderados (platos entre $9 y $12 USD), que abarcan más del 90% del mercado consolidado y muestran las calificaciones más consistentes (4.62 a 4.64 puntos).",
-      "Diferenciar la estrategia comercial y de comisiones según la plaza: el ticket promedio en Seattle ($11.98 USD) es un 26% superior al de Milwaukee ($9.52 USD), lo que amerita modelos de ingresos y márgenes adaptados al costo de vida local."
+      "Priorizar el lanzamiento en Chicago y San Diego.",
+      "El segmento Económico concentra la mayor oferta: evaluar si conviene competir ahí o diferenciarse en los segmentos con menos restaurantes.",
+      "Usar Chicago para pedidos de mayor ticket y New Orleans para volumen."
     ],
     "limitaciones": [
-      "Muestra reducida en gama alta: solo existen 4 restaurantes catalogados como 'Caro' (0.6% de la base), por lo que las conclusiones sobre este segmento deben tomarse con cautela.",
-      "Información incompleta de precios: el 8.9% de los restaurantes (60 establecimientos) figura como 'Sin información' en su rango de precios.",
-      "Sesgo de supervivencia y geográfico: el análisis cubre exclusivamente restaurantes consolidados (con más de 100 calificaciones) y fuertemente concentrados en dos regiones específicas (Washington y Wisconsin), omitiendo el comportamiento de nuevos ingresantes o de otros estados."
+      "Grupos con muestra pequeña: Económico, Moderadamente caro, Caro, Muy caro.",
+      "14.3% de restaurantes sin rango de precios en la fuente."
     ],
-    "consultas_del_agente": [
-      {
-        "motivo": "Verificar distribución geográfica por estado para enriquecer p1 y la recomendación de expansión.",
-        "sql": "SELECT \n    CASE \n        WHEN ciudad IN ('Seattle', 'Lynnwood', 'Everett', 'Bellevue', 'Kent', 'Renton', 'Tacoma', 'Redmond', 'Kirkland') THEN 'WA - Seattle Metro'\n        WHEN ciudad = 'Milwaukee' THEN 'WI - Milwaukee'\n        ELSE 'Otras'\n    END as region,\n    COUNT(DISTINCT restaurante_id) as restaurantes,\n    ROUND(COUNT(DISTINCT restaurante_id) * 100.0 / 671, 1) as pct\nFROM master_food_data\nGROUP BY 1\nORDER BY restaurantes DESC;"
-      }
-    ],
-    "generado_por": "Agente IA: Google Gemini (gemini-flash-latest)"
+    "consultas_del_agente": [],
+    "generado_por": "Resumen automático (sin IA) · la IA no respondió en esta ejecución"
   }
 }

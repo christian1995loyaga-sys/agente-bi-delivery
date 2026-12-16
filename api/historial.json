@@ -1,5 +1,16 @@
 [
   {
+    "id": "2026-12-16_0751_propios",
+    "generado_en": "2026-12-16T07:49:36",
+    "datos": "PROPIOS",
+    "restaurantes_leidos": 46,
+    "restaurantes_consolidados": 35,
+    "titular": "Chicago y San Diego lideran la oferta consolidada y el segmento más grande es Económico (40% de los restaurantes).",
+    "generado_por": "Resumen automático (sin IA) · la IA no respondió en esta ejecución",
+    "url": "reportes/2026-12-16_0751_propios/reporte.html",
+    "json": "reportes/2026-12-16_0751_propios/datos.json"
+  },
+  {
     "id": "2026-12-16_0732_completos",
     "generado_en": "2026-12-16T07:30:13",
     "datos": "COMPLETOS",
