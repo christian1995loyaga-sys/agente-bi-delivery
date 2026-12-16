@@ -1,7 +1,7 @@
 [project]
 name = "etl-bi"
 version = "0.1.0"
-description = "Pipeline ETL automatizado y agente BI con Claude para reportes de gerencia"
+description = "Pipeline ETL automatizado y agente BI con IA (Gemini o Claude) para reportes de gerencia"
 requires-python = ">=3.10"
 license = "MIT"
 

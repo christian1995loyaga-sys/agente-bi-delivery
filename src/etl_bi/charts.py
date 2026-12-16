@@ -102,8 +102,9 @@ def grafico_p4(df: pd.DataFrame, ruta: Path) -> Path:
     for barra, s, n, poco in zip(barras, d["score_promedio"], d["cantidad_restaurantes"], pocos):
         x = barra.get_x() + barra.get_width() / 2
         ax.text(x, s + 0.06, f"{s:.2f} ★", ha="center", va="bottom", fontsize=12, color=TEXTO)
-        ax.text(x, -0.35, f"{n} restaurantes" + (" (muestra pequeña)" if poco else ""),
-                ha="center", va="top", fontsize=9, color=TEXTO_2)
+        # En dos líneas para que las etiquetas no se encimen cuando hay 4 o 5 grupos
+        ax.text(x, -0.35, f"{n} restaurantes" + ("\n(muestra pequeña)" if poco else ""),
+                ha="center", va="top", fontsize=9, color=TEXTO_2, linespacing=1.3)
     ax.set_ylim(0, 5.5)
     ax.set_yticks(range(0, 6))
     ax.yaxis.grid(True, color=GRILLA)
