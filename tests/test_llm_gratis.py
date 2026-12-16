@@ -96,3 +96,19 @@ def test_reintenta_si_hay_timeout(monkeypatch):
     prov = llm_gratis.Proveedor("X", "https://x", "k", "m")
     assert llm_gratis._post(prov, {"model": "m"}) == {"choices": []}
     assert len(llamadas) == 2
+
+
+def test_si_un_modelo_esta_saturado_prueba_otro(monkeypatch):
+    usados = []
+
+    def falso_post(prov, cuerpo, intentos=2):
+        usados.append(cuerpo["model"])
+        if cuerpo["model"] == "a":
+            raise llm_gratis.ErrorSaturado("503")
+        return {"model": cuerpo["model"], "choices": [{"message": {"content": "hola"}}]}
+
+    monkeypatch.setattr(llm_gratis, "_post", falso_post)
+    prov = llm_gratis.Proveedor("X", "https://x", "k", "a", ("b",))
+    msg, modelo = llm_gratis.chat(prov, [], [])
+    assert modelo == "b" and usados == ["a", "b"]
+    assert prov.modelo == "b" and prov.alternativos == ("a",)
