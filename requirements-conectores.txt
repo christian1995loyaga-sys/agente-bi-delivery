@@ -1,0 +1,10 @@
+# Conectores opcionales: instala solo lo que uses
+sqlalchemy>=2.0
+openpyxl>=3.1              # Excel (.xlsx)
+psycopg[binary]>=3.1       # PostgreSQL (Supabase, Neon, AWS RDS, Cloud SQL, Azure)
+pymysql>=1.1               # MySQL / MariaDB
+sqlalchemy-bigquery>=1.11  # Google BigQuery
+s3fs>=2024.2               # Amazon S3 (s3://)
+gcsfs>=2024.2              # Google Cloud Storage (gs://)
+# snowflake-sqlalchemy     # Snowflake
+# pyodbc                   # SQL Server

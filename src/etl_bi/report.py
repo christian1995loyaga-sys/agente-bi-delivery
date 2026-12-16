@@ -45,6 +45,15 @@ def _banner_datos(ej: dict) -> str:
     return f'<div class="datos {clase}">{html.escape(_texto_datos(ej))}.{aviso}</div>'
 
 
+def _pie(ej: dict) -> str:
+    if ej["datos"] in ("COMPLETOS", "PRUEBA"):
+        fuente = "dataset público Uber Eats USA Restaurants &amp; Menus (Kaggle)"
+    else:
+        fuente = f"datos del usuario ({html.escape(str(ej['datos']).lower())})"
+    return (f"Fuente: {fuente}. Restaurantes consolidados = con suficientes calificaciones. "
+            "Generado con <a href='https://github.com/christian1995loyaga-sys/agente-bi-delivery'>agente-bi-delivery</a>.")
+
+
 def _img(ruta: Path) -> str:
     return "data:image/png;base64," + base64.b64encode(ruta.read_bytes()).decode()
 
@@ -95,7 +104,7 @@ def construir_html(resumen: dict, kpis: pd.DataFrame, resultados: dict[str, pd.D
 {f'<h2>Hallazgos adicionales</h2><ul>{extras}</ul>' if extras else ''}
 <h2>Limitaciones</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in resumen['limitaciones'])}</ul>
 {f'<h2>Consultas que hizo el agente</h2><ul>{consultas}</ul>' if consultas else ''}
-<footer>Fuente: dataset público Uber Eats USA Restaurants &amp; Menus (Kaggle). Restaurantes consolidados = más de 100 calificaciones.</footer>
+<footer>{_pie(ejecucion)}</footer>
 </main></body></html>"""
 
 

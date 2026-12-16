@@ -3,7 +3,8 @@ run-name: >-
   ${{ github.event_name == 'pull_request' && format('PR: {0}', github.event.pull_request.title)
   || format('Reporte BI · datos {0}',
      github.event_name == 'schedule' && 'COMPLETOS' || github.event_name == 'push' && 'PROPIOS'
-     || inputs.datos == 'completos' && 'COMPLETOS' || inputs.datos == 'propios' && 'PROPIOS' || 'PRUEBA') }}
+     || inputs.datos == 'completos' && 'COMPLETOS' || inputs.datos == 'propios' && 'PROPIOS'
+     || inputs.datos == 'conector' && 'CONECTOR' || 'PRUEBA') }}
 
 on:
   workflow_dispatch:          # botón "Run workflow" en la pestaña Actions
@@ -15,13 +16,14 @@ on:
           - prueba
           - completos
           - propios
+          - conector
         default: prueba
       sin_agente:
         description: "Usar resumen automático (sin Claude)"
         type: boolean
         default: false
   schedule:
-    - cron: "0 13 * * 1"      # lunes 8:00 a. m. hora de Lima (datos completos)
+    - cron: "0 13 * * 1"      # lunes 8:00 a. m. hora de Lima (datos completos o tu conector)
   push:                       # al subir o cambiar archivos en mis_datos/ se genera el reporte solo
     branches: [main]
     paths: ["mis_datos/**.csv"]
@@ -55,8 +57,21 @@ jobs:
       PYTHONPATH: src
       ETL_CARPETA_REPORTES: salida
       DATOS: >-
-        ${{ github.event_name == 'schedule' && 'completos' || github.event_name == 'push' && 'propios'
-        || inputs.datos || 'prueba' }}
+        ${{ github.event_name == 'schedule' && (vars.ETL_FUENTE && 'conector' || 'completos')
+        || github.event_name == 'push' && 'propios' || inputs.datos || 'prueba' }}
+      # Conectores (Settings → Secrets and variables → Actions). Ver README, sección Conectores.
+      ETL_FUENTE_CONECTOR: ${{ vars.ETL_FUENTE }}               # url | db
+      ETL_URL_RESTAURANTES: ${{ vars.ETL_URL_RESTAURANTES }}
+      ETL_URL_MENUS: ${{ vars.ETL_URL_MENUS }}
+      ETL_TABLA_RESTAURANTES: ${{ vars.ETL_TABLA_RESTAURANTES || 'restaurants' }}
+      ETL_TABLA_MENUS: ${{ vars.ETL_TABLA_MENUS || 'restaurant_menus' }}
+      ETL_SQL_RESTAURANTES: ${{ vars.ETL_SQL_RESTAURANTES }}
+      ETL_SQL_MENUS: ${{ vars.ETL_SQL_MENUS }}
+      ETL_MAPEO_COLUMNAS: ${{ vars.ETL_MAPEO_COLUMNAS }}
+      ETL_DB_URL: ${{ secrets.ETL_DB_URL }}                     # secreto: contiene la contraseña
+      ETL_WEBHOOK_URL: ${{ secrets.ETL_WEBHOOK_URL }}           # secreto: Slack, Discord, Teams…
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -64,11 +79,15 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Instalar conectores
+        if: env.DATOS == 'conector'
+        run: pip install -r requirements-conectores.txt
       - name: Ejecutar pipeline
         # prueba = sample_data/ · completos = CSV reales leídos desde GitHub · propios = mis_datos/
         run: >-
           python -m etl_bi.pipeline
-          ${{ env.DATOS == 'completos' && '--fuente github' || env.DATOS == 'propios' && '--propios' || '--prueba' }}
+          ${{ env.DATOS == 'completos' && '--fuente github' || env.DATOS == 'propios' && '--propios'
+          || env.DATOS == 'conector' && format('--fuente {0}', env.ETL_FUENTE_CONECTOR) || '--prueba' }}
           ${{ inputs.sin_agente && '--sin-agente' || '' }}
       - name: Publicar reporte (descarga el zip y abre reporte.html)
         uses: actions/upload-artifact@v4
@@ -93,6 +112,9 @@ jobs:
           git add -A && git commit -qm "Reporte $ID" && git push -q origin gh-pages
           PAGES="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           echo "PAGES_URL=$PAGES" >> "$GITHUB_ENV"
+      - name: Notificar (Slack, Discord, Teams o webhook)
+        if: github.event_name != 'pull_request' && env.ETL_WEBHOOK_URL != ''
+        run: python -m etl_bi.notificar --reporte salida/*/ --url-reporte "${PAGES_URL:-}"
       - name: Resumen en la ejecución
         run: |
           if [ -n "${PAGES_URL:-}" ]; then
