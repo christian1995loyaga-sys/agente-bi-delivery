@@ -34,7 +34,7 @@ class Proveedor:
 
 PRESETS = {
     "gemini": ("Google Gemini", "https://generativelanguage.googleapis.com/v1beta/openai",
-               "GEMINI_API_KEY", "gemini-flash-latest", ("gemini-2.5-flash",)),
+               "GEMINI_API_KEY", "gemini-flash-latest", ("gemini-2.5-flash", "gemini-flash-lite-latest")),
     "groq": ("Groq", "https://api.groq.com/openai/v1",
              "GROQ_API_KEY", "openai/gpt-oss-120b", ("llama-3.3-70b-versatile",)),
 }
@@ -61,10 +61,14 @@ def herramientas_openai(herramientas: list[dict]) -> list[dict]:
 
 
 class ErrorModelo(RuntimeError):
-    pass
+    """El modelo no existe o fue renombrado."""
 
 
-def _post(prov: Proveedor, cuerpo: dict, intentos: int = 3) -> dict:
+class ErrorSaturado(RuntimeError):
+    """El modelo está saturado (429/5xx) o no respondió a tiempo tras varios intentos."""
+
+
+def _post(prov: Proveedor, cuerpo: dict, intentos: int = 2) -> dict:
     req = urllib.request.Request(
         f"{prov.base_url}/chat/completions", data=json.dumps(cuerpo).encode(),
         headers={"Authorization": f"Bearer {prov.api_key}", "Content-Type": "application/json",
@@ -77,8 +81,10 @@ def _post(prov: Proveedor, cuerpo: dict, intentos: int = 3) -> dict:
             detalle = exc.read().decode(errors="replace")[:300]
             if exc.code in (400, 404) and "model" in detalle.lower():
                 raise ErrorModelo(f"modelo {cuerpo['model']!r} no disponible: {detalle}") from exc
-            if exc.code in (429, 500, 502, 503) and intento < intentos - 1:
-                espera = 2 ** intento * 5
+            if exc.code in (429, 500, 502, 503, 504):
+                if intento == intentos - 1:
+                    raise ErrorSaturado(f"{prov.nombre} respondió {exc.code} tras {intentos} intentos") from exc
+                espera = (5, 15, 30)[min(intento, 2)]
                 log.info("%s respondió %s; reintento en %ss", prov.nombre, exc.code, espera)
                 time.sleep(espera)
                 continue
@@ -87,23 +93,28 @@ def _post(prov: Proveedor, cuerpo: dict, intentos: int = 3) -> dict:
             if intento < intentos - 1:
                 log.info("%s no respondió a tiempo (%s); reintento", prov.nombre, exc)
                 continue
-            raise RuntimeError(f"{prov.nombre} no respondió tras {intentos} intentos: {exc}") from exc
+            raise ErrorSaturado(f"{prov.nombre} no respondió tras {intentos} intentos: {exc}") from exc
     raise RuntimeError("sin respuesta")
 
 
 def chat(prov: Proveedor, mensajes: list[dict], herramientas: list[dict]) -> tuple[dict, str]:
     """Una llamada de chat. Devuelve (mensaje del asistente, modelo usado)."""
+    ultimo: Exception | None = None
     for modelo in (prov.modelo, *prov.alternativos):
         try:
             datos = _post(prov, {"model": modelo, "messages": mensajes, "tools": herramientas,
                                  "tool_choice": "auto", "temperature": 0.2})
-        except ErrorModelo as exc:
-            log.info("%s; se prueba otro modelo", exc)
+        except (ErrorModelo, ErrorSaturado) as exc:
+            log.info("%s (modelo %s); se prueba otro modelo", exc, modelo)
+            ultimo = exc
             continue
         if modelo != prov.modelo:
-            prov.modelo, prov.alternativos = modelo, ()  # se fija el que funcionó
+            # el que funcionó pasa primero; los demás quedan de respaldo para los siguientes pasos
+            prov.alternativos = tuple(m for m in (prov.modelo, *prov.alternativos) if m != modelo)
+            prov.modelo = modelo
         return datos["choices"][0]["message"], datos.get("model") or modelo
-    raise RuntimeError(f"Ningún modelo de {prov.nombre} disponible; define ETL_LLM_MODELO")
+    raise RuntimeError(f"Ningún modelo de {prov.nombre} respondió ({ultimo}); "
+                       "puede ser saturación temporal del servicio gratuito")
 
 
 def correr_agente(prov: Proveedor, system: str, contexto: str, herramientas: list[dict],
