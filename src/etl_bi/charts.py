@@ -49,8 +49,8 @@ def grafico_p1(df: pd.DataFrame, ruta: Path) -> Path:
     ax.set_xlim(0, df["cantidad_restaurantes"].max() * 1.12)
     ax.xaxis.grid(True, color=GRILLA)
     ax.set_xticks([])
-    _estilo(ax, "Top 5 ciudades con más restaurantes consolidados",
-            "Restaurantes con más de 100 calificaciones")
+    _estilo(ax, f"Top {len(df)} ciudades con más restaurantes consolidados",
+            "Restaurantes con suficientes calificaciones (mínimo configurable, por defecto más de 100)")
     ax.tick_params(axis="y", labelsize=11, labelcolor=TEXTO)
     return _guardar(fig, ruta)
 
@@ -87,7 +87,8 @@ def grafico_p3(df: pd.DataFrame, ruta: Path) -> Path:
     ax.set_ylim(0, d["precio_promedio_plato"].max() * 1.3)
     ax.yaxis.grid(True, color=GRILLA)
     ax.set_ylabel("USD por plato", color=TEXTO_2)
-    _estilo(ax, "Precio promedio por plato en las 3 ciudades líderes")
+    _estilo(ax, f"Precio promedio por plato en las {len(d)} ciudades con más restaurantes"
+            if len(d) > 1 else "Precio promedio por plato en la ciudad con más restaurantes")
     ax.tick_params(axis="x", labelsize=11, labelcolor=TEXTO, pad=6)
     return _guardar(fig, ruta)
 
