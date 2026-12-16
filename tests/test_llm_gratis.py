@@ -76,3 +76,23 @@ def test_si_la_ia_falla_usa_resumen_automatico(tmp_path, monkeypatch):
     monkeypatch.setattr(agent, "resumen_automatico", lambda r, k: {"generado_por": "Resumen automático (sin IA)"})
     r = agent.generar_resumen(cfg, {}, pd.DataFrame())
     assert r["generado_por"].endswith("la IA no respondió en esta ejecución")
+
+
+def test_reintenta_si_hay_timeout(monkeypatch):
+    llamadas = []
+
+    class _Resp:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b'{"choices": []}'
+
+    def falso_urlopen(req, timeout):
+        llamadas.append(1)
+        if len(llamadas) == 1:
+            raise TimeoutError("The read operation timed out")
+        return _Resp()
+
+    monkeypatch.setattr(llm_gratis.urllib.request, "urlopen", falso_urlopen)
+    prov = llm_gratis.Proveedor("X", "https://x", "k", "m")
+    assert llm_gratis._post(prov, {"model": "m"}) == {"choices": []}
+    assert len(llamadas) == 2

@@ -71,7 +71,7 @@ def _post(prov: Proveedor, cuerpo: dict, intentos: int = 3) -> dict:
                  "User-Agent": "agente-bi-delivery"}, method="POST")
     for intento in range(intentos):
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=90) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as exc:
             detalle = exc.read().decode(errors="replace")[:300]
@@ -83,6 +83,11 @@ def _post(prov: Proveedor, cuerpo: dict, intentos: int = 3) -> dict:
                 time.sleep(espera)
                 continue
             raise RuntimeError(f"{prov.nombre} respondió {exc.code}: {detalle}") from exc
+        except (TimeoutError, urllib.error.URLError) as exc:  # red lenta o caída momentánea
+            if intento < intentos - 1:
+                log.info("%s no respondió a tiempo (%s); reintento", prov.nombre, exc)
+                continue
+            raise RuntimeError(f"{prov.nombre} no respondió tras {intentos} intentos: {exc}") from exc
     raise RuntimeError("sin respuesta")
 
 
