@@ -1,38 +1,85 @@
 # Agente BI · Food Delivery
 
-Pipeline ETL **automatizado** + **agente con Claude** que lee los datos, ejecuta las transformaciones y genera un **reporte BI para gerencia** (KPIs, gráficos y resumen ejecutivo) con un solo comando o de forma programada en GitHub Actions.
+[![Pipeline](https://github.com/christian1995loyaga-sys/agente-bi-delivery/actions/workflows/pipeline.yml/badge.svg)](https://github.com/christian1995loyaga-sys/agente-bi-delivery/actions/workflows/pipeline.yml)
+[![Demo en vivo](https://img.shields.io/badge/demo-en%20vivo-257de0)](https://christian1995loyaga-sys.github.io/agente-bi-delivery/)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
+![DuckDB](https://img.shields.io/badge/warehouse-DuckDB-FFF000?logo=duckdb&logoColor=black)
+![Claude](https://img.shields.io/badge/agente-Claude-D97757)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 
-Es la versión automatizada de mi trabajo manual en notebooks de Databricks ([loyaga-proyecto-etl-delivery](https://github.com/christian1995loyaga-sys/loyaga-proyecto-etl-delivery)), que solo se usa como fuente de datos de lectura.
+**De datos crudos a un reporte para gerencia, sin intervención manual.** Pipeline ETL automatizado con un agente de IA (Claude) que lee datos de cualquier origen (CSV, links, bases en la nube), los limpia, responde preguntas de negocio con SQL y publica un reporte BI con KPIs, gráficos y resumen ejecutivo en un enlace web que se actualiza solo.
 
-![Ejemplo de gráfico](reportes/ejemplo/p3.png)
+> *An automated ETL + AI analyst pipeline that turns raw restaurant data into an executive BI report, published to a live URL on every run.*
 
-## ¿Qué hace?
+### 🌐 [Ver demo en vivo](https://christian1995loyaga-sys.github.io/agente-bi-delivery/) · [Historial de reportes](https://christian1995loyaga-sys.github.io/agente-bi-delivery/historial.html) · [API JSON](https://christian1995loyaga-sys.github.io/agente-bi-delivery/api/latest.json)
 
-```
- Fuente (GitHub / CSV local / base SQL)
-        │  EXTRACT   lectura y consolidación de archivos o tablas
-        ▼
- TRANSFORM  limpieza de precios, rangos de precio, dirección → ciudad,
-        │   filtro de calidad, restaurantes consolidados (>100 calificaciones), JOIN
-        ▼
- LOAD       tabla master_food_data en un warehouse DuckDB (+ historial de ejecuciones)
-        ▼
- BI         4 preguntas de negocio en SQL → CSV + gráficos PNG
-        ▼
- AGENTE     Claude analiza los resultados, puede hacer sus propias consultas SQL
-        │   (solo lectura) y redacta el resumen ejecutivo
-        ▼
- REPORTE    reporte.html autocontenido + resumen.md + resumen.json
-```
+<a href="https://christian1995loyaga-sys.github.io/agente-bi-delivery/"><img src="docs/captura-reporte.png" alt="Captura del reporte BI" width="720"></a>
 
-| Pregunta | Resultado del reporte de ejemplo |
+## El problema y la solución
+
+En la versión original ([notebooks de Databricks](https://github.com/christian1995loyaga-sys/loyaga-proyecto-etl-delivery)), cada reporte requería correr notebooks a mano, exportar gráficos y redactar conclusiones. Este proyecto automatiza todo el ciclo:
+
+| Antes (manual) | Ahora (automatizado) |
 |:--|:--|
-| 1. Penetración geográfica | Milwaukee (123) y Seattle (119) concentran la mayor oferta consolidada. |
-| 2. Oportunidad de precio | 67 % de los restaurantes es Económico; el segmento Caro no llega al 1 %. |
-| 3. Precio por ciudad | Seattle es 26 % más cara por plato que Milwaukee. |
-| 4. Precio vs. calidad | Pagar más no garantiza mejor calificación (≈4.6 ★ en todos los rangos). |
+| Correr notebooks uno por uno | El pipeline corre solo: al subir datos, cada lunes o con un botón |
+| Datos fijos en archivos del curso | Datos desde CSV, Google Sheets, Drive, S3, Postgres, BigQuery… |
+| Conclusiones escritas a mano | Un agente de IA analiza, consulta los datos y redacta el resumen |
+| Gráficos exportados y enviados por correo | Reporte web con enlace fijo, historial y API JSON |
+| Sin validación de entrada | Validación de columnas, mensajes claros y 20+ tests automáticos |
 
-Mira el reporte completo en [`reportes/ejemplo/`](reportes/ejemplo/) (descarga `reporte.html` y ábrelo en el navegador).
+## Arquitectura
+
+```mermaid
+flowchart LR
+    subgraph Fuentes
+        A1[CSV en el repo]
+        A2["Links: Sheets, Drive, S3"]
+        A3[("Bases: Postgres, MySQL, BigQuery")]
+    end
+    subgraph Pipeline["Pipeline (GitHub Actions)"]
+        B[Extract + validación] --> C["Transform: limpieza y reglas de negocio"]
+        C --> D[(Warehouse DuckDB)]
+        D --> E["BI: 4 preguntas en SQL + gráficos"]
+        E --> F{{"Agente Claude: SQL de solo lectura + resumen ejecutivo"}}
+    end
+    subgraph Salidas
+        G[Reporte web en GitHub Pages]
+        H[API JSON]
+        I[Slack · Discord · Teams]
+    end
+    A1 & A2 & A3 --> B
+    F --> G & H & I
+```
+
+**Disparadores:** subir un CSV a `mis_datos/`, el cron de los lunes 8:00 a. m. (Lima) o Run workflow.
+
+## Qué responde
+
+| Pregunta de negocio | Resultado con el dataset de ejemplo (63 mil restaurantes de Uber Eats) |
+|:--|:--|
+| 1. ¿Dónde está la oferta consolidada? | Milwaukee (123) y Seattle (119) concentran la mayor oferta. |
+| 2. ¿Cómo se distribuye por precio? | 67 % de los restaurantes es Económico; el segmento Caro no llega al 1 %. |
+| 3. ¿Qué ciudad es más cara? | Seattle es 26 % más cara por plato que Milwaukee. |
+| 4. ¿Pagar más asegura mejor calidad? | No: la calificación es similar (≈4.6 ★) entre rangos. |
+
+## Tecnologías y habilidades demostradas
+
+- **Ingeniería de datos:** ETL modular en Python (pandas), warehouse analítico con DuckDB, validación de esquemas, historial de cargas.
+- **Analítica y BI:** SQL analítico (CTE, funciones de ventana), KPIs y visualización con criterios de diseño (matplotlib).
+- **IA aplicada:** agente con la API de Claude y uso de herramientas (tool use): consulta el warehouse con SQL de solo lectura y entrega un resumen estructurado. Tiene una alternativa determinista si no hay API key.
+- **Automatización y DevOps:** GitHub Actions (CI, cron, disparadores por cambios, despliegue a GitHub Pages), configuración por variables y secretos.
+- **Integración:** conectores a links y bases en la nube (SQLAlchemy), API JSON, webhooks a Slack, Discord y Teams.
+- **Calidad:** más de 20 tests con pytest, incluidas pruebas de punta a punta con datos de prueba y datos ficticios distintos.
+
+## Contenido
+
+- [Pruébalo sin instalar nada](#pruébalo-sin-instalar-nada-desde-github)
+- [Cómo ingresar tus propios datos](#cómo-ingresar-tus-propios-datos)
+- [Conectores: links y bases de datos](#conectores-conecta-tus-propios-datos)
+- [Integraciones](#integraciones)
+- [Uso local](#uso-rápido-local)
+- [Reporte publicado en la web](#reporte-publicado-en-la-web-enlace-fijo)
+- [El agente](#el-agente)
 
 ## Pruébalo sin instalar nada (desde GitHub)
 
