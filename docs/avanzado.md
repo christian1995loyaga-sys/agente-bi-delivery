@@ -13,7 +13,7 @@ flowchart LR
         B[Extract + validación] --> C["Transform: limpieza y reglas de negocio"]
         C --> D[(Warehouse DuckDB)]
         D --> E["BI: 4 preguntas en SQL + gráficos"]
-        E --> F{{"Agente Claude: SQL de solo lectura + resumen ejecutivo"}}
+        E --> F{{"Agente IA (Gemini o Claude): SQL de solo lectura + resumen ejecutivo"}}
     end
     subgraph Salidas
         G[Reporte web en GitHub Pages]
@@ -34,8 +34,8 @@ cd agente-bi-delivery
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-# Opcional: activa el agente con Claude (sin clave se genera un resumen automático)
-export ANTHROPIC_API_KEY=tu_clave                    # Windows: set ANTHROPIC_API_KEY=tu_clave
+# Opcional: activa el agente de IA (sin clave se genera un resumen automático)
+export GEMINI_API_KEY=tu_clave                       # gratis: https://aistudio.google.com/apikey
 
 PYTHONPATH=src python -m etl_bi.pipeline --prueba   # datos de prueba, en segundos
 PYTHONPATH=src python -m etl_bi.pipeline            # datos completos desde GitHub
@@ -53,7 +53,7 @@ Opciones útiles:
 | `--fuente url --url-restaurantes … --url-menus …` | Leer desde links (Sheets, Drive, S3, URL) |
 | `--fuente db --db-url postgresql+psycopg://...` | Leer desde una base de datos (ver [Conectores](conectores.md)) |
 | `--solo-reporte` | Regenerar el reporte sin volver a correr el ETL |
-| `--sin-agente` | No usar Claude |
+| `--sin-agente` | No usar IA (resumen automático) |
 
 Toda la configuración también se puede pasar por variables de entorno (ver [`.env.example`](../.env.example) y [`src/etl_bi/config.py`](../src/etl_bi/config.py)).
 
@@ -82,16 +82,29 @@ El workflow [`.github/workflows/pipeline.yml`](../.github/workflows/pipeline.yml
 - también se puede lanzar a mano con **Actions → Pipeline ETL + Reporte BI → Run workflow**,
 - publica el reporte en GitHub Pages, lo deja como artefacto descargable y muestra el resumen en la página de la ejecución.
 
-Para activar el agente en Actions, agrega tu clave en **Settings → Secrets and variables → Actions → New repository secret** con el nombre `ANTHROPIC_API_KEY`. Nunca pongas la clave en el código.
+Para activar el agente en Actions, agrega tu clave en **Settings → Secrets and variables → Actions → New repository secret** con el nombre `GEMINI_API_KEY` (gratis) o `ANTHROPIC_API_KEY`. Nunca pongas la clave en el código.
 
 ## El agente
 
-[`src/etl_bi/agent.py`](../src/etl_bi/agent.py) usa la API de Claude (`claude-opus-5-5`) con dos herramientas:
+[`src/etl_bi/agent.py`](../src/etl_bi/agent.py) es un agente con uso de herramientas (tool use). Recibe los resultados de las 4 preguntas y puede llamar a:
 
-- `ejecutar_sql`: consultas **de solo lectura** sobre el warehouse (se valida la consulta y la conexión se abre en modo `read_only`), para que el agente profundice si lo necesita.
+- `ejecutar_sql`: consultas **de solo lectura** sobre el warehouse (se valida la consulta y la conexión se abre en modo `read_only`). El modelo decide si necesita más datos y qué preguntar.
 - `entregar_resumen`: devuelve el resumen ejecutivo con un esquema fijo (titular, hallazgos, recomendaciones, limitaciones).
 
-Las consultas que hizo el agente quedan listadas al final del reporte, para que cualquiera pueda verificar de dónde salen las cifras. Si la API falla o no hay clave, el pipeline sigue con un resumen automático.
+El reporte indica arriba qué modelo lo redactó y lista al final las consultas que hizo el agente, para que cualquiera pueda verificar de dónde salen las cifras. El mismo dato está en `api/latest.json` (campo `generado_por`).
+
+**Proveedores**, en este orden según los secretos que existan:
+
+| Secreto | Proveedor | Costo |
+|:--|:--|:--|
+| `ANTHROPIC_API_KEY` | Claude (`claude-opus-5-5`) | De pago |
+| `GEMINI_API_KEY` | Google Gemini ([crear clave](https://aistudio.google.com/apikey)) | Gratis, sin tarjeta, con límites diarios |
+| `GROQ_API_KEY` | Groq ([crear clave](https://console.groq.com/keys)) | Gratis, sin tarjeta, con límites |
+| `ETL_LLM_BASE_URL` + `ETL_LLM_API_KEY` | Cualquier API compatible con OpenAI (OpenRouter, Mistral, Ollama…) | Según el proveedor |
+
+Para elegir otro modelo del proveedor, define la variable `ETL_LLM_MODELO`. Si el modelo por defecto deja de existir, el agente prueba uno alternativo. Si la IA falla o se acaba el límite gratuito, el pipeline sigue con el resumen automático y el reporte lo avisa.
+
+Nota: en el nivel gratuito de Gemini, Google puede usar lo que se envía para mejorar sus productos. No uses datos confidenciales con la clave gratuita.
 
 ## Estructura
 
@@ -106,7 +119,8 @@ src/etl_bi/
 ├── load.py       # LOAD: warehouse DuckDB
 ├── queries.py    # consultas BI (KPIs y 4 preguntas)
 ├── charts.py     # gráficos PNG
-├── agent.py      # agente analista con Claude
+├── agent.py      # agente analista (Claude) y resumen automático
+├── llm_gratis.py # agente con Gemini, Groq u otra API compatible con OpenAI
 ├── report.py     # reporte HTML / Markdown
 └── pipeline.py   # orquestador y CLI
 sample_data/      # datos de prueba pequeños con el mismo formato
@@ -122,8 +136,8 @@ tests/            # pytest: transformaciones, seguridad del SQL, bucle del agent
 pip install pytest && pytest -q
 ```
 
-## ¿Y la API key de Claude?
+## ¿Necesito pagar una API key?
 
-Es opcional. Sin ella, el pipeline hace todo igual (ETL, gráficos y reporte), y el resumen ejecutivo lo arma el código con reglas fijas a partir de las cifras. Con la clave, el resumen lo redacta Claude, que además puede hacer sus propias consultas a los datos. El uso de la API tiene costo. Para activarlo, agrega el secreto `ANTHROPIC_API_KEY` en **Settings → Secrets and variables → Actions**.
+No. Sin clave, el pipeline hace todo igual (ETL, gráficos y reporte) y el resumen lo arma el código con reglas fijas. Con la clave gratuita de Gemini (`GEMINI_API_KEY`), el resumen lo redacta un agente de IA que además consulta los datos por su cuenta.
 
 [← Volver al README](../README.md)
