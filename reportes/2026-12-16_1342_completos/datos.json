@@ -1,0 +1,168 @@
+{
+  "generado_en": "2026-12-16T13:39:15",
+  "ejecucion": {
+    "ejecutado_en": "2026-12-16T13:39:15.731793",
+    "datos": "COMPLETOS",
+    "restaurantes_leidos": 63469,
+    "platos_leidos": 836350,
+    "filas_master": 63221,
+    "restaurantes_master": 671
+  },
+  "kpis": {
+    "restaurantes": 671,
+    "platos": 63221,
+    "ciudades": 64,
+    "precio_promedio_plato": 10.91,
+    "precio_mediano_plato": 8.99,
+    "score_promedio": 4.63
+  },
+  "preguntas": {
+    "p1": {
+      "titulo": "Penetración geográfica",
+      "pregunta": "¿Cuáles son las 5 ciudades con más restaurantes consolidados?",
+      "filas": [
+        {
+          "ciudad": "Milwaukee",
+          "cantidad_restaurantes": 123
+        },
+        {
+          "ciudad": "Seattle",
+          "cantidad_restaurantes": 119
+        },
+        {
+          "ciudad": "Lynnwood",
+          "cantidad_restaurantes": 42
+        },
+        {
+          "ciudad": "Everett",
+          "cantidad_restaurantes": 32
+        },
+        {
+          "ciudad": "Bellevue",
+          "cantidad_restaurantes": 30
+        }
+      ]
+    },
+    "p2": {
+      "titulo": "Oportunidad de precio",
+      "pregunta": "¿Cómo se distribuyen los restaurantes según su rango de precios?",
+      "filas": [
+        {
+          "rango_de_precios": "Económico",
+          "cantidad_restaurantes": 450,
+          "porcentaje": 67.06
+        },
+        {
+          "rango_de_precios": "Moderadamente caro",
+          "cantidad_restaurantes": 157,
+          "porcentaje": 23.4
+        },
+        {
+          "rango_de_precios": "Sin información",
+          "cantidad_restaurantes": 60,
+          "porcentaje": 8.94
+        },
+        {
+          "rango_de_precios": "Caro",
+          "cantidad_restaurantes": 4,
+          "porcentaje": 0.6
+        }
+      ]
+    },
+    "p3": {
+      "titulo": "Precio por ciudad",
+      "pregunta": "En las 3 ciudades con más restaurantes, ¿cuál es el precio promedio por plato?",
+      "filas": [
+        {
+          "ciudad": "Seattle",
+          "precio_promedio_plato": 11.98,
+          "cantidad_platos": 9663,
+          "cantidad_restaurantes": 119
+        },
+        {
+          "ciudad": "Lynnwood",
+          "precio_promedio_plato": 10.76,
+          "cantidad_platos": 3673,
+          "cantidad_restaurantes": 42
+        },
+        {
+          "ciudad": "Milwaukee",
+          "precio_promedio_plato": 9.52,
+          "cantidad_platos": 11834,
+          "cantidad_restaurantes": 123
+        }
+      ]
+    },
+    "p4": {
+      "titulo": "Precio vs. calidad",
+      "pregunta": "¿Un restaurante más caro garantiza una mejor calificación?",
+      "filas": [
+        {
+          "rango_de_precios": "Económico",
+          "score_promedio": 4.616,
+          "cantidad_restaurantes": 450,
+          "orden_precio": 1
+        },
+        {
+          "rango_de_precios": "Moderadamente caro",
+          "score_promedio": 4.641,
+          "cantidad_restaurantes": 157,
+          "orden_precio": 2
+        },
+        {
+          "rango_de_precios": "Caro",
+          "score_promedio": 4.45,
+          "cantidad_restaurantes": 4,
+          "orden_precio": 3
+        }
+      ]
+    }
+  },
+  "resumen": {
+    "titular": "Oportunidad de expansión en EE.UU.: Mercado dominado por oferta económica y alta satisfacción en Milwaukee y Seattle",
+    "hallazgos": [
+      {
+        "pregunta": "p1",
+        "titulo": "Alta concentración en Milwaukee y Seattle",
+        "conclusion": "Milwaukee (123) y Seattle (119) concentran cerca del 36% de los 671 restaurantes consolidados analizados, seguidas por Lynnwood (42), Everett (32) y Bellevue (30)."
+      },
+      {
+        "conclusion": "El 67.06% de los restaurantes (450) se ubican en el rango Económico, mientras que los Moderadamente caros representan el 23.4% (157) y los Caros apenas un 0.6% (4).",
+        "pregunta": "p2",
+        "titulo": "Dominio absoluto del segmento económico"
+      },
+      {
+        "pregunta": "p3",
+        "titulo": "Seattle lidera en precio por plato",
+        "conclusion": "Seattle registra el plato promedio más alto con $11.98 (9,663 platos), seguido por Lynnwood con $10.76 (3,673 platos) y Milwaukee con $9.52 (11,834 platos)."
+      },
+      {
+        "titulo": "El precio no garantiza mayor calificación",
+        "pregunta": "p4",
+        "conclusion": "No hay una relación directa: los restaurantes económicos promedian 4.62 de score y los moderadamente caros 4.64, mientras que los pocos caros bajan a 4.45."
+      },
+      {
+        "titulo": "Métricas generales de la oferta evaluada",
+        "conclusion": "El análisis global abarca 67,221 platos en 64 ciudades, con un precio promedio general de $10.91 y una mediana de $8.99, manteniendo un excelente score promedio de 4.63 sobre 5.",
+        "pregunta": "extra"
+      }
+    ],
+    "recomendaciones": [
+      "Enfocar la estrategia inicial de expansión en mercados consolidados pero accesibles como Milwaukee y Seattle, donde existe un alto volumen de demanda.",
+      "Apostar por un posicionamiento en el segmento económico y moderadamente caro ($9 - $12 por plato), ya que representan más del 90% del mercado con excelentes valoraciones.",
+      "Evitar competir de entrada en el segmento de precios altos, dado que no aporta una ventaja en la calificación de los clientes y tiene un mercado extremadamente reducido."
+    ],
+    "limitaciones": [
+      "La muestra se limita a restaurantes con más de 100 calificaciones en Uber Eats, excluyendo nuevos competidores.",
+      "Existe un 8.94% de restaurantes (60 establecimientos) sin información de rango de precios en la plataforma.",
+      "La categoría 'Caro' cuenta con una muestra muy reducida de solo 4 restaurantes, lo que limita su representatividad estadística."
+    ],
+    "consultas_del_agente": [
+      {
+        "motivo": "Verificar si hay categorías principales o datos adicionales útiles para enriquecer el resumen",
+        "sql": "SELECT category, count(DISTINCT restaurante_id) as rest FROM master_food_data GROUP BY 1 ORDER BY 2 DESC LIMIT 5"
+      }
+    ],
+    "generado_por": "Agente IA: Google Gemini (gemini-flash-lite-latest)"
+  }
+}

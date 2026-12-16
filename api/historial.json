@@ -1,5 +1,16 @@
 [
   {
+    "id": "2026-12-16_1342_completos",
+    "generado_en": "2026-12-16T13:39:15",
+    "datos": "COMPLETOS",
+    "restaurantes_leidos": 63469,
+    "restaurantes_consolidados": 671,
+    "titular": "Oportunidad de expansión en EE.UU.: Mercado dominado por oferta económica y alta satisfacción en Milwaukee y Seattle",
+    "generado_por": "Agente IA: Google Gemini (gemini-flash-lite-latest)",
+    "url": "reportes/2026-12-16_1342_completos/reporte.html",
+    "json": "reportes/2026-12-16_1342_completos/datos.json"
+  },
+  {
     "id": "2026-12-16_1155_prueba",
     "generado_en": "2026-12-16T11:53:06",
     "datos": "PRUEBA",
