@@ -1,5 +1,16 @@
 [
   {
+    "id": "2026-12-16_0800_propios",
+    "generado_en": "2026-12-16T07:55:37",
+    "datos": "PROPIOS",
+    "restaurantes_leidos": 46,
+    "restaurantes_consolidados": 35,
+    "titular": "La oferta consolidada está liderada por opciones económicas con alta satisfacción, pero la fuerte distorsión de precios y la reducida muestra exigen cautela en la expansión.",
+    "generado_por": "Agente IA: Google Gemini (gemini-flash-latest)",
+    "url": "reportes/2026-12-16_0800_propios/reporte.html",
+    "json": "reportes/2026-12-16_0800_propios/datos.json"
+  },
+  {
     "id": "2026-12-16_0751_propios",
     "generado_en": "2026-12-16T07:49:36",
     "datos": "PROPIOS",
