@@ -1,20 +1,20 @@
 {
-  "generado_en": "2026-12-16T07:55:37",
+  "generado_en": "2026-12-16T11:53:06",
   "ejecucion": {
-    "ejecutado_en": "2026-12-16T07:55:37.706166",
-    "datos": "PROPIOS",
-    "restaurantes_leidos": 46,
-    "platos_leidos": 181,
-    "filas_master": 137,
-    "restaurantes_master": 35
+    "ejecutado_en": "2026-12-16T11:53:06.191646",
+    "datos": "PRUEBA",
+    "restaurantes_leidos": 42,
+    "platos_leidos": 609,
+    "filas_master": 452,
+    "restaurantes_master": 32
   },
   "kpis": {
-    "restaurantes": 35,
-    "platos": 137,
+    "restaurantes": 32,
+    "platos": 452,
     "ciudades": 5,
-    "precio_promedio_plato": 41.96,
-    "precio_mediano_plato": 13.28,
-    "score_promedio": 4.24
+    "precio_promedio_plato": 12.78,
+    "precio_mediano_plato": 10.39,
+    "score_promedio": 4.59
   },
   "preguntas": {
     "p1": {
@@ -22,24 +22,24 @@
       "pregunta": "¿Cuáles son las 5 ciudades con más restaurantes consolidados?",
       "filas": [
         {
-          "ciudad": "Chicago",
+          "ciudad": "Milwaukee",
+          "cantidad_restaurantes": 14
+        },
+        {
+          "ciudad": "Seattle",
           "cantidad_restaurantes": 10
         },
         {
-          "ciudad": "San Diego",
-          "cantidad_restaurantes": 8
-        },
-        {
-          "ciudad": "New Orleans",
-          "cantidad_restaurantes": 7
-        },
-        {
-          "ciudad": "Salt Lake City",
+          "ciudad": "Lynnwood",
           "cantidad_restaurantes": 6
         },
         {
-          "ciudad": "Nashville",
-          "cantidad_restaurantes": 4
+          "ciudad": "Everett",
+          "cantidad_restaurantes": 1
+        },
+        {
+          "ciudad": "Shorewood",
+          "cantidad_restaurantes": 1
         }
       ]
     },
@@ -49,28 +49,23 @@
       "filas": [
         {
           "rango_de_precios": "Económico",
-          "cantidad_restaurantes": 14,
-          "porcentaje": 40.0
+          "cantidad_restaurantes": 22,
+          "porcentaje": 68.75
         },
         {
           "rango_de_precios": "Moderadamente caro",
-          "cantidad_restaurantes": 7,
-          "porcentaje": 20.0
-        },
-        {
-          "rango_de_precios": "Muy caro",
-          "cantidad_restaurantes": 7,
-          "porcentaje": 20.0
+          "cantidad_restaurantes": 5,
+          "porcentaje": 15.63
         },
         {
           "rango_de_precios": "Sin información",
-          "cantidad_restaurantes": 5,
-          "porcentaje": 14.29
+          "cantidad_restaurantes": 3,
+          "porcentaje": 9.38
         },
         {
           "rango_de_precios": "Caro",
           "cantidad_restaurantes": 2,
-          "porcentaje": 5.71
+          "porcentaje": 6.25
         }
       ]
     },
@@ -79,22 +74,22 @@
       "pregunta": "En las 3 ciudades con más restaurantes, ¿cuál es el precio promedio por plato?",
       "filas": [
         {
-          "ciudad": "Chicago",
-          "precio_promedio_plato": 75.97,
-          "cantidad_platos": 39,
+          "ciudad": "Milwaukee",
+          "precio_promedio_plato": 13.86,
+          "cantidad_platos": 204,
+          "cantidad_restaurantes": 14
+        },
+        {
+          "ciudad": "Seattle",
+          "precio_promedio_plato": 13.41,
+          "cantidad_platos": 137,
           "cantidad_restaurantes": 10
         },
         {
-          "ciudad": "San Diego",
-          "precio_promedio_plato": 54.35,
-          "cantidad_platos": 29,
-          "cantidad_restaurantes": 8
-        },
-        {
-          "ciudad": "New Orleans",
-          "precio_promedio_plato": 13.64,
-          "cantidad_platos": 29,
-          "cantidad_restaurantes": 7
+          "ciudad": "Lynnwood",
+          "precio_promedio_plato": 9.21,
+          "cantidad_platos": 81,
+          "cantidad_restaurantes": 6
         }
       ]
     },
@@ -104,76 +99,59 @@
       "filas": [
         {
           "rango_de_precios": "Económico",
-          "score_promedio": 4.25,
-          "cantidad_restaurantes": 14,
+          "score_promedio": 4.586,
+          "cantidad_restaurantes": 22,
           "orden_precio": 1
         },
         {
           "rango_de_precios": "Moderadamente caro",
-          "score_promedio": 4.314,
-          "cantidad_restaurantes": 7,
+          "score_promedio": 4.64,
+          "cantidad_restaurantes": 5,
           "orden_precio": 2
         },
         {
           "rango_de_precios": "Caro",
-          "score_promedio": 3.8,
+          "score_promedio": 4.5,
           "cantidad_restaurantes": 2,
           "orden_precio": 3
-        },
-        {
-          "rango_de_precios": "Muy caro",
-          "score_promedio": 4.243,
-          "cantidad_restaurantes": 7,
-          "orden_precio": 4
         }
       ]
     }
   },
   "resumen": {
-    "titular": "La oferta consolidada está liderada por opciones económicas con alta satisfacción, pero la fuerte distorsión de precios y la reducida muestra exigen cautela en la expansión.",
+    "titular": "Milwaukee y Seattle lideran la oferta consolidada y el segmento más grande es Económico (69% de los restaurantes).",
     "hallazgos": [
       {
         "pregunta": "p1",
-        "conclusion": "La oferta consolidada se concentra principalmente en Chicago con 10 locales (28.6%), San Diego con 8 (22.9%) y New Orleans con 7 (20.0%). Las plazas restantes, Salt Lake City (6) y Nashville (4), completan una base de 35 restaurantes donde las tres primeras concentran más del 71% del total analizado.",
-        "titulo": "Concentración geográfica en Chicago, San Diego y New Orleans"
+        "titulo": "Penetración geográfica",
+        "conclusion": "Milwaukee (14) y Seattle (10) concentran la mayor cantidad de restaurantes consolidados de 5 ciudades analizadas."
       },
       {
-        "conclusion": "El segmento Económico es el más extendido con 14 restaurantes (40.0%), duplicando a los segmentos Moderadamente caro (7 locales, 20.0%) y Muy caro (7 locales, 20.0%). El rango Caro tiene una presencia mínima con solo 2 locales (5.71%), mientras que 5 restaurantes (14.29%) no registran nivel de precio.",
-        "titulo": "Predominio de la oferta accesible en el mercado consolidado",
-        "pregunta": "p2"
+        "pregunta": "p2",
+        "titulo": "Oportunidad de precio",
+        "conclusion": "Distribución por rango de precios: Económico 68.8%, Moderadamente caro 15.6%, Caro 6.2%, Sin información 9.4%. El segmento con más restaurantes es Económico."
       },
       {
-        "conclusion": "Chicago y San Diego registran precios promedio por plato muy elevados de $75.97 USD (39 platos) y $54.35 USD (29 platos) respectivamente, frente a los accesibles $13.64 USD de New Orleans (29 platos). Esta diferencia se explica por valores atípicos de alta gama en Chicago (con platos de hasta $1,299 USD), alejándose sustancialmente del precio mediano de toda la muestra ($13.28 USD).",
         "pregunta": "p3",
-        "titulo": "Fuerte disparidad de precios entre ciudades líderes"
+        "titulo": "Precio por ciudad",
+        "conclusion": "Milwaukee es la ciudad más cara ($13.86 por plato), 50% más que Lynnwood ($9.21)."
       },
       {
-        "conclusion": "Los restaurantes económicos alcanzan una calificación promedio de 4.25 estrellas sobre 5, prácticamente igualando a los muy caros (4.24) y superando ampliamente al segmento caro (3.80). La categoría moderadamente cara lidera ligeramente con 4.31 estrellas, confirmando que un mayor nivel de precio no asegura una mejor valoración del cliente.",
         "pregunta": "p4",
-        "titulo": "Desconexión entre nivel de precio y satisfacción del cliente"
+        "titulo": "Precio vs. calidad",
+        "conclusion": "La calificación es similar entre rangos (Económico 4.59, Moderadamente caro 4.64, Caro 4.50): pagar más no garantiza mejor experiencia (muestras pequeñas: tomar con cautela)."
       }
     ],
     "recomendaciones": [
-      "Priorizar la adquisición de comercios económicos y moderadamente caros: estos grupos representan el 60% de los restaurantes consolidados y ofrecen los mejores niveles de satisfacción (4.25 a 4.31 estrellas), garantizando volumen y retención.",
-      "Utilizar la mediana de precios ($13.28 USD) como referencia para el modelo de negocio: basar proyecciones de ingresos y tarifas de entrega en la mediana y no en el promedio distorsionado ($41.96 USD) para no inflar las expectativas financieras.",
-      "Diferenciar la estrategia por plaza: New Orleans es ideal para una propuesta de entrega accesible y de alta rotación (promedio $13.64 USD), mientras que Chicago y San Diego permiten explorar canastas de mayor valor mediante catering o menús prémium.",
-      "Ampliar la recolección de datos previa a la inversión: levantar una muestra más amplia de restaurantes y transacciones reales para validar si las calificaciones reflejan recurrencia de compra antes de ejecutar el despliegue comercial."
+      "Priorizar el lanzamiento en Milwaukee y Seattle.",
+      "El segmento Económico concentra la mayor oferta: evaluar si conviene competir ahí o diferenciarse en los segmentos con menos restaurantes.",
+      "Usar Milwaukee para pedidos de mayor ticket y Lynnwood para volumen."
     ],
     "limitaciones": [
-      "Tamaño de muestra muy reducido: el análisis abarca únicamente 35 restaurantes y 137 platos en 5 ciudades, lo que requiere prudencia antes de extrapolar conclusiones a escala nacional.",
-      "Fuerte distorsión por valores extremos: la presencia de productos atípicos de alto valor eleva el precio promedio a $41.96 USD, cuando la mediana real del menú es de $13.28 USD.",
-      "Datos incompletos y desbalanceados: un 14.29% de los restaurantes no tiene rango de precios asignado, y la categoría 'Caro' cuenta con apenas 2 establecimientos, impidiendo inferencias robustas en ese estrato."
+      "Grupos con muestra pequeña: Económico, Moderadamente caro, Caro.",
+      "9.4% de restaurantes sin rango de precios en la fuente."
     ],
-    "consultas_del_agente": [
-      {
-        "motivo": "Entender por qué el precio promedio en Chicago es tan alto frente a New Orleans o la mediana general.",
-        "sql": "SELECT ciudad, min(price) as min_p, median(price) as med_p, max(price) as max_p, avg(price) as avg_p FROM master_food_data GROUP BY ciudad ORDER BY avg_p DESC;"
-      },
-      {
-        "motivo": "Identificar los valores extremos en Chicago que distorsionan el precio promedio.",
-        "sql": "SELECT nombre_restaurante, nombre_plato, price FROM master_food_data WHERE price > 100 ORDER BY price DESC LIMIT 5;"
-      }
-    ],
-    "generado_por": "Agente IA: Google Gemini (gemini-flash-latest)"
+    "consultas_del_agente": [],
+    "generado_por": "Resumen automático (sin IA) · la IA no respondió en esta ejecución"
   }
 }
