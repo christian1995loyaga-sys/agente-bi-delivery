@@ -1,5 +1,16 @@
 [
   {
+    "id": "2026-12-16_0732_completos",
+    "generado_en": "2026-12-16T07:30:13",
+    "datos": "COMPLETOS",
+    "restaurantes_leidos": 63469,
+    "restaurantes_consolidados": 671,
+    "titular": "La demanda y consolidación en delivery se concentran en opciones de precio accesible dentro del área de Seattle y Milwaukee, donde pagar más no se traduce en mayor satisfacción.",
+    "generado_por": "Agente IA: Google Gemini (gemini-flash-latest)",
+    "url": "reportes/2026-12-16_0732_completos/reporte.html",
+    "json": "reportes/2026-12-16_0732_completos/datos.json"
+  },
+  {
     "id": "2026-12-16_0701_prueba",
     "generado_en": "2026-12-16T07:01:33",
     "datos": "PRUEBA",
