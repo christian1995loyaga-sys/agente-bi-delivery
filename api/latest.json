@@ -1,7 +1,7 @@
 {
-  "generado_en": "2026-12-16T13:43:25",
+  "generado_en": "2026-12-21T21:25:26",
   "ejecucion": {
-    "ejecutado_en": "2026-12-16T13:43:25.707227",
+    "ejecutado_en": "2026-12-21T21:25:26.047123",
     "datos": "COMPLETOS",
     "restaurantes_leidos": 63469,
     "platos_leidos": 836350,
@@ -119,39 +119,45 @@
     }
   },
   "resumen": {
-    "titular": "Milwaukee y Seattle lideran la oferta consolidada y el segmento más grande es Económico (67% de los restaurantes).",
+    "titular": "Análisis de expansión en EE.UU.: Oportunidades en mercados consolidados con enfoque en segmentos económicos y moderados",
     "hallazgos": [
       {
-        "pregunta": "p1",
-        "titulo": "Penetración geográfica",
-        "conclusion": "Milwaukee (123) y Seattle (119) concentran la mayor cantidad de restaurantes consolidados de 64 ciudades analizadas."
+        "titulo": "Concentración geográfica en Milwaukee y Seattle",
+        "conclusion": "El análisis de 671 restaurantes consolidados en 64 ciudades muestra una fuerte concentración en Milwaukee (123 restaurantes) y Seattle (119), que juntas concentran más del 36% del total evaluado. El resto de ciudades como Lynnwood (42), Everett (32) y Bellevue (30) tienen menor presencia.",
+        "pregunta": "p1"
       },
       {
-        "pregunta": "p2",
-        "titulo": "Oportunidad de precio",
-        "conclusion": "Distribución por rango de precios: Económico 67.1%, Moderadamente caro 23.4%, Caro 0.6%, Sin información 8.9%. El segmento con más restaurantes es Económico."
+        "conclusion": "El mercado está dominado por la oferta económica, representando el 67.06% de los restaurantes (450 de 671). Los moderadamente caros son el 23.4% (157), mientras que los establecimientos caros son marginales (0.6% o 4 restaurantes).",
+        "titulo": "Dominio del segmento económico en precios",
+        "pregunta": "p2"
       },
       {
-        "pregunta": "p3",
-        "titulo": "Precio por ciudad",
-        "conclusion": "Seattle es la ciudad más cara ($11.98 por plato), 26% más que Milwaukee ($9.52)."
+        "conclusion": "Seattle presenta el plato promedio más alto con $11.98 (9,663 platos), seguido por Lynnwood con $10.76 (3,673 platos) y Milwaukee con $9.52 (11,834 platos), reflejando una correlación directa entre el costo de vida urbano y el precio del menú.",
+        "titulo": "Variación de precios en las principales ciudades",
+        "pregunta": "p3"
       },
       {
         "pregunta": "p4",
-        "titulo": "Precio vs. calidad",
-        "conclusion": "La calificación es similar entre rangos (Económico 4.62, Moderadamente caro 4.64): pagar más no garantiza mejor experiencia (Caro no se compara por muestra pequeña)."
+        "titulo": "Independencia entre precio y calificación de calidad",
+        "conclusion": "No existe una relación lineal fuerte entre un mayor precio y mejor calificación. Los restaurantes económicos logran un score promedio muy competitivo de 4.62, casi a la par de los moderadamente caros (4.64), y superan a los caros (4.45, basados en una muestra muy pequeña de 4 locales)."
       }
     ],
     "recomendaciones": [
-      "Priorizar el lanzamiento en Milwaukee y Seattle.",
-      "El segmento Económico concentra la mayor oferta: evaluar si conviene competir ahí o diferenciarse en los segmentos con menos restaurantes.",
-      "Usar Seattle para pedidos de mayor ticket y Milwaukee para volumen."
+      "Priorizar la expansión inicial en Seattle y Milwaukee por su mayor densidad de restaurantes consolidados y volumen de mercado.",
+      "Enfocar la propuesta de valor en el segmento económico y moderadamente caro, donde se concentra el 90.46% de la oferta actual y la satisfacción del cliente es alta.",
+      "Desarrollar una estrategia de calidad centrada en la consistencia operativa más que en posicionarse como producto de alta gama, dado que los precios elevados no garantizan mejores calificaciones."
     ],
     "limitaciones": [
-      "Grupos con muestra pequeña: Caro.",
-      "8.9% de restaurantes sin rango de precios en la fuente."
+      "El análisis se basa exclusivamente en restaurantes consolidados con más de 100 calificaciones en Uber Eats, excluyendo nuevos actores del mercado.",
+      "Existe un 8.94% de restaurantes (60 locales) sin información de rango de precios registrada.",
+      "La categoría 'Caro' cuenta con una muestra extremadamente reducida (4 restaurantes), lo que limita las conclusiones estadísticas en ese segmento."
     ],
-    "consultas_del_agente": [],
-    "generado_por": "Resumen automático (sin IA) · la IA no respondió en esta ejecución"
+    "consultas_del_agente": [
+      {
+        "motivo": "Verificar si hay datos sobre estados o categorías más populares para enriquecer las recomendaciones.",
+        "sql": "SELECT category, COUNT(DISTINCT restaurante_id) as rest_count FROM master_food_data GROUP BY 1 ORDER BY 2 DESC LIMIT 5;"
+      }
+    ],
+    "generado_por": "Agente IA: Google Gemini (gemini-flash-lite-latest)"
   }
 }
