@@ -43,3 +43,8 @@ def test_bucle_del_agente(tmp_path, monkeypatch):
     r = agent.resumen_con_claude(cfg, resultados, vacio)
     assert r["titular"] == "ok"
     assert r["consultas_del_agente"][0]["motivo"] == "contar"
+
+
+def test_instrucciones_piden_no_concluir_sin_datos():
+    assert "Hipótesis (no verificable con estos datos):" in agent.SYSTEM
+    assert "costo de vida" in agent.SYSTEM

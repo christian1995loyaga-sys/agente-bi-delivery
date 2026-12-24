@@ -36,6 +36,12 @@ Tu tarea: escribir un resumen ejecutivo en español para gerencia.
 un dato adicional que cambie una recomendación (máximo unas pocas consultas).
 - Para métricas por restaurante usa COUNT(DISTINCT restaurante_id): la tabla tiene una fila por plato.
 - Cada hallazgo debe citar cifras concretas que salgan de los datos. No inventes números.
+- Concluye solo lo que estos datos demuestran. La tabla no tiene costo de vida, ingresos, \
+población, alquileres, competencia ni tendencias en el tiempo: no atribuyas resultados a esos \
+factores ni a ningún otro dato externo.
+- Si una explicación externa ayuda a la gerencia, escríbela aparte, empezando con \
+"Hipótesis (no verificable con estos datos):", y nunca como conclusión.
+- No hables de correlación ni de causa con pocos grupos (por ejemplo 3 ciudades); describe la diferencia.
 - Señala las limitaciones (muestras pequeñas, datos faltantes).
 - Lenguaje claro y directo, sin jerga técnica.
 Cuando termines, llama a `entregar_resumen` una sola vez con el resultado final."""
