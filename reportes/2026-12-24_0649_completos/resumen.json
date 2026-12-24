@@ -1,0 +1,46 @@
+{
+  "titular": "Análisis de expansión en EE.UU.: Dominio de oferta económica en Washington y Wisconsin con alta satisfacción en plataformas de delivery",
+  "hallazgos": [
+    {
+      "pregunta": "p1",
+      "titulo": "Penetración geográfica y concentración en Washington y Wisconsin",
+      "conclusion": "La base analiza 671 restaurantes consolidados con 63,221 platos repartidos en 64 ciudades de EE.UU. El 69.4% de los restaurantes (466) se concentra en el estado de Washington y el 26.4% (177) en Wisconsin. Las cinco ciudades con mayor presencia son Milwaukee (123 restaurantes), Seattle (119), Lynnwood (42), Everett (32) y Bellevue (30)."
+    },
+    {
+      "titulo": "Oportunidad y distribución por rango de precios",
+      "conclusion": "El mercado analizado está dominado por establecimientos de bajo costo: el 67.06% de los restaurantes (450 de 671) se clasifican como Económicos, mientras que los Moderadamente caros representan el 23.4% (157). Los restaurantes caros son mínimos (4, un 0.6%) y un 8.94% (60) no tiene información de precios.",
+      "pregunta": "p2"
+    },
+    {
+      "conclusion": "Entre las tres ciudades con más restaurantes, el precio promedio por plato varía de manera notable: Seattle registra el promedio más alto con $11.98 USD (9,663 platos en 119 restaurantes), seguido por Lynnwood con $10.76 USD (3,673 platos en 42 restaurantes) y Milwaukee con $9.52 USD (11,834 platos en 123 restaurantes).",
+      "titulo": "Variación de precio por plato en las principales ciudades",
+      "pregunta": "p3"
+    },
+    {
+      "titulo": "Relación entre precio y calidad (score)",
+      "conclusion": "Los datos muestran que pagar un precio más alto no garantiza una mejor calificación en plataformas de delivery. Los restaurantes económicos tienen un score promedio de 4.62 (450 restaurantes), los moderadamente caros alcanzan 4.64 (157 restaurantes), y los caros descienden a 4.45 (con una muestra muy reducida de solo 4 restaurantes).",
+      "pregunta": "p4"
+    }
+  ],
+  "recomendaciones": [
+    "Priorizar las ciudades con mayor concentración (Milwaukee y Seattle) para campañas de entrada con oferta económica o moderada.",
+    "Aprovechar el posicionamiento de los platos económicos, que concentran más de dos tercios de la oferta consolidada y mantienen excelentes calificaciones (4.62 de promedio).",
+    "No enfocar la estrategia inicial en el segmento de alta gama ('Caro'), ya que cuenta con muy poca representación en la plataforma y calificaciones ligeramente inferiores."
+  ],
+  "limitaciones": [
+    "La muestra se limita a restaurantes consolidados en Uber Eats con más de 100 calificaciones, lo que excluye a locales nuevos o de menor tracción.",
+    "No se dispone de datos socioeconómicos, demográficos, costos operativos, alquileres, ingresos de los habitantes ni volumen total de pedidos.",
+    "Algunas categorías de precio tienen tamaños de muestra muy pequeños (por ejemplo, solo 4 restaurantes en la categoría 'Caro'), por lo que sus promedios no deben generalizarse."
+  ],
+  "consultas_del_agente": [
+    {
+      "motivo": "Verificar la concentración por estado y categorías gastronómicas más comunes para enriquecer las recomendaciones de expansión.",
+      "sql": "SELECT \n  split_part(estado_zip, ' ', 1) as estado,\n  COUNT(DISTINCT restaurante_id) as total_restaurantes,\n  ROUND(COUNT(DISTINCT restaurante_id) * 100.0 / 671, 1) as pct\nFROM master_food_data\nGROUP BY estado\nORDER BY total_restaurantes DESC\nLIMIT 5;"
+    },
+    {
+      "motivo": "Obtener el score promedio por rango de precios usando puntuación media ponderada de restaurantes para mayor precisión si fuera necesario (o confirmar que los datos provistos son correctos).",
+      "sql": "SELECT \n  rango_de_precios,\n  ROUND(AVG(score), 3) as score_promedio_restaurantes,\n  COUNT(DISTINCT restaurante_id) as cant_rest\nFROM master_food_data\nGROUP BY rango_de_precios\nORDER BY cant_rest DESC;"
+    }
+  ],
+  "generado_por": "Agente IA: Google Gemini (gemini-flash-lite-latest)"
+}
