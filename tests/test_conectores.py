@@ -1,9 +1,11 @@
 import json
+from urllib.error import HTTPError
 
 import pandas as pd
 import pytest
 
-from etl_bi.conectores import leer_varias, mapear_columnas, normalizar_link
+from etl_bi import conectores
+from etl_bi.conectores import leer_csv, leer_varias, mapear_columnas, normalizar_link
 from etl_bi.notificar import construir_payload
 
 
@@ -70,3 +72,39 @@ def test_fuente_db_con_sqlite_y_sql_personalizado(tmp_path, monkeypatch):
     cfg.tabla_menus = "platos"
     restaurantes, menus = extraer(cfg)
     assert len(restaurantes) == 2 and len(menus) == 3
+
+
+def _simular_descarga(monkeypatch, codigo, fallas):
+    """read_csv responde `codigo` las primeras `fallas` veces; no se espera de verdad."""
+    llamadas, esperas = [], []
+
+    def read_csv(origen, **_):
+        llamadas.append(origen)
+        if len(llamadas) <= fallas:
+            raise HTTPError(origen, codigo, "Backend.max_conn reached", None, None)
+        return pd.DataFrame({"id": [1], "name": ["A"]})
+
+    monkeypatch.setattr(conectores.pd, "read_csv", read_csv)
+    monkeypatch.setattr(conectores.time, "sleep", esperas.append)
+    return llamadas, esperas
+
+
+def test_reintenta_si_el_servidor_responde_503(monkeypatch):
+    llamadas, esperas = _simular_descarga(monkeypatch, 503, fallas=2)
+    assert len(leer_csv("https://ejemplo.com/menus.csv")) == 1
+    assert len(llamadas) == 3
+    assert esperas == [5, 15]
+
+
+def test_si_el_503_persiste_termina_en_error(monkeypatch):
+    llamadas, _ = _simular_descarga(monkeypatch, 503, fallas=99)
+    with pytest.raises(HTTPError):
+        leer_csv("https://ejemplo.com/menus.csv")
+    assert len(llamadas) == 1 + len(conectores.ESPERAS_REINTENTO)
+
+
+def test_un_404_no_se_reintenta(monkeypatch):
+    llamadas, esperas = _simular_descarga(monkeypatch, 404, fallas=99)
+    with pytest.raises(HTTPError):
+        leer_csv("https://ejemplo.com/no-existe.csv")
+    assert len(llamadas) == 1 and esperas == []

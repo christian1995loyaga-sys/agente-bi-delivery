@@ -10,10 +10,36 @@ import json
 import logging
 import os
 import re
+import time
+from http.client import IncompleteRead
+from urllib.error import HTTPError, URLError
 
 import pandas as pd
 
 log = logging.getLogger(__name__)
+
+# Fallas pasajeras del servidor o de la red: se reintenta. Un 404 o un 403 fallan de inmediato.
+CODIGOS_PASAJEROS = {408, 429, 500, 502, 503, 504}
+ESPERAS_REINTENTO = (5, 15, 30, 60)   # segundos antes de cada reintento
+
+
+def _es_pasajero(exc: Exception) -> bool:
+    if isinstance(exc, HTTPError):    # va primero: HTTPError también es URLError
+        return exc.code in CODIGOS_PASAJEROS
+    return isinstance(exc, (URLError, TimeoutError, ConnectionError, IncompleteRead))
+
+
+def _con_reintentos(leer, origen, **opciones) -> pd.DataFrame:
+    """Llama a leer(origen) y reintenta si la descarga falla por algo pasajero."""
+    for espera in ESPERAS_REINTENTO:
+        try:
+            return leer(origen, **opciones)
+        except Exception as exc:
+            if not _es_pasajero(exc):
+                raise
+            log.warning("  descarga interrumpida (%s); reintento en %ss", exc, espera)
+            time.sleep(espera)
+    return leer(origen, **opciones)
 
 
 def normalizar_link(url: str) -> str:
@@ -43,14 +69,14 @@ def leer_csv(origen) -> pd.DataFrame:
     codificación de Windows (cp1252) y BOM. El caso normal (UTF-8 con comas) no cambia."""
     for encoding in ("utf-8-sig", "cp1252"):
         try:
-            df = pd.read_csv(origen, encoding=encoding)
+            df = _con_reintentos(pd.read_csv, origen, encoding=encoding)
         except UnicodeDecodeError:
             continue
         except pd.errors.ParserError:
             df = None
         if df is None or (df.shape[1] == 1 and any(c in str(df.columns[0]) for c in ";\t|")):
             sep = next((c for c in ";\t|" if df is None or c in str(df.columns[0])), ";")
-            df = pd.read_csv(origen, encoding=encoding, sep=sep)
+            df = _con_reintentos(pd.read_csv, origen, encoding=encoding, sep=sep)
             log.info("  separador detectado: %r", sep)
         if encoding != "utf-8-sig":
             log.info("  codificación detectada: %s", encoding)
@@ -68,11 +94,11 @@ def leer_tabla(origen: str) -> pd.DataFrame:
     url = normalizar_link(origen)
     base = url.split("?")[0].lower()
     if base.endswith((".xlsx", ".xls")):
-        return pd.read_excel(url)          # requiere openpyxl
+        return _con_reintentos(pd.read_excel, url)          # requiere openpyxl
     if base.endswith(".parquet"):
-        return pd.read_parquet(url)
+        return _con_reintentos(pd.read_parquet, url)
     if base.endswith((".json", ".jsonl")):
-        return pd.read_json(url, lines=base.endswith(".jsonl"))
+        return _con_reintentos(pd.read_json, url, lines=base.endswith(".jsonl"))
     return leer_csv(url)
 
 
