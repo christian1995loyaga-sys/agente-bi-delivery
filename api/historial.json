@@ -1,5 +1,16 @@
 [
   {
+    "id": "2026-12-31_0633_completos",
+    "generado_en": "2026-12-31T06:31:28",
+    "datos": "COMPLETOS",
+    "restaurantes_leidos": 63469,
+    "restaurantes_consolidados": 671,
+    "titular": "Análisis de expansión en EE.UU.: Milwaukee y Seattle lideran en oferta y el segmento económico domina el mercado de Uber Eats",
+    "generado_por": "Agente IA: Google Gemini (gemini-flash-lite-latest)",
+    "url": "reportes/2026-12-31_0633_completos/reporte.html",
+    "json": "reportes/2026-12-31_0633_completos/datos.json"
+  },
+  {
     "id": "2026-12-24_0649_completos",
     "generado_en": "2026-12-24T06:45:21",
     "datos": "COMPLETOS",
