@@ -35,13 +35,13 @@ La IA no rellena una plantilla: recibe los resultados, **decide por su cuenta qu
 
 ## Usa tus propios datos
 
-Sube `restaurants.csv` y `menus*.csv` a [`mis_datos/`](mis_datos/) (**Add file → Upload files**) y el reporte se genera solo. Acepta CSV exportados desde Excel (separador `;`, coma decimal, precios con `$` o `USD`). Columnas y errores comunes: [docs/datos.md](docs/datos.md). También lee desde Google Sheets, Drive, S3, Postgres o BigQuery y avisa por Slack o Teams: [docs/conectores.md](docs/conectores.md).
+Sube `restaurants.csv` y `menus*.csv` a [`mis_datos/`](mis_datos/) (**Add file → Upload files**) y ejecuta **Run workflow** con *datos = propios* (o enciende el [interruptor](#interruptor-encender-o-apagar) para que se genere solo). Acepta CSV exportados desde Excel (separador `;`, coma decimal, precios con `$` o `USD`). Columnas y errores comunes: [docs/datos.md](docs/datos.md). También lee desde Google Sheets, Drive, S3, Postgres o BigQuery y avisa por Slack o Teams: [docs/conectores.md](docs/conectores.md).
 
 ¿Quieres comprobar que aguanta datos desordenados? Usa [`ejemplos/datos_dificiles/`](ejemplos/datos_dificiles/).
 
 ## Interruptor: encender o apagar
 
-El agente corre solo cada lunes y cada vez que subes datos. Para pausarlo, crea la variable `AGENTE_AUTOMATICO` con valor `off` en **Settings → Secrets and variables → Actions → Variables**. Para reactivarlo, cambia el valor a `on` o borra la variable. **Run workflow** funciona siempre.
+Las ejecuciones automáticas (cada lunes y al subir datos a `mis_datos/`) están **en pausa por defecto**. Para encenderlas, crea la variable `AGENTE_AUTOMATICO` con valor `on` en **Settings → Secrets and variables → Actions → Variables**; para pausarlas de nuevo, cámbiala a `off` o bórrala. **Run workflow** funciona siempre.
 
 ## Más información
 
